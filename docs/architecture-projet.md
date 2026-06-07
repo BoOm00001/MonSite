@@ -2,11 +2,11 @@
 
 ## Objectif du fichier
 
-Ce fichier présente l'architecture générale du site personnel / portfolio.
+Ce fichier présente l’architecture générale du site personnel / portfolio.
 
-Il sert à documenter la structure du site avant le développement afin d'éviter de commencer à coder sans plan clair.
+Il sert à documenter la structure du site avant le développement afin d’éviter de commencer à coder sans plan clair.
 
-L'architecture doit rester simple, lisible et adaptée à un site personnel.
+L’architecture doit rester simple, lisible et adaptée à un site personnel.
 
 ---
 
@@ -16,12 +16,12 @@ Site web personnel / portfolio.
 
 Le site a pour objectif de présenter :
 
-- l'identité professionnelle de Chérif ;
+- l’identité professionnelle de Chérif ;
 - son parcours informatique ;
 - ses compétences techniques ;
 - ses projets ;
 - son parcours hors informatique ;
-- son parcours d'emploi ;
+- son parcours d’emploi ;
 - ses qualités professionnelles ;
 - son CV ;
 - ses moyens de contact.
@@ -30,18 +30,19 @@ Le site a pour objectif de présenter :
 
 ## Technologies prévues
 
-Les technologies exactes ne sont pas encore définitivement validées dans cette étape.
+Choix recommandé pour le démarrage :
 
-Elles devront être confirmées avant le début du développement.
-
-Exemples possibles :
-
-- HTML ;
-- CSS ;
+- React ;
+- Vite ;
+- CSS classique ;
 - JavaScript ;
-- React, Vue ou autre framework si nécessaire ;
 - Git / GitHub pour le versionnement ;
-- PlantUML pour les diagrammes de planification.
+- PlantUML pour les diagrammes de planification ;
+- Vercel ou Netlify pour le déploiement futur.
+
+React avec Vite permet de créer une application moderne et rapide sans complexité excessive.
+
+Le CSS classique est retenu au départ pour garder une bonne maîtrise du design et éviter d’ajouter une dépendance de style trop tôt.
 
 ---
 
@@ -54,9 +55,9 @@ Accueil
 ├── Carrière informatique
 │   ├── Compétences techniques
 │   └── Portfolio / Projets
-│       └── Détails d'un projet
+│       └── Détails d’un projet
 ├── Parcours hors informatique
-│   ├── Parcours d'emploi
+│   ├── Parcours d’emploi
 │   └── Compétences / qualités professionnelles
 ├── CV
 └── Contact
@@ -109,7 +110,7 @@ Contact --> Accueil
 
 ### Lecture du diagramme
 
-Depuis l'accueil, le visiteur peut accéder aux grandes sections du site :
+Depuis l’accueil, le visiteur peut accéder aux grandes sections du site :
 
 - Carrière informatique ;
 - Parcours hors informatique ;
@@ -120,11 +121,11 @@ La section Carrière informatique mène vers :
 
 - les compétences techniques ;
 - le portfolio / projets ;
-- les détails d'un projet.
+- les détails d’un projet.
 
 La section Parcours hors informatique mène vers :
 
-- le parcours d'emploi ;
+- le parcours d’emploi ;
 - les compétences et qualités professionnelles.
 
 ---
@@ -209,7 +210,7 @@ DetailsProjet --> LiensPro
 
 ### Lecture du diagramme
 
-Le site est organisé autour d'une application principale avec une mise en page commune.
+Le site est organisé autour d’une application principale avec une mise en page commune.
 
 La mise en page commune contient :
 
@@ -369,22 +370,32 @@ Le formulaire de contact est représenté par un message de contact.
 
 ## Organisation prévue des dossiers
 
-L'organisation précise des dossiers de développement sera confirmée au moment du passage au code.
+L’organisation précise des dossiers de développement sera confirmée au moment du passage au code.
 
-Pour l'instant, la structure de planification du projet est :
+Pour l’instant, la structure de planification du projet est :
 
 ```text
-nom-du-projet/
-│
+MonSite/
 ├── README.md
-├── ContextProjPers.md
-├── .gitignore
-│
+├── ContextProjet.md
 └── docs/
     ├── architecture-projet.md
     ├── fonctionnalites.md
+    ├── criteres-acceptation.md
     ├── user-stories.md
     └── personas.md
+```
+
+Structure applicative prévue plus tard :
+
+```text
+src/
+├── assets/
+├── components/
+├── data/
+├── pages/
+├── styles/
+└── utils/
 ```
 
 ---
@@ -394,5 +405,5 @@ nom-du-projet/
 - Le diagramme de navigation sert à représenter les pages et leurs liens.
 - Le diagramme de composants sert à représenter les pages, blocs de contenu et composants principaux.
 - Le diagramme de classes conceptuel sert à représenter les objets importants du site.
-- Aucun développement ne doit commencer dans cette étape.
-- Les choix techniques finaux seront confirmés avant l'étape de développement.
+- Aucun développement applicatif ne doit commencer dans cette étape.
+- Le choix technique initial est React + Vite + CSS classique.
