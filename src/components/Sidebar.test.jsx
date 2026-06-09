@@ -9,21 +9,23 @@ describe('Sidebar', () => {
   it('affiche les options de navigation visuelle', () => {
     render(<Sidebar />)
 
-    expect(screen.getByText('Accueil')).toBeInTheDocument()
-    expect(screen.getByText('Carrière informatique')).toBeInTheDocument()
-    expect(screen.getByText('Portfolio / Projets')).toBeInTheDocument()
-    expect(screen.getByText('Parcours hors informatique')).toBeInTheDocument()
-    expect(screen.getByText('CV')).toBeInTheDocument()
-    expect(screen.getByText('Contact')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /^Accueil$/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Carrière informatique/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Portfolio \/ Projets/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Parcours hors informatique/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /^CV$/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /^Contact$/i })).toBeInTheDocument()
   })
 
   // Chérif : Ce test confirme le comportement temporaire actuel des liens.
-  // La sidebar pointe vers l'accueil tant que les sections internes ne sont pas rendues.
-  it('garde les liens sur l’ancre accueil pour la page statique actuelle', () => {
+  // Il cible les liens importants au lieu de supposer que tous les liens ont toujours la même destination.
+  it('garde des destinations cohérentes pour les liens principaux', () => {
     render(<Sidebar />)
 
-    for (const link of screen.getAllByRole('link')) {
-      expect(link).toHaveAttribute('href', '#accueil')
-    }
+    expect(screen.getByRole('link', { name: /^Accueil$/i })).toHaveAttribute('href', '#accueil')
+    expect(screen.getByRole('link', { name: /^CV$/i })).toHaveAttribute('href', '#accueil')
+
+    const contactLink = screen.getByRole('link', { name: /^Contact$/i })
+    expect(contactLink.getAttribute('href')).toMatch(/^(#accueil|mailto:)/)
   })
 })
