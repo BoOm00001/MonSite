@@ -1,0 +1,89 @@
+# Chérif : Pipeline CI principale du portfolio.
+# Pourquoi : vérifier automatiquement que le frontend et le backend compilent avant un merge.
+
+trigger:
+  branches:
+    include:
+      - main
+      - fonctionnel
+
+pr:
+  branches:
+    include:
+      - main
+      - fonctionnel
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  nodeVersion: '22.x'
+  dotnetVersion: '10.0.x'
+  buildConfiguration: 'Release'
+
+stages:
+  - stage: BuildAndTest
+    displayName: 'Build et tests du portfolio'
+    jobs:
+      - job: Frontend
+        displayName: 'Validation du frontend React/Vite'
+        steps:
+          # Chérif : installe Node.js pour pouvoir exécuter npm.
+          # Pourquoi : le frontend React/Vite dépend de Node et npm.
+          - task: NodeTool@0
+            displayName: 'Installer Node.js'
+            inputs:
+              versionSpec: '$(nodeVersion)'
+
+          # Chérif : installe les dépendances exactes du package-lock.json.
+          # Pourquoi : npm ci est plus fiable que npm install dans une pipeline.
+          - script: npm ci
+            displayName: 'Installer les dépendances frontend'
+
+          # Chérif : lance les tests unitaires du frontend.
+          # Pourquoi : empêcher un merge si un composant ou une donnée statique casse.
+          - script: npm run test:run
+            displayName: 'Lancer les tests frontend'
+
+          # Chérif : génère le build de production Vite.
+          # Pourquoi : vérifier que le site peut être compilé pour livraison.
+          - script: npm run build
+            displayName: 'Builder le frontend Vite'
+
+          # Chérif : publie le dossier dist comme artifact.
+          # Pourquoi : garder une version livrable du frontend généré par la pipeline.
+          - publish: dist
+            artifact: frontend-dist
+            displayName: 'Publier artifact frontend'
+
+      - job: Backend
+        displayName: 'Validation du backend ASP.NET Core'
+        steps:
+          # Chérif : installe le SDK .NET utilisé par le backend.
+          # Pourquoi : la pipeline doit pouvoir restaurer et compiler l’API.
+          - task: UseDotNet@2
+            displayName: 'Installer le SDK .NET'
+            inputs:
+              packageType: 'sdk'
+              version: '$(dotnetVersion)'
+
+          # Chérif : restaure les dépendances NuGet du backend.
+          # Pourquoi : préparer la compilation de la solution.
+          - script: dotnet restore backend/MonSite.slnx
+            displayName: 'Restaurer les dépendances backend'
+
+          # Chérif : compile le backend en mode Release.
+          # Pourquoi : vérifier que l’API ASP.NET Core compile correctement.
+          - script: dotnet build backend/MonSite.slnx --configuration $(buildConfiguration) --no-restore
+            displayName: 'Builder le backend'
+
+          # Chérif : prépare une version publiable de l’API.
+          # Pourquoi : produire un artifact backend utilisable plus tard pour un déploiement.
+          - script: dotnet publish backend/MonSite.Api/MonSite.Api.csproj --configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)/backend-api
+            displayName: 'Publier le backend'
+
+          # Chérif : publie le backend comme artifact.
+          # Pourquoi : conserver le livrable backend généré par la pipeline.
+          - publish: $(Build.ArtifactStagingDirectory)/backend-api
+            artifact: backend-api
+            displayName: 'Publier artifact backend'
