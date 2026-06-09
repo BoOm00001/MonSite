@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   color: #f4f0e8;
   background: #0d1110;
   font-family:
@@ -47,7 +47,7 @@ button {
   font: inherit;
 }
 
-.app-shell {
+.coquille-application {
   height: 100vh;
   overflow: hidden;
   background:
@@ -57,19 +57,19 @@ button {
   background-size: 44px 44px, 44px 44px, auto;
 }
 
-.icon {
+.icone {
   width: 1.12em;
   height: 1.12em;
   flex: 0 0 auto;
 }
 
-.page-content {
+.contenu-page {
   height: calc(100vh - 72px);
   margin-left: 118px;
   overflow: hidden;
 }
 
-.site-header {
+.entete-site {
   position: sticky;
   top: 0;
   z-index: 30;
@@ -78,7 +78,7 @@ button {
   backdrop-filter: blur(18px);
 }
 
-.navbar {
+.barre-navigation {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
@@ -88,7 +88,7 @@ button {
   gap: 24px;
 }
 
-.brand {
+.marque {
   display: inline-flex;
   align-items: center;
   min-width: 0;
@@ -96,13 +96,13 @@ button {
   font-weight: 800;
 }
 
-.brand span:last-child {
+.marque span:last-child {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.brand-mark {
+.marque-sigle {
   display: grid;
   place-items: center;
   width: 40px;
@@ -117,7 +117,7 @@ button {
   letter-spacing: 0;
 }
 
-.nav-links {
+.liens-navigation {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -125,16 +125,16 @@ button {
   gap: 6px;
 }
 
-.nav-links a,
-.header-action,
-.theme-toggle,
-.button,
-.card-link {
+.liens-navigation a,
+.action-entete,
+.bouton-theme,
+.bouton,
+.lien-carte {
   border-radius: 8px;
   font-weight: 800;
 }
 
-.nav-links a {
+.liens-navigation a {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -143,13 +143,13 @@ button {
   font-size: 0.92rem;
 }
 
-.nav-links a:hover,
-.nav-links a:focus-visible {
+.liens-navigation a:hover,
+.liens-navigation a:focus-visible {
   color: #ff6b6b;
   background: rgba(239, 68, 68, 0.08);
 }
 
-.header-action {
+.action-entete {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -161,14 +161,14 @@ button {
   background: rgba(239, 68, 68, 0.1);
 }
 
-.header-actions {
+.actions-entete {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 10px;
 }
 
-.theme-toggle {
+.bouton-theme {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -181,21 +181,21 @@ button {
   cursor: pointer;
 }
 
-.header-action:hover,
-.header-action:focus-visible,
-.theme-toggle:hover,
-.theme-toggle:focus-visible {
+.action-entete:hover,
+.action-entete:focus-visible,
+.bouton-theme:hover,
+.bouton-theme:focus-visible {
   color: #17120b;
   background: #ff6b6b;
 }
 
-.theme-toggle:hover,
-.theme-toggle:focus-visible {
+.bouton-theme:hover,
+.bouton-theme:focus-visible {
   border-color: rgba(239, 68, 68, 0.7);
   background: #ef4444;
 }
 
-.side-rail {
+.rail-lateral {
   position: fixed;
   top: 72px;
   bottom: 0;
@@ -209,13 +209,13 @@ button {
   backdrop-filter: blur(14px);
 }
 
-.side-rail-line {
+.ligne-rail-lateral {
   width: 1px;
   margin: 28px 0;
   background: linear-gradient(180deg, transparent, rgba(239, 68, 68, 0.52), transparent);
 }
 
-.side-nav {
+.navigation-laterale {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -224,7 +224,7 @@ button {
   padding: 14px 10px;
 }
 
-.side-nav-link {
+.lien-navigation-laterale {
   display: grid;
   place-items: center;
   width: 92px;
@@ -239,27 +239,27 @@ button {
   text-align: center;
 }
 
-.side-nav-link .icon {
+.lien-navigation-laterale .icone {
   width: 21px;
   height: 21px;
   color: #ff6b6b;
 }
 
-.side-nav-link:hover,
-.side-nav-link:focus-visible {
+.lien-navigation-laterale:hover,
+.lien-navigation-laterale:focus-visible {
   border-color: rgba(239, 68, 68, 0.5);
   color: #f4f0e8;
   background: rgba(239, 68, 68, 0.12);
 }
 
-.section-shell {
+.enveloppe-section {
   width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
   padding: 0;
   scroll-margin-top: 96px;
 }
 
-.hero {
+.accueil {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
   align-items: center;
@@ -269,7 +269,7 @@ button {
   padding-top: 0;
 }
 
-.eyebrow {
+.surtitre {
   margin: 0 0 14px;
   color: #ff6b6b;
   font-size: 0.78rem;
@@ -316,7 +316,7 @@ p {
   line-height: 1.72;
 }
 
-.hero-title {
+.titre-accueil {
   max-width: 760px;
   margin: 22px 0 0;
   color: #ff6b6b;
@@ -324,21 +324,21 @@ p {
   font-weight: 850;
 }
 
-.hero-text {
+.texte-accueil {
   max-width: 720px;
   margin: 22px 0 0;
   font-size: 1.08rem;
 }
 
-.hero-actions,
-.contact-actions {
+.actions-accueil,
+.actions-contact {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 32px;
 }
 
-.button {
+.bouton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -349,36 +349,36 @@ p {
   font-size: 1rem;
 }
 
-.button-primary {
+.bouton-principal {
   color: #fff8ef;
   background: #ef4444;
   box-shadow: 0 18px 42px rgba(239, 68, 68, 0.22);
 }
 
-.button-primary:hover,
-.button-primary:focus-visible {
+.bouton-principal:hover,
+.bouton-principal:focus-visible {
   background: #ff6b6b;
 }
 
-.button-secondary {
+.bouton-secondaire {
   border-color: rgba(244, 240, 232, 0.14);
   color: #f4f0e8;
   background: rgba(244, 240, 232, 0.06);
 }
 
-.button-secondary:hover,
-.button-secondary:focus-visible {
+.bouton-secondaire:hover,
+.bouton-secondaire:focus-visible {
   border-color: rgba(239, 68, 68, 0.44);
   color: #ff6b6b;
   background: rgba(239, 68, 68, 0.1);
 }
 
-.hero-visual {
+.visuel-accueil {
   display: grid;
   place-items: center;
 }
 
-.profile-panel {
+.panneau-profil {
   position: relative;
   display: grid;
   place-items: center;
@@ -398,7 +398,7 @@ p {
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.26);
 }
 
-.profile-card {
+.carte-profil {
   display: grid;
   place-items: center;
   width: 198px;
@@ -411,22 +411,22 @@ p {
   background: #ef4444;
 }
 
-.profile-card strong {
+.carte-profil strong {
   margin-top: 8px;
   font-size: 1.05rem;
 }
 
-.profile-card small {
+.carte-profil small {
   color: rgba(255, 248, 239, 0.78);
 }
 
-.profile-initials {
+.initiales-profil {
   font-size: 4rem;
   font-weight: 950;
   line-height: 1;
 }
 
-.profile-metric {
+.metrique-profil {
   position: absolute;
   display: grid;
   gap: 2px;
@@ -438,64 +438,64 @@ p {
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
 }
 
-.profile-metric .icon {
+.metrique-profil .icone {
   width: 22px;
   height: 22px;
   margin-bottom: 4px;
   color: #ff6b6b;
 }
 
-.profile-metric strong {
+.metrique-profil strong {
   color: #ff6b6b;
 }
 
-.profile-metric span {
+.metrique-profil span {
   color: #aab8b1;
   font-size: 0.82rem;
   font-weight: 700;
 }
 
-.metric-top {
+.metrique-haut {
   top: 18px;
   right: 18px;
 }
 
-.metric-bottom {
+.metrique-bas {
   bottom: 20px;
   left: 18px;
 }
 
-.section-heading {
+.entete-section {
   display: grid;
   gap: 6px;
   margin-bottom: 28px;
 }
 
-.split-section {
+.section-divisee {
   display: grid;
   grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
   align-items: start;
   gap: 44px;
 }
 
-.quick-intro {
+.intro-rapide {
   position: sticky;
   top: 104px;
 }
 
-.tag-list,
-.tech-list {
+.liste-etiquettes,
+.liste-techno {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.tag-list {
+.liste-etiquettes {
   margin-top: 24px;
 }
 
-.tag-list span,
-.tech-list span {
+.liste-etiquettes span,
+.liste-techno span {
   border: 1px solid rgba(239, 68, 68, 0.22);
   border-radius: 7px;
   padding: 8px 10px;
@@ -505,47 +505,47 @@ p {
   font-weight: 800;
 }
 
-.quick-grid,
-.project-grid,
-.section-summary-grid {
+.grille-rapide,
+.grille-projets,
+.grille-resumes-sections {
   display: grid;
   gap: 16px;
 }
 
-.quick-grid {
+.grille-rapide {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.section-summary-grid {
+.grille-resumes-sections {
   grid-column: 1 / -1;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: 18px;
 }
 
-.quick-card,
-.project-card,
-.section-summary,
-.contact-section {
+.carte-rapide,
+.carte-projet,
+.resume-section,
+.section-contact {
   border: 1px solid rgba(244, 240, 232, 0.11);
   border-radius: 8px;
   background: rgba(244, 240, 232, 0.055);
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.16);
 }
 
-.quick-card,
-.project-card,
-.section-summary {
+.carte-rapide,
+.carte-projet,
+.resume-section {
   padding: 24px;
 }
 
-.card-icon {
+.icone-carte {
   width: 34px;
   height: 34px;
   margin-bottom: 18px;
   color: #ff6b6b;
 }
 
-.quick-card {
+.carte-rapide {
   display: block;
   min-height: 176px;
   transition:
@@ -554,36 +554,36 @@ p {
     background 180ms ease;
 }
 
-.quick-card:hover,
-.quick-card:focus-visible {
+.carte-rapide:hover,
+.carte-rapide:focus-visible {
   transform: translateY(-4px);
   border-color: rgba(239, 68, 68, 0.42);
   background: rgba(239, 68, 68, 0.1);
 }
 
-.quick-card p,
-.project-card p,
-.section-summary p {
+.carte-rapide p,
+.carte-projet p,
+.resume-section p {
   margin-bottom: 0;
 }
 
-.project-section,
-.contact-section {
+.section-projets,
+.section-contact {
   content-visibility: auto;
   contain-intrinsic-size: 720px;
 }
 
-.project-grid {
+.grille-projets {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.project-card {
+.carte-projet {
   display: flex;
   min-height: 318px;
   flex-direction: column;
 }
 
-.project-card-header {
+.entete-carte-projet {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -595,11 +595,11 @@ p {
   text-transform: uppercase;
 }
 
-.project-card p {
+.carte-projet p {
   flex: 1;
 }
 
-.card-link {
+.lien-carte {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -614,13 +614,13 @@ p {
   font-size: 0.86rem;
 }
 
-.card-link:hover,
-.card-link:focus-visible {
+.lien-carte:hover,
+.lien-carte:focus-visible {
   color: #17120b;
   background: #ff6b6b;
 }
 
-.contact-section {
+.section-contact {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -628,16 +628,16 @@ p {
   padding: 36px;
 }
 
-.contact-section h2 {
+.section-contact h2 {
   font-size: clamp(1.8rem, 3vw, 3rem);
 }
 
-.contact-actions {
+.actions-contact {
   justify-content: flex-end;
   margin-top: 0;
 }
 
-.site-footer {
+.pied-page {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -648,12 +648,12 @@ p {
   gap: 18px;
 }
 
-.site-footer p {
+.pied-page p {
   margin: 0;
   font-size: 0.92rem;
 }
 
-.app-shell[data-theme='light'] {
+.coquille-application[data-theme='clair'] {
   color: #17211e;
   background:
     linear-gradient(90deg, rgba(70, 20, 20, 0.08) 1px, transparent 1px),
@@ -662,71 +662,71 @@ p {
   background-size: 44px 44px, 44px 44px, auto;
 }
 
-.app-shell[data-theme='light'] .site-header,
-.app-shell[data-theme='light'] .side-rail {
+.coquille-application[data-theme='clair'] .entete-site,
+.coquille-application[data-theme='clair'] .rail-lateral {
   border-color: rgba(21, 38, 34, 0.12);
   background: rgba(255, 250, 240, 0.88);
 }
 
-.app-shell[data-theme='light'] .brand,
-.app-shell[data-theme='light'] h1,
-.app-shell[data-theme='light'] h2,
-.app-shell[data-theme='light'] h3 {
+.coquille-application[data-theme='clair'] .marque,
+.coquille-application[data-theme='clair'] h1,
+.coquille-application[data-theme='clair'] h2,
+.coquille-application[data-theme='clair'] h3 {
   color: #14201d;
 }
 
-.app-shell[data-theme='light'] p,
-.app-shell[data-theme='light'] .nav-links a,
-.app-shell[data-theme='light'] .side-nav-link,
-.app-shell[data-theme='light'] .hero-text,
-.app-shell[data-theme='light'] .profile-metric span {
+.coquille-application[data-theme='clair'] p,
+.coquille-application[data-theme='clair'] .liens-navigation a,
+.coquille-application[data-theme='clair'] .lien-navigation-laterale,
+.coquille-application[data-theme='clair'] .texte-accueil,
+.coquille-application[data-theme='clair'] .metrique-profil span {
   color: #42534e;
 }
 
-.app-shell[data-theme='light'] .hero-title,
-.app-shell[data-theme='light'] .side-nav-link .icon,
-.app-shell[data-theme='light'] .profile-metric .icon,
-.app-shell[data-theme='light'] .nav-links a:hover,
-.app-shell[data-theme='light'] .nav-links a:focus-visible,
-.app-shell[data-theme='light'] .theme-toggle {
+.coquille-application[data-theme='clair'] .titre-accueil,
+.coquille-application[data-theme='clair'] .lien-navigation-laterale .icone,
+.coquille-application[data-theme='clair'] .metrique-profil .icone,
+.coquille-application[data-theme='clair'] .liens-navigation a:hover,
+.coquille-application[data-theme='clair'] .liens-navigation a:focus-visible,
+.coquille-application[data-theme='clair'] .bouton-theme {
   color: #dc2626;
 }
 
-.app-shell[data-theme='light'] .eyebrow,
-.app-shell[data-theme='light'] .profile-metric strong,
-.app-shell[data-theme='light'] .header-action {
+.coquille-application[data-theme='clair'] .surtitre,
+.coquille-application[data-theme='clair'] .metrique-profil strong,
+.coquille-application[data-theme='clair'] .action-entete {
   color: #b91c1c;
 }
 
-.app-shell[data-theme='light'] .nav-links a:hover,
-.app-shell[data-theme='light'] .nav-links a:focus-visible,
-.app-shell[data-theme='light'] .side-nav-link:hover,
-.app-shell[data-theme='light'] .side-nav-link:focus-visible {
+.coquille-application[data-theme='clair'] .liens-navigation a:hover,
+.coquille-application[data-theme='clair'] .liens-navigation a:focus-visible,
+.coquille-application[data-theme='clair'] .lien-navigation-laterale:hover,
+.coquille-application[data-theme='clair'] .lien-navigation-laterale:focus-visible {
   background: rgba(220, 38, 38, 0.09);
 }
 
-.app-shell[data-theme='light'] .header-action,
-.app-shell[data-theme='light'] .theme-toggle,
-.app-shell[data-theme='light'] .button-secondary,
-.app-shell[data-theme='light'] .profile-panel,
-.app-shell[data-theme='light'] .profile-metric,
-.app-shell[data-theme='light'] .side-nav-link {
+.coquille-application[data-theme='clair'] .action-entete,
+.coquille-application[data-theme='clair'] .bouton-theme,
+.coquille-application[data-theme='clair'] .bouton-secondaire,
+.coquille-application[data-theme='clair'] .panneau-profil,
+.coquille-application[data-theme='clair'] .metrique-profil,
+.coquille-application[data-theme='clair'] .lien-navigation-laterale {
   border-color: rgba(21, 38, 34, 0.14);
   background: rgba(255, 255, 255, 0.6);
 }
 
-.app-shell[data-theme='light'] .button-primary,
-.app-shell[data-theme='light'] .profile-card,
-.app-shell[data-theme='light'] .brand-mark {
+.coquille-application[data-theme='clair'] .bouton-principal,
+.coquille-application[data-theme='clair'] .carte-profil,
+.coquille-application[data-theme='clair'] .marque-sigle {
   color: #fff8ef;
   background: #dc2626;
 }
 
-.app-shell[data-theme='light'] .button-secondary {
+.coquille-application[data-theme='clair'] .bouton-secondaire {
   color: #14201d;
 }
 
-.app-shell[data-theme='light'] .profile-panel {
+.coquille-application[data-theme='clair'] .panneau-profil {
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.68), rgba(220, 38, 38, 0.12)),
     repeating-linear-gradient(
@@ -739,45 +739,45 @@ p {
   box-shadow: 0 24px 60px rgba(21, 38, 34, 0.14);
 }
 
-.app-shell[data-theme='light'] .profile-metric {
+.coquille-application[data-theme='clair'] .metrique-profil {
   box-shadow: 0 14px 30px rgba(21, 38, 34, 0.12);
 }
 
-.app-shell[data-theme='light'] .theme-toggle:hover,
-.app-shell[data-theme='light'] .theme-toggle:focus-visible {
+.coquille-application[data-theme='clair'] .bouton-theme:hover,
+.coquille-application[data-theme='clair'] .bouton-theme:focus-visible {
   color: #fff8ef;
   background: #dc2626;
 }
 
-.app-shell[data-theme='light'] .header-action:hover,
-.app-shell[data-theme='light'] .header-action:focus-visible {
+.coquille-application[data-theme='clair'] .action-entete:hover,
+.coquille-application[data-theme='clair'] .action-entete:focus-visible {
   color: #fff8ef;
   background: #dc2626;
 }
 
 @media (max-width: 760px) {
-  .page-content {
+  .contenu-page {
     height: calc(100vh - 142px);
     margin-left: 0;
   }
 
-  .navbar {
+  .barre-navigation {
     grid-template-columns: 1fr auto;
     padding: 14px 0;
   }
 
-  .nav-links {
+  .liens-navigation {
     grid-column: 1 / -1;
     justify-content: flex-start;
     overflow-x: auto;
     padding-bottom: 2px;
   }
 
-  .header-actions {
+  .actions-entete {
     grid-column: 2;
   }
 
-  .side-rail {
+  .rail-lateral {
     position: sticky;
     top: 72px;
     display: block;
@@ -787,11 +787,11 @@ p {
     border-bottom: 1px solid rgba(244, 240, 232, 0.1);
   }
 
-  .side-rail-line {
+  .ligne-rail-lateral {
     display: none;
   }
 
-  .side-nav {
+  .navigation-laterale {
     align-items: stretch;
     justify-content: flex-start;
     flex-direction: row;
@@ -801,7 +801,7 @@ p {
     padding: 10px 0;
   }
 
-  .side-nav-link {
+  .lien-navigation-laterale {
     width: auto;
     min-width: 132px;
     min-height: 58px;
@@ -811,99 +811,99 @@ p {
     text-align: left;
   }
 
-  .hero,
-  .split-section,
-  .contact-section {
+  .accueil,
+  .section-divisee,
+  .section-contact {
     grid-template-columns: 1fr;
   }
 
-  .hero {
+  .accueil {
     height: calc(100vh - 142px);
     min-height: 0;
     padding-top: 0;
   }
 
-  .quick-intro {
+  .intro-rapide {
     position: static;
   }
 
-  .project-grid,
-  .section-summary-grid {
+  .grille-projets,
+  .grille-resumes-sections {
     grid-template-columns: 1fr;
   }
 
-  .contact-actions {
+  .actions-contact {
     justify-content: flex-start;
   }
 
-  .site-footer {
+  .pied-page {
     width: min(1180px, calc(100% - 32px));
     margin: 0 auto;
   }
 }
 
 @media (max-width: 640px) {
-  .section-shell {
+  .enveloppe-section {
     width: min(100% - 24px, 1180px);
     padding: 0;
   }
 
-  .navbar {
+  .barre-navigation {
     gap: 12px;
   }
 
-  .brand span:last-child {
+  .marque span:last-child {
     max-width: 150px;
   }
 
-  .header-action {
+  .action-entete {
     min-height: 40px;
     padding: 0 12px;
     font-size: 0.9rem;
   }
 
-  .hero {
+  .accueil {
     gap: 36px;
     padding-top: 0;
   }
 
-  .hero-actions,
-  .contact-actions {
+  .actions-accueil,
+  .actions-contact {
     width: 100%;
   }
 
-  .button,
-  .contact-actions a {
+  .bouton,
+  .actions-contact a {
     width: 100%;
   }
 
-  .profile-panel {
+  .panneau-profil {
     width: min(100%, 340px);
   }
 
-  .profile-card {
+  .carte-profil {
     width: 150px;
     height: 150px;
   }
 
-  .profile-initials {
+  .initiales-profil {
     font-size: 3rem;
   }
 
-  .profile-metric {
+  .metrique-profil {
     max-width: 142px;
     padding: 10px 12px;
   }
 
-  .quick-grid {
+  .grille-rapide {
     grid-template-columns: 1fr;
   }
 
-  .contact-section {
+  .section-contact {
     padding: 24px;
   }
 
-  .site-footer {
+  .pied-page {
     align-items: flex-start;
     flex-direction: column;
     width: min(100% - 24px, 1180px);

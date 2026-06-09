@@ -1,14 +1,14 @@
-// Chérif : Ce fichier teste la barre de navigation principale.
-// Il protège les liens professionnels et les actions visibles dans le header.
+﻿// Chérif : Ce fichier teste la barre de navigation principale.
+// Il protège les liens professionnels et les actions visibles dans l'en-tête.
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import Navbar from '../../src/components/Navbar.jsx'
+import BarreNavigation from '../../src/components/BarreNavigation.jsx'
 
-describe('Navbar', () => {
-  // Chérif : Ce test vérifie que le header présente l'identité et les actions principales.
+describe('BarreNavigation', () => {
+  // Chérif : Ce test vérifie que l'en-tête présente l'identité et les actions principales.
   // Il évite de perdre les liens visibles que le visiteur utilise pour comprendre le portfolio.
   it('affiche le nom, les liens professionnels et le bouton de contact', () => {
-    render(<Navbar onToggleTheme={vi.fn()} theme="dark" />)
+    render(<BarreNavigation auChangementTheme={vi.fn()} theme="sombre" />)
 
     expect(screen.getByText('Chérif Ouattara')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /GitHub/i })).toBeInTheDocument()
@@ -21,15 +21,15 @@ describe('Navbar', () => {
   })
 
   // Chérif : Ce test vérifie que le bouton de thème appelle bien la fonction reçue en prop.
-  // Cela protège le lien entre le header et l'état de thème géré par App.
+  // Cela protège le lien entre l'en-tête et l'état de thème géré par Application.
   it('appelle le callback de thème au clic', async () => {
-    const user = userEvent.setup()
-    const onToggleTheme = vi.fn()
+    const utilisateur = userEvent.setup()
+    const auChangementTheme = vi.fn()
 
-    render(<Navbar onToggleTheme={onToggleTheme} theme="dark" />)
+    render(<BarreNavigation auChangementTheme={auChangementTheme} theme="sombre" />)
 
-    await user.click(screen.getByRole('button', { name: 'Activer le thème clair' }))
+    await utilisateur.click(screen.getByRole('button', { name: 'Activer le thème clair' }))
 
-    expect(onToggleTheme).toHaveBeenCalledTimes(1)
+    expect(auChangementTheme).toHaveBeenCalledTimes(1)
   })
 })

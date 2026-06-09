@@ -17,9 +17,9 @@ pool:
   vmImage: 'ubuntu-latest'
 
 variables:
-  nodeVersion: '22.x'
-  dotnetVersion: '10.0.x'
-  buildConfiguration: 'Release'
+  versionNode: '22.x'
+  versionDotnet: '10.0.x'
+  configurationCompilation: 'Release'
 
 stages:
   - stage: BuildAndTest
@@ -33,7 +33,7 @@ stages:
           - task: NodeTool@0
             displayName: 'Installer Node.js'
             inputs:
-              versionSpec: '$(nodeVersion)'
+              versionSpec: '$(versionNode)'
 
           # Chérif : installe les dépendances exactes du package-lock.json.
           # Pourquoi : npm ci est plus fiable que npm install dans une pipeline.
@@ -65,7 +65,7 @@ stages:
             displayName: 'Installer le SDK .NET'
             inputs:
               packageType: 'sdk'
-              version: '$(dotnetVersion)'
+              version: '$(versionDotnet)'
 
           # Chérif : restaure les dépendances NuGet du backend.
           # Pourquoi : préparer la compilation de la solution.
@@ -74,12 +74,12 @@ stages:
 
           # Chérif : compile le backend en mode Release.
           # Pourquoi : vérifier que l’API ASP.NET Core compile correctement.
-          - script: dotnet build backend/MonSite.slnx --configuration $(buildConfiguration) --no-restore
+          - script: dotnet build backend/MonSite.slnx --configuration $(configurationCompilation) --no-restore
             displayName: 'Builder le backend'
 
           # Chérif : prépare une version publiable de l’API.
           # Pourquoi : produire un artifact backend utilisable plus tard pour un déploiement.
-          - script: dotnet publish backend/MonSite.Api/MonSite.Api.csproj --configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)/backend-api
+          - script: dotnet publish backend/MonSite.Api/MonSite.Api.csproj --configuration $(configurationCompilation) --output $(Build.ArtifactStagingDirectory)/backend-api
             displayName: 'Publier le backend'
 
           # Chérif : publie le backend comme artifact.

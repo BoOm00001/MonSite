@@ -1,5 +1,5 @@
-const iconPaths = {
-  home: (
+﻿const tracesIcones = {
+  accueil: (
     <>
       <path d="M3 10.6 12 3l9 7.6" />
       <path d="M5.5 9.5V21h13V9.5" />
@@ -13,14 +13,14 @@ const iconPaths = {
       <path d="m14 4-4 16" />
     </>
   ),
-  database: (
+  baseDonnees: (
     <>
       <ellipse cx="12" cy="5.5" rx="7" ry="3" />
       <path d="M5 5.5v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" />
       <path d="M5 11.5v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" />
     </>
   ),
-  server: (
+  serveur: (
     <>
       <rect width="16" height="6" x="4" y="4" rx="1.5" />
       <rect width="16" height="6" x="4" y="14" rx="1.5" />
@@ -38,14 +38,14 @@ const iconPaths = {
       <path d="M12 11v2" />
     </>
   ),
-  path: (
+  parcours: (
     <>
       <circle cx="6" cy="6" r="2.5" />
       <circle cx="18" cy="18" r="2.5" />
       <path d="M8.5 6h3.25A4.25 4.25 0 0 1 16 10.25v3.25" />
     </>
   ),
-  file: (
+  fichier: (
     <>
       <path d="M7 3h6l4 4v14H7z" />
       <path d="M13 3v5h4" />
@@ -53,13 +53,13 @@ const iconPaths = {
       <path d="M9.5 17h5" />
     </>
   ),
-  mail: (
+  courriel: (
     <>
       <rect width="18" height="14" x="3" y="5" rx="2" />
       <path d="m4 7 8 6 8-6" />
     </>
   ),
-  network: (
+  reseau: (
     <>
       <circle cx="6" cy="7" r="2.5" />
       <circle cx="18" cy="7" r="2.5" />
@@ -69,7 +69,7 @@ const iconPaths = {
       <path d="M8.5 7h7" />
     </>
   ),
-  spark: (
+  etincelle: (
     <>
       <path d="M12 3v5" />
       <path d="M12 16v5" />
@@ -81,7 +81,7 @@ const iconPaths = {
       <path d="m9.1 14.9-3.5 3.5" />
     </>
   ),
-  sun: (
+  soleil: (
     <>
       <circle cx="12" cy="12" r="4" />
       <path d="M12 2v2" />
@@ -94,10 +94,10 @@ const iconPaths = {
       <path d="m19.07 4.93-1.41 1.41" />
     </>
   ),
-  moon: (
+  lune: (
     <path d="M20.5 14.5A8.6 8.6 0 0 1 9.5 3.5 7.3 7.3 0 1 0 20.5 14.5Z" />
   ),
-  arrow: (
+  fleche: (
     <>
       <path d="M5 12h14" />
       <path d="m13 6 6 6-6 6" />
@@ -105,14 +105,14 @@ const iconPaths = {
   ),
 }
 
-function Icon({ name, className = '', title }) {
-  const paths = iconPaths[name] ?? iconPaths.spark
+function Icone({ nom, classeSupplementaire = '', titre }) {
+  const traces = tracesIcones[nom] ?? tracesIcones.etincelle
 
   return (
     <svg
-      aria-hidden={title ? undefined : true}
-      aria-label={title}
-      className={`icon ${className}`.trim()}
+      aria-hidden={titre ? undefined : true}
+      aria-label={titre}
+      className={`icone ${classeSupplementaire}`.trim()}
       fill="none"
       focusable="false"
       stroke="currentColor"
@@ -121,9 +121,9 @@ function Icon({ name, className = '', title }) {
       strokeWidth="1.8"
       viewBox="0 0 24 24"
     >
-      {paths}
+      {traces}
     </svg>
   )
 }
 
-export default Icon
+export default Icone
