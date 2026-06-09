@@ -7,7 +7,7 @@ function Sidebar() {
       <div className="side-rail-line" aria-hidden="true" />
       <nav className="side-nav">
         {sideNavItems.map((item) => (
-          <a className="side-nav-link" href={item.href} key={item.href}>
+          <a className="side-nav-link" href={item.href} key={item.label}>
             <Icon name={item.icon} />
             {item.label}
           </a>

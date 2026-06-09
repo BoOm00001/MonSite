@@ -2,7 +2,7 @@
 // Il vérifie que les éléments principaux de la page d'accueil restent visibles.
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import App from './App.jsx'
+import App from '../src/App.jsx'
 
 describe('App', () => {
   // Chérif : Ce test vérifie que la page principale affiche les zones essentielles.

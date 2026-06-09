@@ -1,7 +1,7 @@
 // Chérif : Ce fichier teste le composant Icon.
 // Il vérifie que les icônes SVG inline peuvent être rendues sans dépendance externe.
 import { render, screen } from '@testing-library/react'
-import Icon from './Icon.jsx'
+import Icon from '../../src/components/Icon.jsx'
 
 describe('Icon', () => {
   // Chérif : Ce test vérifie qu'une icône connue se rend en SVG.

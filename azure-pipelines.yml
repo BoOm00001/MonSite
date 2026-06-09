@@ -40,10 +40,10 @@ stages:
           - script: npm ci
             displayName: 'Installer les dépendances frontend'
 
-          # Chérif : lance les tests unitaires du frontend.
+          # Chérif : lance les tests unitaires regroupés dans le dossier tests/.
           # Pourquoi : empêcher un merge si un composant ou une donnée statique casse.
           - script: npm run test:run
-            displayName: 'Lancer les tests frontend'
+            displayName: 'Lancer les tests frontend du dossier tests'
 
           # Chérif : génère le build de production Vite.
           # Pourquoi : vérifier que le site peut être compilé pour livraison.

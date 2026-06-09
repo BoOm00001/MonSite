@@ -1,7 +1,7 @@
 // Chérif : Ce fichier teste la sidebar du portfolio.
 // Il vérifie que les options de navigation visuelle restent affichées correctement.
 import { render, screen } from '@testing-library/react'
-import Sidebar from './Sidebar.jsx'
+import Sidebar from '../../src/components/Sidebar.jsx'
 
 describe('Sidebar', () => {
   // Chérif : Ce test vérifie les libellés de navigation affichés dans la sidebar.
