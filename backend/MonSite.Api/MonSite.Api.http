@@ -1,18 +1,18 @@
-@MonSite.Api_HostAddress = http://localhost:5038
+@AdresseHoteMonSiteApi = http://localhost:5038
 
-GET {{MonSite.Api_HostAddress}}/health
+GET {{AdresseHoteMonSiteApi}}/sante
 Accept: application/json
 
 ###
 
-POST {{MonSite.Api_HostAddress}}/api/visits/events
+POST {{AdresseHoteMonSiteApi}}/api/visites/evenements
 Content-Type: application/json
 
 {
-  "eventType": "tab_click",
-  "tabCode": "home",
-  "pagePath": "/",
-  "clickedLabel": "Accueil",
-  "visitorKey": null,
-  "metadataJson": null
+  "typeEvenement": "clic_onglet",
+  "codeOnglet": "accueil",
+  "cheminPage": "/",
+  "libelleClique": "Accueil",
+  "cleVisiteur": null,
+  "metadonneesJson": null
 }
