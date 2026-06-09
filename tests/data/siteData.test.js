@@ -7,7 +7,7 @@ import {
   quickLinks,
   sectionSummaries,
   sideNavItems,
-} from './siteData.js'
+} from '../../src/data/siteData.js'
 
 describe('données statiques du portfolio', () => {
   // Chérif : Ce test vérifie que les informations principales du profil sont présentes.

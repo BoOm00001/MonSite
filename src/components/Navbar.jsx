@@ -13,7 +13,7 @@ function Navbar({ onToggleTheme, theme }) {
         </a>
         <div className="nav-links">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href}>
+            <a key={item.label} href={item.href}>
               <Icon name={item.icon} />
               {item.label}
             </a>

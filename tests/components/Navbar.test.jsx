@@ -2,7 +2,7 @@
 // Il protège les liens professionnels et les actions visibles dans le header.
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import Navbar from './Navbar.jsx'
+import Navbar from '../../src/components/Navbar.jsx'
 
 describe('Navbar', () => {
   // Chérif : Ce test vérifie que le header présente l'identité et les actions principales.

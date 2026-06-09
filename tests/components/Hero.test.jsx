@@ -1,7 +1,7 @@
 // Chérif : Ce fichier teste la section Hero.
 // Cette section est prioritaire parce qu'elle donne la première impression du portfolio au visiteur.
 import { render, screen } from '@testing-library/react'
-import Hero from './Hero.jsx'
+import Hero from '../../src/components/Hero.jsx'
 
 describe('Hero', () => {
   // Chérif : Ce test vérifie que l'identité professionnelle est visible dans la section principale.
