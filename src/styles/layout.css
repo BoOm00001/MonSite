@@ -1,19 +1,21 @@
 .coquille-application {
-  height: 100vh;
-  overflow: hidden;
+  height: 100dvh;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: linear-gradient(145deg, #130f10 0%, #171111 52%, #0d1110 100%);
 }
 
 .contenu-page {
-  height: calc(100vh - 120px);
+  min-height: calc(100vh - 120px);
   margin-left: 140px;
-  overflow: hidden;
+  overflow: visible;
   position: relative;
   z-index: 2; /* Passe le contenu devant le canvas PixelCard */
 }
 
 .contenu-page main {
-  height: 100%;
+  min-height: inherit;
 }
 
 .enveloppe-section {

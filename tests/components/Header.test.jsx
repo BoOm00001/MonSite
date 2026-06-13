@@ -28,7 +28,8 @@ describe('Header', () => {
 
     render(<Header auChangementTheme={auChangementTheme} theme="sombre" />)
 
-    await utilisateur.click(screen.getByRole('button', { name: 'Activer le thème clair' }))
+    const [boutonTheme] = screen.getAllByRole('button', { name: 'Activer le thème clair' })
+    await utilisateur.click(boutonTheme)
 
     expect(auChangementTheme).toHaveBeenCalledTimes(1)
   })

@@ -2,31 +2,39 @@
 
 ## Tache effectuee
 
-Implementation affinee de l'effet Gooey 2D pour le panneau profil.
+Reanalyse du projet selon les skills actifs et correction des ecarts trouves.
+
+## Skills appliques
+
+- `project-context-keeper`
+- `vercel-react-best-practices`
+- `custom-icons-skill`
 
 ## Fichiers modifies
 
-- `src/components/PageAccueil/PanneauProfil.jsx`
-- `src/styles/components/panneauProfil.css`
-- `src/styles/responsive.css`
+- `src/App.jsx`
+- `src/components/BorderGlow.jsx`
 - `ContextProjPers.md`
 - `ResumeDerniereTache.md`
 
 ## Changements principaux
 
-- Filtre SVG Gooey rendu plus doux avec `feGaussianBlur` et `feColorMatrix`.
-- Couche liquide decorative conservee en `aria-hidden`, sans texte ni icone.
-- Formes liquides reduites et rendues plus locales autour des points de contact React/Python.
-- Vraie sphere gardee opaque et volumetrique au `z-index: 2`.
-- Vraies cartes React et Python gardees lisibles au-dessus au `z-index: 3`.
-- Remplacement des anciens decalages exterieurs par un faible `--rapprochement-carte`.
-- Variables responsive du panneau profil ajustees pour reduire les blobs sur ecrans plus petits.
+- `src/App.jsx` ne contient plus d'anciens imports `Navbar` / `Sidebar`; il reexporte maintenant `Application`.
+- `BorderGlow` annule maintenant ses `setTimeout` et `requestAnimationFrame` au demontage du composant.
+- Contexte corrige : `App.jsx` n'est plus decrit comme un fichier stale, et le header mobile n'est plus decrit avec un hamburger inexistant.
+- Verification des icones SVG inline : structure coherente avec le workflow `custom-icons-skill`.
+- Verification React/Vite : pas de fetch, pas de waterfall, pas de gros import inutile detecte hors animations deja connues.
 
 ## Validation
 
 - `npm run test:run` : reussi, 6 fichiers et 17 tests.
 - `npm run build` : reussi.
 
+## Points a surveiller
+
+- Les tests jsdom affichent encore les avertissements connus sur `HTMLCanvasElement.getContext()` a cause de `PixelCard`.
+- `PixelCard`, `BorderGlow` et `TexteDecrypte` restent les zones a surveiller pour les couts d'animation sur mobile.
+
 ## Note
 
-Aucun commit et aucun push n'ont ete effectues.
+- Aucun commit et aucun push n'ont ete effectues.

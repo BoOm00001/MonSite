@@ -10,21 +10,26 @@
   width: min(100%, 510px);
   aspect-ratio: 1;
   overflow: visible;
+  container-type: inline-size;
 
-  /* Variables de configuration des cartes competences */
-  --taille-profil: 340px;
-  --rayon-profil: 170px;
-  --largeur-carte-competence: 230px;
-  --hauteur-carte-competence: 92px;
-  --rayon-carte-competence: 24px;
-  --padding-carte-competence: 14px 16px;
-  --distance-carte-competence: 34px;
-  --rapprochement-carte: 6px;
-  --taille-icone-carte-competence: 52px;
+  /* Formules de mise a l'echelle pour que tout retrecisse proportionnellement */
+  /* L'unite de base est 100cqi (largeur du composant). 510 est la largeur max native */
+  --taille-profil: calc(340 * 100cqi / 510);
+  --rayon-profil: calc(170 * 100cqi / 510);
+  --largeur-carte-competence: calc(180 * 100cqi / 510);
+  --hauteur-carte-competence: calc(110 * 100cqi / 510);
+  --rayon-carte-competence: calc(24 * 100cqi / 510);
+  --padding-v: calc(14 * 100cqi / 510);
+  --padding-h: calc(16 * 100cqi / 510);
+  --distance-carte-competence: calc(18 * 100cqi / 510);
+  --rapprochement-carte: 0px;
+  --taille-icone-carte-competence: calc(44 * 100cqi / 510);
 
   /* Variables de l'effet gooey (pont liquide entre sphère et cartes) */
-  --largeur-fusion-profil: 76px;
-  --hauteur-fusion-profil: 58px;
+  --largeur-fusion-profil: calc(90 * 100cqi / 510);
+  --hauteur-fusion-profil: calc(66 * 100cqi / 510);
+  --decalage-fusion-vertical: calc(8 * 100cqi / 510);
+  --decalage-fusion-horizontal: calc(18 * 100cqi / 510);
 
   /* Parametres du BorderGlow */
   --card-bg: var(--panneau-bg, rgba(20, 24, 23, 0.85));
@@ -132,7 +137,7 @@
   border: 1.5px solid rgba(239, 68, 68, 0.38);
   border-radius: 50%;
   overflow: hidden;
-  padding: 28px;
+  padding: calc(28 * 100cqi / 510);
   color: #fff8ef;
   text-align: center;
   background:
@@ -156,17 +161,17 @@
 
 .carte-profil strong {
   margin-top: 10px;
-  font-size: 1.15rem;
+  font-size: clamp(0.8rem, 3.6cqi, 1.15rem);
 }
 
 .carte-profil small {
   color: rgba(255, 248, 239, 0.78);
-  font-size: 0.88rem;
+  font-size: clamp(0.72rem, 2.76cqi, 0.88rem);
   margin-top: 4px;
 }
 
 .initiales-profil {
-  font-size: 4.8rem;
+  font-size: clamp(2.4rem, 15.06cqi, 4.8rem);
   font-weight: 950;
   line-height: 1;
 }
@@ -176,12 +181,12 @@
   z-index: 3;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: calc(12 * 100cqi / 510);
   width: var(--largeur-carte-competence);
   min-height: var(--hauteur-carte-competence);
   border: 1.2px solid rgba(239, 68, 68, 0.2);
   border-radius: var(--rayon-carte-competence);
-  padding: var(--padding-carte-competence);
+  padding: var(--padding-v) var(--padding-h);
   background: rgba(30, 16, 16, 0.92);
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
 }
@@ -201,7 +206,7 @@
 
 .carte-competence strong {
   color: #ff6b6b;
-  font-size: 1rem;
+  font-size: clamp(0.78rem, 3.14cqi, 1rem);
   font-weight: 800;
   line-height: 1.1;
   white-space: nowrap;
@@ -209,7 +214,7 @@
 
 .carte-competence span {
   color: #aab8b1;
-  font-size: 0.82rem;
+  font-size: clamp(0.68rem, 2.57cqi, 0.82rem);
   font-weight: 700;
   line-height: 1.2;
   white-space: normal;

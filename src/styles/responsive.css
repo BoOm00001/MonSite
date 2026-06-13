@@ -1,86 +1,49 @@
-@media (max-width: 900px) {
-  .panneau-profil {
-    width: min(100%, 420px);
-    --taille-profil: 300px;
-    --rayon-profil: 150px;
-    --largeur-carte-competence: 190px;
-    --hauteur-carte-competence: 84px;
-    --rayon-carte-competence: 20px;
-    --padding-carte-competence: 12px 14px;
-    --distance-carte-competence: 28px;
-    --rapprochement-carte: 4px;
-    --taille-icone-carte-competence: 40px;
-    --largeur-fusion-profil: 58px;
-    --hauteur-fusion-profil: 46px;
-  }
-}
-
-@media (max-width: 760px) {
-  .contenu-page {
-    height: calc(100vh - 142px);
-    margin-left: 0;
-  }
-
-  .header-navigation {
-    grid-template-columns: 1fr auto;
-    padding: 14px 0;
-  }
-
-  .header-liens {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
-    overflow-x: auto;
-    padding-bottom: 2px;
-  }
-
-  .header-actions {
-    grid-column: 2;
-  }
-
-  .rail-lateral {
-    position: sticky;
-    top: 72px;
-    display: block;
-    width: 100%;
-    height: auto;
-    border-right: 0;
-    border-bottom: 1px solid rgba(244, 240, 232, 0.1);
-  }
-
-  .ligne-rail-lateral {
-    display: none;
-  }
-
-  .navigation-laterale {
-    align-items: stretch;
-    justify-content: flex-start;
-    flex-direction: row;
-    overflow-x: auto;
-    width: min(1180px, calc(100% - 32px));
-    margin: 0 auto;
-    padding: 10px 0;
-  }
-
-  .lien-navigation-laterale {
-    width: auto;
-    min-width: 132px;
-    min-height: 58px;
-    grid-template-columns: auto 1fr;
-    justify-items: start;
-    gap: 8px;
-    text-align: left;
-  }
-
-  .accueil,
+/* ─── Reflow du contenu à taille tablette ─── */
+@media (max-width: 1024px) {
   .section-divisee,
   .section-contact {
     grid-template-columns: 1fr;
   }
 
   .accueil {
-    height: calc(100vh - 142px);
-    min-height: 0;
-    padding-top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    min-height: calc(100vh - 142px);
+    padding: 24px 20px 40px;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .visuel-accueil {
+    order: 1;
+    width: 100%;
+    margin-bottom: 8px;
+    transform: none;
+  }
+
+  /* Carte de profil : on ne fixe QUE la largeur (sinon elle s'effondre dans
+     le flex centré). Toute sa taille interne vient des formules cqi de base,
+     donc la carte ne fait que SE METTRE À L'ÉCHELLE entre desktop et mobile —
+     le rond et l'intérieur gardent les mêmes proportions, sans saut ni
+     « deuxième version ». Plancher 320px. */
+  .panneau-profil {
+    width: clamp(320px, 100%, 340px);
+    margin-inline: auto;
+  }
+
+  .contenu-accueil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    order: 2;
+    transform: none;
+  }
+
+  .actions-accueil {
+    margin-top: 16px;
+    justify-content: center;
   }
 
   .intro-rapide {
@@ -102,24 +65,99 @@
   }
 }
 
+/* ─── Navigation mobile : hamburger + barre sections horizontale ─── */
+@media (max-width: 1150px) {
+  /* La coquille (bornée à 100vh par #root) devient le conteneur de
+     défilement : le contenu empilé plus haut que l'écran défile à
+     l'intérieur, header et barre de sections restant collés en haut. */
+  .coquille-application {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .contenu-page {
+    height: auto;
+    min-height: calc(100vh - 142px);
+    margin-left: 0;
+    overflow: visible;
+  }
+
+  .rail-lateral {
+    position: sticky;
+    top: 72px;
+    display: block;
+    width: 100%;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid rgba(239, 68, 68, 0.28);
+    background: rgba(13, 17, 16, 0.92);
+  }
+
+  .ligne-rail-lateral {
+    display: none;
+  }
+
+  .navigation-laterale {
+    align-items: stretch;
+    justify-content: safe center;
+    flex-direction: row;
+    overflow-x: auto;
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 10px 0;
+    scrollbar-width: none;
+  }
+
+  .navigation-laterale::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lien-navigation-laterale {
+    width: auto;
+    min-width: 132px;
+    min-height: 58px;
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    gap: 8px;
+    text-align: left;
+  }
+}
+
+/* Mode tablette compact : la barre de sections reste sur une seule ligne
+   avant le dernier breakpoint mobile. */
+@media (max-width: 900px) and (min-width: 641px) {
+  .navigation-laterale {
+    justify-content: center;
+    width: 100%;
+    gap: 6px;
+    padding: 8px 10px;
+    overflow-x: hidden;
+  }
+
+  .lien-navigation-laterale {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 56px;
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    gap: 5px;
+    padding: 7px 6px;
+    font-size: 0.68rem;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .lien-navigation-laterale .icone {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* ─── Petits mobiles ─── */
 @media (max-width: 640px) {
   .enveloppe-section {
     width: min(100% - 24px, 1180px);
     padding: 0;
-  }
-
-  .header-navigation {
-    gap: 12px;
-  }
-
-  .header-marque span:last-child {
-    max-width: 150px;
-  }
-
-  .header-action {
-    min-height: 40px;
-    padding: 0 12px;
-    font-size: 0.9rem;
   }
 
   .accueil {
@@ -127,58 +165,42 @@
     padding-top: 0;
   }
 
+  /* Barre de sections : les boutons se partagent toute la largeur et
+     passent en compact (icône au-dessus, petit label) pour tenir à 6 sans
+     défilement horizontal. */
+  .navigation-laterale {
+    width: 100%;
+    gap: 4px;
+    padding: 8px 0;
+  }
+
+  .lien-navigation-laterale {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 52px;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 3px;
+    padding: 6px 3px;
+    font-size: 0.62rem;
+    text-align: center;
+  }
+
+  .lien-navigation-laterale .icone {
+    width: 20px;
+    height: 20px;
+  }
+
   .actions-accueil,
   .actions-contact {
     width: 100%;
   }
 
-  .bouton,
+  /* Les boutons CTA du héros gardent leur largeur naturelle et restent
+     centrés (via .actions-accueil { justify-content: center }) au lieu de
+     s'étirer sur toute la largeur. */
   .actions-contact a {
     width: 100%;
-  }
-
-  .panneau-profil {
-    width: min(100%, 340px);
-    --taille-profil: 260px;
-    --rayon-profil: 130px;
-    --largeur-carte-competence: 170px;
-    --hauteur-carte-competence: 72px;
-    --rayon-carte-competence: 18px;
-    --padding-carte-competence: 10px 12px;
-    --distance-carte-competence: 22px;
-    --rapprochement-carte: 4px;
-    --taille-icone-carte-competence: 32px;
-    --largeur-fusion-profil: 48px;
-    --hauteur-fusion-profil: 38px;
-  }
-
-  .carte-profil {
-    padding: 12px;
-    box-shadow:
-      0 10px 28px rgba(239, 68, 68, 0.14),
-      inset -8px -10px 18px rgba(120, 18, 18, 0.12),
-      inset 6px 6px 12px rgba(255, 255, 255, 0.04);
-  }
-
-  .carte-profil strong {
-    font-size: 0.9rem;
-    margin-top: 4px;
-  }
-
-  .initiales-profil {
-    font-size: 2.2rem;
-  }
-
-  .carte-competence {
-    gap: 8px;
-  }
-
-  .carte-competence strong {
-    font-size: 0.82rem;
-  }
-
-  .carte-competence span {
-    font-size: 0.68rem;
   }
 
   .grille-rapide {

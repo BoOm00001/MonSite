@@ -35,6 +35,17 @@ function Header({ auChangementTheme, theme }) {
             Me contacter
           </a>
         </div>
+        <div className="header-controles-mobile">
+          <button
+            aria-label={themeEstClair ? 'Activer le thème sombre' : 'Activer le thème clair'}
+            aria-pressed={themeEstClair}
+            className="theme-button theme-button-mobile"
+            onClick={auChangementTheme}
+            type="button"
+          >
+            <Icone nom={themeEstClair ? 'lune' : 'soleil'} />
+          </button>
+        </div>
       </nav>
     </header>
   )

@@ -129,3 +129,112 @@
   border-color: rgba(239, 68, 68, 0.7);
   background: #ef4444;
 }
+
+.header-controles-mobile {
+  display: none;
+}
+
+/* ─── Zone tablette : header inline mais COMPACTÉ (avant le passage mobile) ───
+   Les boutons gardent leur libellé mais rétrécissent, pour rester en ligne
+   tant qu'il y a de la place au lieu de basculer trop tôt en menu burger. */
+@media (max-width: 1150px) and (min-width: 881px) {
+  .header-navigation {
+    min-height: 84px;
+    padding: 0 20px;
+    gap: 12px;
+  }
+
+  .header-marque {
+    gap: 12px;
+  }
+
+  .header-sigle {
+    width: 52px;
+    height: 52px;
+    font-size: 1.4rem;
+  }
+
+  .header-marque-nom {
+    font-size: 1.35rem;
+  }
+
+  .header-liens {
+    gap: 2px;
+  }
+
+  .header-liens a {
+    gap: 6px;
+    padding: 9px 11px;
+    font-size: 0.95rem;
+  }
+
+  .header-liens a .icone {
+    width: 20px;
+    height: 20px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-action,
+  .theme-button {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 0.9rem;
+  }
+
+  .header-action .icone,
+  .theme-button .icone {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 880px) {
+  .header-site {
+    border-bottom: 1px solid rgba(244, 240, 232, 0.22);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  }
+
+  .header-navigation {
+    grid-template-columns: 1fr auto;
+    min-height: 72px;
+    padding: 0 20px;
+    gap: 16px;
+  }
+
+  .header-sigle {
+    width: 52px;
+    height: 52px;
+    font-size: 1.5rem;
+  }
+
+  .header-marque-nom {
+    font-size: 1.5rem;
+  }
+
+  .header-liens,
+  .header-actions {
+    display: none;
+  }
+
+  .header-controles-mobile {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .theme-button-mobile {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    flex: 0 0 auto;
+  }
+
+  .theme-button-mobile .icone {
+    width: 22px;
+    height: 22px;
+  }
+}

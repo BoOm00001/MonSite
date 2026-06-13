@@ -13,3 +13,41 @@
   margin: 0;
   font-size: 0.92rem;
 }
+
+.footer-infos {
+  display: grid;
+  gap: 2px;
+}
+
+.footer-liens {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid rgba(244, 240, 232, 0.16);
+  border-radius: 8px;
+  color: #f4f0e8;
+  font-size: 0.92rem;
+  font-weight: 800;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.footer-lien .icone {
+  width: 20px;
+  height: 20px;
+  color: #ff6b6b;
+}
+
+.footer-lien:hover,
+.footer-lien:focus-visible {
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #ff6b6b;
+  background: rgba(239, 68, 68, 0.1);
+}

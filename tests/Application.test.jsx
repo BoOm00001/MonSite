@@ -26,9 +26,10 @@ describe('Application', () => {
     const coquille = document.querySelector('.coquille-application')
     expect(coquille).toHaveAttribute('data-theme', 'sombre')
 
-    await utilisateur.click(screen.getByRole('button', { name: 'Activer le thème clair' }))
+    const [boutonTheme] = screen.getAllByRole('button', { name: 'Activer le thème clair' })
+    await utilisateur.click(boutonTheme)
 
     expect(coquille).toHaveAttribute('data-theme', 'clair')
-    expect(screen.getByRole('button', { name: 'Activer le thème sombre' })).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: 'Activer le thème sombre' }).length).toBeGreaterThan(0)
   })
 })

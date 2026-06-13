@@ -75,6 +75,8 @@
 }
 
 .coquille-application[data-theme='clair'] .carte-competence {
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(10px);
   box-shadow: 0 14px 30px rgba(21, 38, 34, 0.12);
 }
 
@@ -97,4 +99,31 @@
 
 .coquille-application[data-theme='clair'] .lettre-cryptee {
   color: #dc2626;
+}
+
+/* Liens pro du footer en thème clair (sinon texte clair invisible sur fond
+   clair). */
+.coquille-application[data-theme='clair'] .footer-lien {
+  border-color: rgba(21, 38, 34, 0.14);
+  color: #42534e;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.coquille-application[data-theme='clair'] .footer-lien .icone {
+  color: #dc2626;
+}
+
+.coquille-application[data-theme='clair'] .footer-lien:hover,
+.coquille-application[data-theme='clair'] .footer-lien:focus-visible {
+  border-color: rgba(220, 38, 38, 0.5);
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.09);
+}
+
+/* En clair, l'ombre du header devient douce et teintée au lieu d'un
+   « trait noir » dur sous le header en mobile. */
+@media (max-width: 1150px) {
+  .coquille-application[data-theme='clair'] .header-site {
+    box-shadow: 0 6px 16px rgba(21, 38, 34, 0.08);
+  }
 }

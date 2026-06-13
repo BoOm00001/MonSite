@@ -21,10 +21,23 @@
 .navigation-laterale {
   display: flex;
   align-items: center;
-  justify-content: center;
+  /* `safe center` : centré quand ça tient, mais bascule en flex-start dès que
+     le contenu déborde — sinon les premiers liens sont rognés en haut et
+     deviennent inatteignables sur une fenêtre courte. */
+  justify-content: safe center;
   flex-direction: column;
   gap: 10px;
   padding: 14px 10px;
+  /* Le rail est en position fixe (hauteur verrouillée à la fenêtre) : sur une
+     fenêtre basse, la nav défile à l'intérieur au lieu de pousser le body.
+     Barre masquée (comme la barre horizontale mobile) pour rester propre — le
+     défilement molette/trackpad reste fonctionnel. */
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.navigation-laterale::-webkit-scrollbar {
+  display: none;
 }
 
 .lien-navigation-laterale {
