@@ -1,0 +1,79 @@
+.intro-rapide {
+  position: sticky;
+  top: 104px;
+}
+
+.liste-etiquettes,
+.liste-techno {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.liste-etiquettes {
+  margin-top: 24px;
+}
+
+.liste-etiquettes span,
+.liste-techno span {
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  border-radius: 7px;
+  padding: 8px 10px;
+  color: #ff6b6b;
+  background: rgba(239, 68, 68, 0.1);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.grille-rapide,
+.grille-resumes-sections {
+  display: grid;
+  gap: 16px;
+}
+
+.grille-rapide {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grille-resumes-sections {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 18px;
+}
+
+.carte-rapide,
+.resume-section {
+  border: 1px solid rgba(244, 240, 232, 0.11);
+  border-radius: 8px;
+  padding: 24px;
+  background: rgba(244, 240, 232, 0.055);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.16);
+}
+
+.icone-carte {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 18px;
+  color: #ff6b6b;
+}
+
+.carte-rapide {
+  display: block;
+  min-height: 176px;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.carte-rapide:hover,
+.carte-rapide:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(239, 68, 68, 0.42);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.carte-rapide p,
+.resume-section p {
+  margin-bottom: 0;
+}

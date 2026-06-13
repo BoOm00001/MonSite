@@ -1,0 +1,197 @@
+@media (max-width: 900px) {
+  .panneau-profil {
+    width: min(100%, 420px);
+    --taille-profil: 300px;
+    --rayon-profil: 150px;
+    --largeur-carte-competence: 190px;
+    --hauteur-carte-competence: 84px;
+    --rayon-carte-competence: 20px;
+    --padding-carte-competence: 12px 14px;
+    --distance-carte-competence: 28px;
+    --rapprochement-carte: 4px;
+    --taille-icone-carte-competence: 40px;
+    --largeur-fusion-profil: 58px;
+    --hauteur-fusion-profil: 46px;
+  }
+}
+
+@media (max-width: 760px) {
+  .contenu-page {
+    height: calc(100vh - 142px);
+    margin-left: 0;
+  }
+
+  .header-navigation {
+    grid-template-columns: 1fr auto;
+    padding: 14px 0;
+  }
+
+  .header-liens {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .header-actions {
+    grid-column: 2;
+  }
+
+  .rail-lateral {
+    position: sticky;
+    top: 72px;
+    display: block;
+    width: 100%;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid rgba(244, 240, 232, 0.1);
+  }
+
+  .ligne-rail-lateral {
+    display: none;
+  }
+
+  .navigation-laterale {
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-direction: row;
+    overflow-x: auto;
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 10px 0;
+  }
+
+  .lien-navigation-laterale {
+    width: auto;
+    min-width: 132px;
+    min-height: 58px;
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    gap: 8px;
+    text-align: left;
+  }
+
+  .accueil,
+  .section-divisee,
+  .section-contact {
+    grid-template-columns: 1fr;
+  }
+
+  .accueil {
+    height: calc(100vh - 142px);
+    min-height: 0;
+    padding-top: 0;
+  }
+
+  .intro-rapide {
+    position: static;
+  }
+
+  .grille-projets,
+  .grille-resumes-sections {
+    grid-template-columns: 1fr;
+  }
+
+  .actions-contact {
+    justify-content: flex-start;
+  }
+
+  .footer-site {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .enveloppe-section {
+    width: min(100% - 24px, 1180px);
+    padding: 0;
+  }
+
+  .header-navigation {
+    gap: 12px;
+  }
+
+  .header-marque span:last-child {
+    max-width: 150px;
+  }
+
+  .header-action {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 0.9rem;
+  }
+
+  .accueil {
+    gap: 36px;
+    padding-top: 0;
+  }
+
+  .actions-accueil,
+  .actions-contact {
+    width: 100%;
+  }
+
+  .bouton,
+  .actions-contact a {
+    width: 100%;
+  }
+
+  .panneau-profil {
+    width: min(100%, 340px);
+    --taille-profil: 260px;
+    --rayon-profil: 130px;
+    --largeur-carte-competence: 170px;
+    --hauteur-carte-competence: 72px;
+    --rayon-carte-competence: 18px;
+    --padding-carte-competence: 10px 12px;
+    --distance-carte-competence: 22px;
+    --rapprochement-carte: 4px;
+    --taille-icone-carte-competence: 32px;
+    --largeur-fusion-profil: 48px;
+    --hauteur-fusion-profil: 38px;
+  }
+
+  .carte-profil {
+    padding: 12px;
+    box-shadow:
+      0 10px 28px rgba(239, 68, 68, 0.14),
+      inset -8px -10px 18px rgba(120, 18, 18, 0.12),
+      inset 6px 6px 12px rgba(255, 255, 255, 0.04);
+  }
+
+  .carte-profil strong {
+    font-size: 0.9rem;
+    margin-top: 4px;
+  }
+
+  .initiales-profil {
+    font-size: 2.2rem;
+  }
+
+  .carte-competence {
+    gap: 8px;
+  }
+
+  .carte-competence strong {
+    font-size: 0.82rem;
+  }
+
+  .carte-competence span {
+    font-size: 0.68rem;
+  }
+
+  .grille-rapide {
+    grid-template-columns: 1fr;
+  }
+
+  .section-contact {
+    padding: 24px;
+  }
+
+  .footer-site {
+    align-items: flex-start;
+    flex-direction: column;
+    width: min(100% - 24px, 1180px);
+  }
+}

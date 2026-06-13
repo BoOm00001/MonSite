@@ -1,4 +1,4 @@
-﻿// Chérif : Ce fichier teste la barre latérale du portfolio.
+// Chérif : Ce fichier teste la barre latérale du portfolio.
 // Il vérifie que les options de navigation visuelle restent affichées correctement.
 import { render, screen } from '@testing-library/react'
 import BarreLaterale from '../../src/components/BarreLaterale.jsx'
@@ -10,9 +10,9 @@ describe('BarreLaterale', () => {
     render(<BarreLaterale />)
 
     expect(screen.getByRole('link', { name: /^Accueil$/i })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Carrière informatique/i })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Portfolio \/ Projets/i })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Parcours hors informatique/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /^Carrière$/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /^Portfolio$/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /^Parcours$/i })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /^CV$/i })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /^Contact$/i })).toBeInTheDocument()
   })

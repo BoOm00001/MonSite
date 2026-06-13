@@ -1,0 +1,72 @@
+.accueil {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+  align-items: center;
+  gap: 80px;
+  height: 100%;
+  min-height: 0;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 100px 32px 40px 110px; /* Réduit le padding droit de 64px à 32px pour pousser le profil plus à droite */
+}
+
+.contenu-accueil {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform: translateY(10px); /* Monte le texte à la limite indiquée (de 55px à 10px) */
+}
+
+.titre-accueil {
+  max-width: 760px;
+  margin: 22px 0 0;
+  color: #ff6b6b;
+  font-size: clamp(1.28rem, 2.4vw, 2rem);
+  font-weight: 850;
+}
+
+.texte-accueil {
+  max-width: 720px;
+  margin: 22px 0 0;
+  font-size: 1.08rem;
+}
+
+.actions-accueil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.visuel-accueil {
+  display: grid;
+  place-items: center;
+  transform: translateY(-150px); /* Monte encore plus la carte de profil (de -110px à -150px) */
+}
+
+/* Texte d'accueil animé (DecryptedText) */
+.salutation {
+  margin: 0 0 24px;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-weight: 900;
+  color: #f4f0e8;
+}
+
+.texte-decrypte-salutation {
+  cursor: default;
+}
+
+.lettre-revelee {
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+.salutation .lettre-revelee {
+  color: #f4f0e8;
+}
+
+.lettre-cryptee {
+  color: #ff6b6b;
+  opacity: 0.7;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}

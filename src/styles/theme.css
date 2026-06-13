@@ -1,0 +1,100 @@
+.coquille-application[data-theme='clair'] {
+  color: #17211e;
+  background: linear-gradient(145deg, #fff7f4 0%, #f8f0ed 54%, #fff1f1 100%);
+  --panneau-bg: rgba(255, 255, 255, 0.6);
+}
+
+.coquille-application[data-theme='clair'] .header-site,
+.coquille-application[data-theme='clair'] .rail-lateral {
+  border-color: rgba(21, 38, 34, 0.12);
+  background: rgba(255, 250, 240, 0.88);
+}
+
+.coquille-application[data-theme='clair'] .header-marque,
+.coquille-application[data-theme='clair'] .header-marque-nom,
+.coquille-application[data-theme='clair'] h1,
+.coquille-application[data-theme='clair'] h2,
+.coquille-application[data-theme='clair'] h3 {
+  color: #14201d;
+}
+
+.coquille-application[data-theme='clair'] p,
+.coquille-application[data-theme='clair'] .header-liens a,
+.coquille-application[data-theme='clair'] .lien-navigation-laterale,
+.coquille-application[data-theme='clair'] .texte-accueil,
+.coquille-application[data-theme='clair'] .carte-competence span {
+  color: #42534e;
+}
+
+.coquille-application[data-theme='clair'] .titre-accueil,
+.coquille-application[data-theme='clair'] .lien-navigation-laterale .icone,
+.coquille-application[data-theme='clair'] .carte-competence .icone,
+.coquille-application[data-theme='clair'] .header-liens a:hover,
+.coquille-application[data-theme='clair'] .header-liens a:focus-visible,
+.coquille-application[data-theme='clair'] .theme-button {
+  color: #dc2626;
+}
+
+.coquille-application[data-theme='clair'] .surtitre,
+.coquille-application[data-theme='clair'] .carte-competence strong,
+.coquille-application[data-theme='clair'] .header-action {
+  color: #b91c1c;
+}
+
+.coquille-application[data-theme='clair'] .header-liens a:hover,
+.coquille-application[data-theme='clair'] .header-liens a:focus-visible,
+.coquille-application[data-theme='clair'] .lien-navigation-laterale:hover,
+.coquille-application[data-theme='clair'] .lien-navigation-laterale:focus-visible {
+  background: rgba(220, 38, 38, 0.09);
+}
+
+.coquille-application[data-theme='clair'] .header-action,
+.coquille-application[data-theme='clair'] .theme-button,
+.coquille-application[data-theme='clair'] .bouton-secondaire,
+.coquille-application[data-theme='clair'] .panneau-profil,
+.coquille-application[data-theme='clair'] .carte-competence,
+.coquille-application[data-theme='clair'] .lien-navigation-laterale {
+  border-color: rgba(21, 38, 34, 0.14);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.coquille-application[data-theme='clair'] .bouton-principal,
+.coquille-application[data-theme='clair'] .carte-profil,
+.coquille-application[data-theme='clair'] .header-sigle {
+  color: #fff8ef;
+  background: #dc2626;
+}
+
+.coquille-application[data-theme='clair'] .bouton-secondaire {
+  color: #14201d;
+}
+
+.coquille-application[data-theme='clair'] .panneau-profil {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.68), rgba(220, 38, 38, 0.12));
+  box-shadow: 0 24px 60px rgba(21, 38, 34, 0.14);
+}
+
+.coquille-application[data-theme='clair'] .carte-competence {
+  box-shadow: 0 14px 30px rgba(21, 38, 34, 0.12);
+}
+
+.coquille-application[data-theme='clair'] .theme-button:hover,
+.coquille-application[data-theme='clair'] .theme-button:focus-visible {
+  color: #fff8ef;
+  background: #dc2626;
+}
+
+.coquille-application[data-theme='clair'] .header-action:hover,
+.coquille-application[data-theme='clair'] .header-action:focus-visible {
+  color: #fff8ef;
+  background: #dc2626;
+}
+
+.coquille-application[data-theme='clair'] .salutation,
+.coquille-application[data-theme='clair'] .salutation .lettre-revelee {
+  color: #14201d;
+}
+
+.coquille-application[data-theme='clair'] .lettre-cryptee {
+  color: #dc2626;
+}

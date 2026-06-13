@@ -1,4 +1,4 @@
-﻿export const profil = {
+export const profil = {
   nom: 'Chérif Ouattara',
   titre: 'Développeur junior en programmation, bases de données et serveurs',
   courtePresentation:
@@ -8,16 +8,16 @@
 }
 
 export const liensNavigation = [
-  { libelle: 'GitHub', lien: '#accueil', icone: 'code' },
-  { libelle: 'LinkedIn', lien: '#accueil', icone: 'reseau' },
+  { libelle: 'GitHub', lien: '#accueil', icone: 'github' },
+  { libelle: 'LinkedIn', lien: '#accueil', icone: 'linkedin' },
   { libelle: 'CV', lien: '#accueil', icone: 'fichier' },
 ]
 
 export const liensNavigationLaterale = [
   { libelle: 'Accueil', lien: '#accueil', icone: 'accueil' },
-  { libelle: 'Carrière informatique', lien: '#accueil', icone: 'code' },
-  { libelle: 'Portfolio / Projets', lien: '#accueil', icone: 'portfolio' },
-  { libelle: 'Parcours hors informatique', lien: '#accueil', icone: 'parcours' },
+  { libelle: 'Carrière', lien: '#accueil', icone: 'code' },
+  { libelle: 'Portfolio', lien: '#accueil', icone: 'portfolio' },
+  { libelle: 'Parcours', lien: '#accueil', icone: 'parcours' },
   { libelle: 'CV', lien: '#accueil', icone: 'fichier' },
   { libelle: 'Contact', lien: '#accueil', icone: 'courriel' },
 ]

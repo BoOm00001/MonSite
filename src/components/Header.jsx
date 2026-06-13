@@ -1,17 +1,17 @@
-﻿import { liensNavigation, profil } from '../data/donneesSite.js'
+import { liensNavigation, profil } from '../data/donneesSite.js'
 import Icone from './Icone.jsx'
 
-function BarreNavigation({ auChangementTheme, theme }) {
+function Header({ auChangementTheme, theme }) {
   const themeEstClair = theme === 'clair'
 
   return (
-    <header className="entete-site">
-      <nav className="barre-navigation" aria-label="Navigation supérieure">
-        <a className="marque" href="#accueil" aria-label="Retour à l’accueil">
-          <span className="marque-sigle">CO</span>
-          <span>{profil.nom}</span>
+    <header className="header-site">
+      <nav className="header-navigation" aria-label="Navigation supérieure">
+        <a className="header-marque" href="#accueil" aria-label="Retour à l'accueil">
+          <span className="header-sigle">CO</span>
+          <span className="header-marque-nom">{profil.nom}</span>
         </a>
-        <div className="liens-navigation">
+        <div className="header-liens">
           {liensNavigation.map((lienNavigation) => (
             <a key={lienNavigation.libelle} href={lienNavigation.lien}>
               <Icone nom={lienNavigation.icone} />
@@ -19,18 +19,18 @@ function BarreNavigation({ auChangementTheme, theme }) {
             </a>
           ))}
         </div>
-        <div className="actions-entete">
+        <div className="header-actions">
           <button
             aria-label={themeEstClair ? 'Activer le thème sombre' : 'Activer le thème clair'}
             aria-pressed={themeEstClair}
-            className="bouton-theme"
+            className="theme-button"
             onClick={auChangementTheme}
             type="button"
           >
             <Icone nom={themeEstClair ? 'lune' : 'soleil'} />
             {themeEstClair ? 'Sombre' : 'Clair'}
           </button>
-          <a className="action-entete" href="mailto:contact@example.com">
+          <a className="header-action" href="mailto:contact@example.com">
             <Icone nom="courriel" />
             Me contacter
           </a>
@@ -40,4 +40,4 @@ function BarreNavigation({ auChangementTheme, theme }) {
   )
 }
 
-export default BarreNavigation
+export default Header

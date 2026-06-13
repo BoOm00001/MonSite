@@ -1,0 +1,65 @@
+.rail-lateral {
+  position: fixed;
+  top: 120px;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1px 1fr;
+  width: 140px;
+  border-right: 1px solid rgba(244, 240, 232, 0.1);
+  background: rgba(13, 17, 16, 0.76);
+  backdrop-filter: blur(14px);
+}
+
+.ligne-rail-lateral {
+  width: 1px;
+  margin: 28px 0;
+  background: linear-gradient(180deg, transparent, rgba(239, 68, 68, 0.52), transparent);
+}
+
+.navigation-laterale {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 10px;
+}
+
+.lien-navigation-laterale {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  min-height: 80px;
+  border: 1px solid rgba(244, 240, 232, 0.08);
+  border-radius: 8px;
+  padding: 12px 8px;
+  color: #f4f0e8;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.lien-navigation-laterale .icone {
+  width: 32px;
+  height: 32px;
+  color: #ff6b6b;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+
+.lien-navigation-laterale:hover,
+.lien-navigation-laterale:focus-visible {
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #f4f0e8;
+  background: rgba(239, 68, 68, 0.12);
+  transform: scale(1.06);
+}
+
+.lien-navigation-laterale:hover .icone {
+  transform: scale(1.1);
+}

@@ -1,7 +1,7 @@
-﻿import { projets } from '../data/donneesSite.js'
-import Icone from './Icone.jsx'
+import { projets } from '../../data/donneesSite.js'
+import Icone from '../Icone.jsx'
 
-function ProjetsEnAvant() {
+function SectionProjets() {
   return (
     <section className="enveloppe-section section-projets" id="projets">
       <div className="entete-section">
@@ -34,4 +34,4 @@ function ProjetsEnAvant() {
   )
 }
 
-export default ProjetsEnAvant
+export default SectionProjets

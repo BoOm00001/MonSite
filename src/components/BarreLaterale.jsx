@@ -1,4 +1,4 @@
-﻿import { liensNavigationLaterale } from '../data/donneesSite.js'
+import { liensNavigationLaterale } from '../data/donneesSite.js'
 import Icone from './Icone.jsx'
 
 function BarreLaterale() {

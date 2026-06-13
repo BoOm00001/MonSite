@@ -1,0 +1,37 @@
+.coquille-application {
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(145deg, #130f10 0%, #171111 52%, #0d1110 100%);
+}
+
+.contenu-page {
+  height: calc(100vh - 120px);
+  margin-left: 140px;
+  overflow: hidden;
+  position: relative;
+  z-index: 2; /* Passe le contenu devant le canvas PixelCard */
+}
+
+.contenu-page main {
+  height: 100%;
+}
+
+.enveloppe-section {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 0;
+  scroll-margin-top: 96px;
+}
+
+.entete-section {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 28px;
+}
+
+.section-divisee {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: start;
+  gap: 44px;
+}

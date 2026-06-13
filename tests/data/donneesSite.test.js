@@ -1,4 +1,4 @@
-﻿// Chérif : Ce fichier teste la structure des données statiques du portfolio.
+// Chérif : Ce fichier teste la structure des données statiques du portfolio.
 // Il protège les informations principales du site, comme le profil, la navigation et les projets.
 import {
   forcesProfessionnelles,
@@ -43,9 +43,9 @@ describe('données statiques du portfolio', () => {
     expect(liensNavigationLaterale).toEqual(expect.any(Array))
     expect(liensNavigationLaterale.map((lienNavigation) => lienNavigation.libelle)).toEqual([
       'Accueil',
-      'Carrière informatique',
-      'Portfolio / Projets',
-      'Parcours hors informatique',
+      'Carrière',
+      'Portfolio',
+      'Parcours',
       'CV',
       'Contact',
     ])

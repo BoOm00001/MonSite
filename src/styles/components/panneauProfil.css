@@ -1,0 +1,255 @@
+/* Styles specifiques au composant PanneauProfil */
+:root {
+  --panneau-bg: rgba(20, 24, 23, 0.85);
+}
+
+.panneau-profil {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 510px);
+  aspect-ratio: 1;
+  overflow: visible;
+
+  /* Variables de configuration des cartes competences */
+  --taille-profil: 340px;
+  --rayon-profil: 170px;
+  --largeur-carte-competence: 230px;
+  --hauteur-carte-competence: 92px;
+  --rayon-carte-competence: 24px;
+  --padding-carte-competence: 14px 16px;
+  --distance-carte-competence: 34px;
+  --rapprochement-carte: 6px;
+  --taille-icone-carte-competence: 52px;
+
+  /* Variables de l'effet gooey (pont liquide entre sphère et cartes) */
+  --largeur-fusion-profil: 76px;
+  --hauteur-fusion-profil: 58px;
+
+  /* Parametres du BorderGlow */
+  --card-bg: var(--panneau-bg, rgba(20, 24, 23, 0.85));
+  --edge-sensitivity: 40;
+  --border-radius: 10px;
+  --glow-padding: 50px;
+  --cone-spread: 20;
+  --fill-opacity: 0.15;
+
+  /* Couleurs de la lueur */
+  --glow-color: hsl(0deg 100% 50% / 100%);
+  --glow-color-60: hsl(0deg 100% 50% / 72%);
+  --glow-color-50: hsl(0deg 100% 50% / 60%);
+  --glow-color-40: hsl(0deg 100% 50% / 48%);
+  --glow-color-30: hsl(0deg 100% 50% / 36%);
+  --glow-color-20: hsl(0deg 100% 50% / 24%);
+  --glow-color-10: hsl(0deg 100% 50% / 12%);
+
+  /* Degrades du maillage */
+  --gradient-one: radial-gradient(at 80% 55%, #ef4444 0px, transparent 50%);
+  --gradient-two: radial-gradient(at 69% 34%, #f87171 0px, transparent 50%);
+  --gradient-three: radial-gradient(at 8% 6%, #991b1b 0px, transparent 50%);
+  --gradient-four: radial-gradient(at 41% 38%, #ef4444 0px, transparent 50%);
+  --gradient-five: radial-gradient(at 86% 85%, #f87171 0px, transparent 50%);
+  --gradient-six: radial-gradient(at 82% 18%, #991b1b 0px, transparent 50%);
+  --gradient-seven: radial-gradient(at 51% 4%, #f87171 0px, transparent 50%);
+  --gradient-base: linear-gradient(#ef4444 0 100%);
+}
+
+.panneau-profil .border-glow-inner {
+  overflow: visible;
+}
+
+.panneau-profil-scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.filtre-gooey-profil {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.couche-liquide-profil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+  filter: url("#gooey-profil");
+}
+
+.forme-liquide {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+  background: #ef4444;
+  box-shadow: 0 14px 30px rgba(239, 68, 68, 0.14);
+  pointer-events: none;
+}
+
+.forme-liquide-sphere {
+  top: 50%;
+  left: 50%;
+  width: var(--taille-profil);
+  height: var(--taille-profil);
+  transform: translate(-50%, -50%);
+}
+
+.forme-liquide-react,
+.forme-liquide-python {
+  width: var(--largeur-fusion-profil);
+  height: var(--hauteur-fusion-profil);
+  opacity: 0.95;
+}
+
+.forme-liquide-react {
+  top: 24%;
+  right: 18%;
+  border-radius: 60% 40% 52% 48% / 44% 58% 42% 56%;
+  transform: rotate(-12deg);
+}
+
+.forme-liquide-python {
+  bottom: 24%;
+  left: 18%;
+  border-radius: 48% 52% 42% 58% / 56% 40% 60% 44%;
+  transform: rotate(-12deg);
+}
+
+.carte-profil {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: var(--taille-profil);
+  height: var(--taille-profil);
+  border: 1.5px solid rgba(239, 68, 68, 0.38);
+  border-radius: 50%;
+  overflow: hidden;
+  padding: 28px;
+  color: #fff8ef;
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at 35% 28%,
+      rgba(255, 255, 255, 0.16) 0%,
+      #f04444 28%,
+      #ef4444 68%,
+      #dc2626 100%
+    );
+  box-shadow:
+    0 28px 70px rgba(239, 68, 68, 0.22),
+    inset -18px -22px 40px rgba(120, 18, 18, 0.18),
+    inset 14px 16px 26px rgba(255, 255, 255, 0.08);
+}
+
+.carte-profil::before,
+.carte-profil::after {
+  display: none;
+}
+
+.carte-profil strong {
+  margin-top: 10px;
+  font-size: 1.15rem;
+}
+
+.carte-profil small {
+  color: rgba(255, 248, 239, 0.78);
+  font-size: 0.88rem;
+  margin-top: 4px;
+}
+
+.initiales-profil {
+  font-size: 4.8rem;
+  font-weight: 950;
+  line-height: 1;
+}
+
+.carte-competence {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: var(--largeur-carte-competence);
+  min-height: var(--hauteur-carte-competence);
+  border: 1.2px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--rayon-carte-competence);
+  padding: var(--padding-carte-competence);
+  background: rgba(30, 16, 16, 0.92);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
+}
+
+.carte-competence .icone {
+  width: var(--taille-icone-carte-competence);
+  height: var(--taille-icone-carte-competence);
+  flex-shrink: 0;
+  color: #ff6b6b;
+}
+
+.carte-competence-texte {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.carte-competence strong {
+  color: #ff6b6b;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.carte-competence span {
+  color: #aab8b1;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+.competence-haut-gauche {
+  top: var(--distance-carte-competence);
+  left: var(--distance-carte-competence);
+  transform: translate(
+    var(--rapprochement-carte),
+    var(--rapprochement-carte)
+  );
+}
+
+.competence-haut-droite,
+.competence-haut {
+  top: var(--distance-carte-competence);
+  right: var(--distance-carte-competence);
+  transform: translate(
+    calc(-1 * var(--rapprochement-carte)),
+    var(--rapprochement-carte)
+  );
+}
+
+.competence-bas-gauche,
+.competence-milieu {
+  bottom: var(--distance-carte-competence);
+  left: var(--distance-carte-competence);
+  transform: translate(
+    var(--rapprochement-carte),
+    calc(-1 * var(--rapprochement-carte))
+  );
+}
+
+.competence-bas-droite,
+.competence-bas {
+  right: var(--distance-carte-competence);
+  bottom: var(--distance-carte-competence);
+  transform: translate(
+    calc(-1 * var(--rapprochement-carte)),
+    calc(-1 * var(--rapprochement-carte))
+  );
+}
