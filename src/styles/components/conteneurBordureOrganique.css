@@ -48,13 +48,23 @@
   filter: url(#halo-organique);
   mix-blend-mode: screen;
   animation: pulsation-bordure-vivante var(--duree-animation-organique, 8s) ease-in-out infinite;
-  /* Seule la LIGNE capte le pointeur (l'intérieur transparent laisse passer les
-     clics) : on peut l'attraper pour redimensionner la silhouette au glisser. */
+  pointer-events: none;
+}
+
+.forme-organique-zone-redimensionnement {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   pointer-events: stroke;
-  cursor: default;
+  cursor: nwse-resize;
   touch-action: none;
 }
 
+.forme-organique-zone-redimensionnement:active {
+  cursor: nwse-resize;
+}
 /* ---- Contenu intérieur — toujours stable ---- */
 
 .contenu-bordure-organique {

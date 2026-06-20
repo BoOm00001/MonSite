@@ -56,6 +56,36 @@ function construireChemin(points) {
   return `${d} Z`
 }
 
+function mesurerEcartDepuisCentre(evenement, section) {
+  const rectangle = section.getBoundingClientRect()
+  const centreX = rectangle.left + rectangle.width / 2
+  const centreY = rectangle.top + rectangle.height / 2
+
+  return {
+    x: evenement.clientX - centreX,
+    y: evenement.clientY - centreY,
+  }
+}
+
+function determinerCurseurRedimensionnement(evenement, section) {
+  if (!section) return 'nwse-resize'
+
+  const ecart = mesurerEcartDepuisCentre(evenement, section)
+  const distanceX = Math.abs(ecart.x)
+  const distanceY = Math.abs(ecart.y)
+
+  if (distanceX > distanceY * 1.8) return 'ew-resize'
+  if (distanceY > distanceX * 1.8) return 'ns-resize'
+
+  return ecart.x * ecart.y >= 0 ? 'nwse-resize' : 'nesw-resize'
+}
+
+function mesurerDistanceRedimensionnement(evenement, section) {
+  if (!section) return 0
+
+  const ecart = mesurerEcartDepuisCentre(evenement, section)
+  return Math.hypot(ecart.x, ecart.y)
+}
 const POINTS_BASE = analyserPoints(cheminSilhouetteReference)
 const CENTRE_X = 60
 const CENTRE_Y = 80
@@ -69,6 +99,7 @@ export default function ConteneurBordureOrganique({
   couleurFondPersonnalisee = couleurFond,
 }) {
   const refBordure = useRef(null)
+  const refZoneRedimensionnement = useRef(null)
   const refSection = useRef(null)
   const echelleRef = useRef(1)
   const glisserRef = useRef(null)
@@ -87,9 +118,14 @@ export default function ConteneurBordureOrganique({
     const path = refBordure.current
     if (!path) return undefined
 
+    const mettreAJourCheminBordure = (chemin) => {
+      path.setAttribute('d', chemin)
+      refZoneRedimensionnement.current?.setAttribute('d', chemin)
+    }
+
     // Mouvement réduit : on fige la silhouette de base, sans boucle d'animation.
     if (animationsReduites) {
-      path.setAttribute('d', construireChemin(POINTS_BASE))
+      mettreAJourCheminBordure(construireChemin(POINTS_BASE))
       return undefined
     }
 
@@ -112,7 +148,7 @@ export default function ConteneurBordureOrganique({
         return { x: p.x + dx * k, y: p.y + dy * k }
       })
 
-      path.setAttribute('d', construireChemin(points))
+      mettreAJourCheminBordure(construireChemin(points))
       raf = requestAnimationFrame(animer)
     }
 
@@ -120,17 +156,29 @@ export default function ConteneurBordureOrganique({
     return () => cancelAnimationFrame(raf)
   }, [animationsReduites])
 
-  // Redimensionnement par glisser sur la ligne (la bordure capte le pointeur,
-  // un glisser vertical change l'échelle ; on agit en impératif pour ne pas
-  // re-rendre le composant et donc ne pas interrompre l'animation rAF du tracé).
-  const auPointerDownBordure = (evenement) => {
-    evenement.currentTarget.setPointerCapture(evenement.pointerId)
-    glisserRef.current = { yDepart: evenement.clientY, echelleDepart: echelleRef.current }
+  // Redimensionnement par glisser sur la ligne invisible : le mouvement est calcule
+  // depuis le centre pour que les cotes et les angles reagissent naturellement.
+  const appliquerCurseurRedimensionnement = (evenement) => {
+    const curseur = determinerCurseurRedimensionnement(evenement, refSection.current)
+    evenement.currentTarget.style.cursor = curseur
   }
+
+  const auPointerDownBordure = (evenement) => {
+    appliquerCurseurRedimensionnement(evenement)
+    evenement.currentTarget.setPointerCapture(evenement.pointerId)
+    glisserRef.current = {
+      distanceDepart: mesurerDistanceRedimensionnement(evenement, refSection.current),
+      echelleDepart: echelleRef.current,
+    }
+  }
+
   const auPointerMoveBordure = (evenement) => {
+    appliquerCurseurRedimensionnement(evenement)
     if (!glisserRef.current || !refSection.current) return
-    const delta = (glisserRef.current.yDepart - evenement.clientY) * 0.004
-    // Échelle max dynamique : la silhouette ne dépasse jamais la page (offsetWidth
+
+    const distanceActuelle = mesurerDistanceRedimensionnement(evenement, refSection.current)
+    const delta = (distanceActuelle - glisserRef.current.distanceDepart) * 0.004
+    // Echelle max dynamique : la silhouette ne depasse jamais la page (offsetWidth
     // /offsetHeight sont la taille de base, hors transform).
     const baseLargeur = refSection.current.offsetWidth || 1
     const baseHauteur = refSection.current.offsetHeight || 1
@@ -143,15 +191,20 @@ export default function ConteneurBordureOrganique({
     echelleRef.current = echelle
     refSection.current.style.transform = `scale(${echelle})`
   }
+
   const auPointerUpBordure = (evenement) => {
+    appliquerCurseurRedimensionnement(evenement)
     glisserRef.current = null
     try {
       evenement.currentTarget.releasePointerCapture(evenement.pointerId)
     } catch {
-      // capture déjà relâchée, rien à faire
+      // Capture deja relachee, rien a faire.
     }
   }
 
+  const auPointerLeaveBordure = (evenement) => {
+    if (!glisserRef.current) evenement.currentTarget.style.cursor = ''
+  }
   const styleConteneur = {
     transform: `scale(${echelleRef.current})`,
     '--duree-animation-organique': `${dureeAnimation}s`,
@@ -218,9 +271,19 @@ export default function ConteneurBordureOrganique({
           ref={refBordure}
           className="forme-organique-bordure-vivante"
           d={cheminSilhouetteReference}
+        />
+
+        {/* Zone invisible plus epaisse : elle rend la bordure facile a attraper
+            sans modifier l'apparence visuelle du conteneur. */}
+        <path
+          ref={refZoneRedimensionnement}
+          className="forme-organique-zone-redimensionnement"
+          d={cheminSilhouetteReference}
+          onPointerEnter={appliquerCurseurRedimensionnement}
           onPointerDown={auPointerDownBordure}
           onPointerMove={auPointerMoveBordure}
           onPointerUp={auPointerUpBordure}
+          onPointerLeave={auPointerLeaveBordure}
         />
       </svg>
 
