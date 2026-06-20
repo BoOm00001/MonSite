@@ -1,137 +1,156 @@
+/* ===== Conteneur Bordure Organique =====
+   Silhouette SVG organique pour le futur Chatbox de l'assistant d'accueil.
+   La couche visuelle (SVG) est séparée du contenu pour que les enfants restent stables.
+   ======================================== */
+
 .conteneur-bordure-organique {
   position: relative;
   isolation: isolate;
-  display: grid;
+  width: min(360px, 90vw);
   min-height: 460px;
-  width: min(100%, 420px);
-  overflow: hidden;
-  padding: clamp(20px, 4vw, 34px);
-  border-radius: var(--forme-de-base);
+  overflow: visible;
   color: #fff8ef;
-  background:
-    radial-gradient(circle at 20% 18%, rgba(255, 59, 59, 0.18), transparent 28%),
-    radial-gradient(circle at 84% 84%, rgba(255, 59, 59, 0.14), transparent 30%),
-    linear-gradient(145deg, rgba(18, 14, 15, 0.96), var(--couleur-fond-organique));
-  box-shadow:
-    0 26px 80px rgba(0, 0, 0, 0.46),
-    0 0 44px rgba(255, 59, 59, 0.16),
-    inset 0 0 34px rgba(255, 59, 59, 0.08);
-  transform: translate3d(0, 0, 0);
-  animation: respiration-bordure-organique var(--duree-animation) ease-in-out infinite alternate;
 }
 
-.conteneur-bordure-organique::before {
-  content: "";
+/* ---- SVG de silhouette ---- */
+
+.forme-organique-svg {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  padding: 1px;
-  border-radius: inherit;
-  background:
-    linear-gradient(135deg, transparent 0 13%, var(--couleur-bordure-organique) 32%, transparent 48%),
-    linear-gradient(235deg, transparent 0 16%, rgba(255, 110, 110, 0.82) 38%, transparent 58%),
-    linear-gradient(90deg, rgba(255, 59, 59, 0.28), rgba(255, 59, 59, 0.94), rgba(255, 59, 59, 0.22));
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   pointer-events: none;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
+  transform-origin: center;
+  animation: respiration-forme-organique var(--duree-animation-organique, 8s) ease-in-out infinite;
 }
 
-.conteneur-bordure-organique::after {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  z-index: -2;
-  border-radius: inherit;
-  background:
-    linear-gradient(rgba(255, 59, 59, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 59, 59, 0.055) 1px, transparent 1px);
-  background-size: 18px 18px;
-  opacity: 0.45;
-  pointer-events: none;
+.forme-organique-remplissage {
+  fill: var(--couleur-fond-organique, #0b090a);
 }
 
-.halo-bordure-organique,
-.texture-points-organique,
-.courbe-interne-organique {
-  position: absolute;
-  pointer-events: none;
+.forme-organique-bordure {
+  fill: none;
+  stroke: var(--couleur-bordure-organique, #ff3b3b);
+  stroke-width: 1.2;
+  filter: url(#halo-organique);
+  animation: pulsation-bordure-organique var(--duree-animation-organique, 8s) ease-in-out infinite;
 }
 
-.halo-bordure-organique {
-  inset: -18px;
-  z-index: -1;
-  border-radius: inherit;
-  background:
-    radial-gradient(circle at 7% 80%, rgba(255, 59, 59, 0.34), transparent 18%),
-    radial-gradient(circle at 91% 91%, rgba(255, 59, 59, 0.42), transparent 16%);
-  filter: blur(18px);
-  opacity: 0.72;
-}
+/* ---- Texture de points rouges ---- */
 
 .texture-points-organique {
-  inset: 12px auto 12px 12px;
-  width: 34%;
-  z-index: 0;
-  background-image: radial-gradient(circle, rgba(255, 59, 59, 0.5) 1px, transparent 1.6px);
-  background-size: 9px 9px;
-  mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 82%, transparent);
-  opacity: 0.36;
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 59, 59, 0.75) 1px,
+    transparent 1.6px
+  );
+  background-size: 12px 12px;
 }
 
-.courbe-interne-organique {
-  top: 0;
-  right: 0;
-  width: 44%;
-  height: 30%;
-  z-index: 0;
-  border: 1px solid rgba(255, 59, 59, 0.34);
-  border-top: 0;
-  border-left: 0;
-  border-radius: 0 0 0 100%;
-  box-shadow: 0 0 26px rgba(255, 59, 59, 0.13);
+.texture-points-organique-gauche {
+  left: 10%;
+  top: 22%;
+  width: 20%;
+  height: 56%;
+  opacity: 0.28;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 22%,
+    black 78%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 22%,
+    black 78%,
+    transparent 100%
+  );
 }
+
+.texture-points-organique-droite {
+  right: 10%;
+  bottom: 16%;
+  width: 20%;
+  height: 28%;
+  opacity: 0.18;
+  mask-image: radial-gradient(circle, black 0 45%, transparent 75%);
+  -webkit-mask-image: radial-gradient(circle, black 0 45%, transparent 75%);
+}
+
+/* ---- Contenu intérieur — toujours stable ---- */
 
 .contenu-bordure-organique {
   position: relative;
-  z-index: 1;
-  display: grid;
-  min-height: 100%;
-  border-radius: 28px;
+  z-index: 2;
+  min-height: 460px;
+  padding: clamp(44px, 6vw, 56px) clamp(36px, 5vw, 48px);
+  color: #fff8ef;
 }
+
+/* ---- Thème clair ---- */
 
 .coquille-application[data-theme='clair'] .conteneur-bordure-organique {
   color: #14201d;
-  background:
-    radial-gradient(circle at 20% 18%, rgba(220, 38, 38, 0.16), transparent 28%),
-    radial-gradient(circle at 84% 84%, rgba(220, 38, 38, 0.12), transparent 30%),
-    linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(255, 241, 241, 0.82));
-  box-shadow:
-    0 24px 60px rgba(21, 38, 34, 0.14),
-    0 0 34px rgba(220, 38, 38, 0.12),
-    inset 0 0 24px rgba(220, 38, 38, 0.08);
 }
 
-@keyframes respiration-bordure-organique {
-  from {
-    border-radius: var(--forme-de-base);
+.coquille-application[data-theme='clair'] .contenu-bordure-organique {
+  color: #14201d;
+}
+
+.coquille-application[data-theme='clair'] .forme-organique-remplissage {
+  fill: rgba(255, 248, 240, 0.92);
+}
+
+/* ---- Animations ---- */
+
+@keyframes respiration-forme-organique {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1);
   }
 
-  to {
-    border-radius: var(--forme-animee);
+  50% {
+    transform: scaleX(1.016) scaleY(0.993);
   }
 }
+
+@keyframes pulsation-bordure-organique {
+  0%,
+  100% {
+    stroke-opacity: 0.88;
+  }
+
+  50% {
+    stroke-opacity: 1;
+  }
+}
+
+/* ---- Accessibilité : mouvement réduit ---- */
 
 @media (prefers-reduced-motion: reduce) {
-  .conteneur-bordure-organique {
+  .forme-organique-svg,
+  .forme-organique-bordure {
     animation: none;
   }
 }
 
+/* ---- Responsive ---- */
+
 @media (max-width: 640px) {
   .conteneur-bordure-organique {
-    min-height: 360px;
-    width: 100%;
+    width: min(320px, 92vw);
+    min-height: 400px;
+  }
+
+  .contenu-bordure-organique {
+    min-height: 400px;
+    padding: 44px 34px;
   }
 }

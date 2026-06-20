@@ -1,7 +1,29 @@
+import { useState, useEffect } from 'react'
 import CarteCompetence from '../CarteCompetence.jsx'
 import LueurBordure from '../EffetsVisuels/LueurBordure.jsx'
 
+// Toutes les photos de profil du dossier images, chargées/optimisées par Vite.
+// import.meta.glob gère les noms de fichiers compliqués (ex. avec parenthèses).
+const modulesPhotos = import.meta.glob('../../data/images/*.{jpg,jpeg,png,webp}', {
+  eager: true,
+  import: 'default',
+})
+const photosProfil = Object.keys(modulesPhotos)
+  .sort()
+  .map((cle) => modulesPhotos[cle])
+
 function PanneauProfil() {
+  const [indexPhoto, setIndexPhoto] = useState(0)
+
+  // Fait alterner les photos en fondu toutes les 5 secondes.
+  useEffect(() => {
+    if (photosProfil.length <= 1) return undefined
+    const minuterie = setInterval(() => {
+      setIndexPhoto((precedent) => (precedent + 1) % photosProfil.length)
+    }, 5000)
+    return () => clearInterval(minuterie)
+  }, [])
+
   return (
     <LueurBordure
       className="panneau-profil"
@@ -40,7 +62,19 @@ function PanneauProfil() {
         </div>
 
         <div className="carte-profil">
-          <span className="initiales-profil">CO</span>
+          {photosProfil.length > 0 ? (
+            photosProfil.map((source, index) => (
+              <img
+                key={source}
+                className={`photo-profil${index === indexPhoto ? ' photo-profil--active' : ''}`}
+                src={source}
+                alt={index === indexPhoto ? 'Chérif Ouattara' : ''}
+                aria-hidden={index === indexPhoto ? undefined : 'true'}
+              />
+            ))
+          ) : (
+            <span className="initiales-profil">CO</span>
+          )}
           <strong>Chérif Ouattara</strong>
         </div>
 

@@ -1,6 +1,6 @@
-// Chérif : Ce fichier teste le conteneur visuel organique.
+// Chérif : Ce fichier teste le conteneur visuel organique basé sur SVG.
 // Il vérifie que le composant peut envelopper du contenu sans imposer une page ou un chatbot complet.
-// Ces tests protègent le composant de style avant son intégration future dans l'assistant d'accueil.
+// Ces tests protègent la structure du composant avant son intégration future dans l'assistant d'accueil.
 import { render, screen } from '@testing-library/react'
 import ConteneurBordureOrganique from '../../../src/components/EffetsVisuels/ConteneurBordureOrganique.jsx'
 
@@ -29,13 +29,42 @@ describe('ConteneurBordureOrganique', () => {
       />
     )
 
-    const conteneur = screen.getByLabelText('Conteneur visuel organique')
+    const conteneur = screen.getByLabelText('Conteneur visuel organique du Chatbox')
 
     expect(conteneur).toHaveClass('conteneur-bordure-organique')
     expect(conteneur).toHaveClass('variante-test')
     expect(conteneur).toHaveStyle({
       '--couleur-bordure-organique': '#ff2121',
       '--couleur-fond-organique': '#111111',
+    })
+  })
+
+  // Chérif : Ce test vérifie que le SVG décoratif est présent et caché aux lecteurs d'écran.
+  // Le SVG porte la silhouette organique ; il ne doit pas interférer avec l'accessibilité.
+  it("contient un SVG décoratif caché aux lecteurs d'écran", () => {
+    const { container } = render(
+      <ConteneurBordureOrganique>
+        <p>Contenu</p>
+      </ConteneurBordureOrganique>
+    )
+
+    const svg = container.querySelector('svg.forme-organique-svg')
+    expect(svg).toBeInTheDocument()
+    expect(svg).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  // Chérif : Ce test vérifie que les spans de texture décorative sont cachés aux lecteurs d'écran.
+  it("contient des éléments de texture cachés aux lecteurs d'écran", () => {
+    const { container } = render(
+      <ConteneurBordureOrganique>
+        <p>Contenu</p>
+      </ConteneurBordureOrganique>
+    )
+
+    const spans = container.querySelectorAll('.texture-points-organique')
+    expect(spans.length).toBeGreaterThan(0)
+    spans.forEach((span) => {
+      expect(span).toHaveAttribute('aria-hidden', 'true')
     })
   })
 })

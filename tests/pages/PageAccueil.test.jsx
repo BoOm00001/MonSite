@@ -34,7 +34,7 @@ describe('PageAccueil', () => {
   it('affiche le profil et les cartes de compétences', () => {
     render(<PageAccueil />)
 
-    expect(screen.getByText('CO')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Chérif Ouattara' })).toBeInTheDocument()
     expect(screen.getAllByText('Chérif Ouattara').length).toBeGreaterThanOrEqual(1)
     expect(screen.getByText('React')).toBeInTheDocument()
     expect(screen.getByText('Python')).toBeInTheDocument()

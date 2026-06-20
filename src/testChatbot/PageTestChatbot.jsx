@@ -8,7 +8,7 @@ function PageTestChatbot() {
   return (
     <PageDefaut etiquette="Bac à sable de l'assistant d'accueil">
       <ConteneurBordureOrganique>
-        <p> yoooolooo mothafucka</p>
+        <AssistantAccueil />
       </ConteneurBordureOrganique>
     </PageDefaut>
   )
