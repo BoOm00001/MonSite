@@ -1,0 +1,683 @@
+{
+"source": "assistant_accueil",
+"version": "1.2",
+"messageBienvenue": "Bonjour, bienvenue sur mon portfolio. Je peux vous aider à trouver rapidement les informations qui vous intéressent.",
+"objectifsVisite": [
+{
+"id": "stage",
+"libelle": "Proposer un stage",
+"description": "Le visiteur souhaite proposer ou discuter d'une opportunité de stage.",
+"prochaineEtape": "selection_profil"
+},
+{
+"id": "emploi",
+"libelle": "Proposer un emploi",
+"description": "Le visiteur souhaite discuter d'une opportunité d'emploi.",
+"prochaineEtape": "selection_profil"
+},
+{
+"id": "services_programmation",
+"libelle": "Demander un service de programmation",
+"description": "Le visiteur souhaite discuter d'un besoin en développement web, API, automatisation ou correction de bogues.",
+"prochaineEtape": "selection_profil"
+},
+{
+"id": "rendez_vous",
+"libelle": "Prendre rendez-vous",
+"description": "Le visiteur souhaite planifier un échange avec Chérif.",
+"prochaineEtape": "selection_profil"
+},
+{
+"id": "consultation_portfolio",
+"libelle": "Consulter le portfolio",
+"description": "Le visiteur souhaite découvrir les projets, le CV, les compétences ou le parcours.",
+"prochaineEtape": "selection_profil"
+},
+{
+"id": "contact_general",
+"libelle": "Contacter Chérif",
+"description": "Le visiteur souhaite entrer en contact sans préciser un contexte particulier.",
+"prochaineEtape": "selection_profil"
+},
+{
+"id": "autre",
+"libelle": "Autre",
+"description": "Le visiteur consulte le portfolio pour une autre raison.",
+"prochaineEtape": "selection_profil"
+}
+],
+"profilsVisiteurs": [
+{
+"id": "recruteur",
+"libelle": "Recruteur",
+"description": "Je souhaite évaluer le profil professionnel, les compétences et les projets.",
+"champsDemandes": [
+"nomCompagnie",
+"typeOpportunite",
+"secteurRecherche",
+"posteRecherche",
+"informationRecherchee"
+]
+},
+{
+"id": "employeur",
+"libelle": "Employeur",
+"description": "Je veux comprendre si ce profil peut répondre à un besoin professionnel.",
+"champsDemandes": [
+"nomCompagnie",
+"typeOpportunite",
+"secteurRecherche",
+"posteRecherche",
+"informationRecherchee"
+]
+},
+{
+"id": "client_potentiel",
+"libelle": "Client potentiel",
+"description": "Je souhaite discuter d'un besoin en programmation, en site web ou en automatisation.",
+"champsDemandes": [
+"typeService",
+"descriptionBesoin",
+"urgenceProjet",
+"modeContactSouhaite"
+]
+},
+{
+"id": "professeur",
+"libelle": "Professeur",
+"description": "Je souhaite consulter le parcours, les apprentissages et les projets réalisés.",
+"champsDemandes": [
+"informationRecherchee",
+"modeContactSouhaite"
+]
+},
+{
+"id": "developpeur",
+"libelle": "Développeur",
+"description": "Je veux regarder la structure du portfolio, les technologies et la démarche technique.",
+"champsDemandes": [
+"informationRecherchee",
+"modeContactSouhaite"
+]
+},
+{
+"id": "visiteur_curieux",
+"libelle": "Visiteur curieux",
+"description": "Je découvre le portfolio et je souhaite avoir un aperçu rapide du contenu.",
+"champsDemandes": []
+},
+{
+"id": "autre",
+"libelle": "Autre",
+"description": "Je consulte le portfolio pour une raison différente ou non précisée.",
+"champsDemandes": [
+"informationRecherchee",
+"modeContactSouhaite"
+]
+}
+],
+"typesOpportunite": [
+{
+"id": "stage",
+"libelle": "Stage",
+"description": "Possibilité de stage ou d'expérience supervisée."
+},
+{
+"id": "emploi",
+"libelle": "Emploi",
+"description": "Possibilité d'emploi à temps partiel, temps plein ou autre."
+},
+{
+"id": "contrat",
+"libelle": "Contrat",
+"description": "Contrat temporaire ou mission précise."
+},
+{
+"id": "mandat",
+"libelle": "Mandat",
+"description": "Mandat indépendant ou service ponctuel."
+},
+{
+"id": "collaboration",
+"libelle": "Collaboration",
+"description": "Discussion pour collaborer sur un projet."
+},
+{
+"id": "autre",
+"libelle": "Autre",
+"description": "Autre type d'opportunité."
+}
+],
+"secteursRecherche": [
+{
+"id": "informatique",
+"libelle": "Informatique",
+"description": "Intérêt pour le profil informatique général.",
+"sectionRecommandee": "competences"
+},
+{
+"id": "developpement_web",
+"libelle": "Développement web",
+"description": "Intérêt pour les compétences et projets web.",
+"sectionRecommandee": "projets"
+},
+{
+"id": "developpement_full_stack",
+"libelle": "Développement full stack",
+"description": "Intérêt pour le profil de développeur full stack junior.",
+"sectionRecommandee": "projets"
+},
+{
+"id": "support_ti",
+"libelle": "Support TI",
+"description": "Intérêt pour les compétences techniques et le support informatique.",
+"sectionRecommandee": "cv"
+},
+{
+"id": "cuisine",
+"libelle": "Cuisine",
+"description": "Intérêt pour l'expérience en cuisine.",
+"sectionRecommandee": "cv"
+},
+{
+"id": "entretien_menager",
+"libelle": "Entretien ménager",
+"description": "Intérêt pour l'expérience en entretien ménager.",
+"sectionRecommandee": "cv"
+},
+{
+"id": "service_client",
+"libelle": "Service client",
+"description": "Intérêt pour l'expérience en service à la clientèle.",
+"sectionRecommandee": "cv"
+},
+{
+"id": "autre",
+"libelle": "Autre",
+"description": "Secteur différent ou à préciser plus tard.",
+"sectionRecommandee": "contact"
+}
+],
+"servicesProgrammation": [
+{
+"id": "site_web",
+"libelle": "Site web",
+"description": "Création ou amélioration d'un site web.",
+"sectionRecommandee": "contact"
+},
+{
+"id": "application_web",
+"libelle": "Application web",
+"description": "Création d'une application web simple ou d'un outil interactif.",
+"sectionRecommandee": "contact"
+},
+{
+"id": "api_backend",
+"libelle": "API backend",
+"description": "Création ou amélioration d'une API backend.",
+"sectionRecommandee": "contact"
+},
+{
+"id": "automatisation",
+"libelle": "Automatisation",
+"description": "Automatisation de tâches répétitives avec scripts ou outils web.",
+"sectionRecommandee": "contact"
+},
+{
+"id": "correction_bug",
+"libelle": "Correction de bogue",
+"description": "Aide pour corriger un problème dans un site, une application ou un script.",
+"sectionRecommandee": "contact"
+},
+{
+"id": "consultation",
+"libelle": "Consultation",
+"description": "Discussion pour comprendre un besoin technique et proposer une direction.",
+"sectionRecommandee": "contact"
+},
+{
+"id": "autre",
+"libelle": "Autre",
+"description": "Besoin de programmation différent ou à préciser.",
+"sectionRecommandee": "contact"
+}
+],
+"intentionsVisite": [
+{
+"id": "voir_projets",
+"libelle": "Voir les projets",
+"description": "Le visiteur souhaite consulter les projets réalisés ou en préparation.",
+"sectionRecommandee": "projets",
+"messageReponse": "Parfait, je vous propose de commencer par la section des projets."
+},
+{
+"id": "voir_cv",
+"libelle": "Voir le CV",
+"description": "Le visiteur veut accéder au CV ou aux informations professionnelles synthétiques.",
+"sectionRecommandee": "cv",
+"messageReponse": "Très bien, la section CV sera la meilleure entrée pour obtenir une vue d'ensemble."
+},
+{
+"id": "voir_competences",
+"libelle": "Voir les compétences",
+"description": "Le visiteur souhaite comprendre les compétences techniques mises en avant.",
+"sectionRecommandee": "competences",
+"messageReponse": "Je vous recommande de consulter la section des compétences techniques."
+},
+{
+"id": "voir_parcours",
+"libelle": "Voir le parcours",
+"description": "Le visiteur veut en apprendre davantage sur le cheminement scolaire et professionnel.",
+"sectionRecommandee": "parcours",
+"messageReponse": "Je vous propose de commencer par la section du parcours."
+},
+{
+"id": "contacter",
+"libelle": "Contacter",
+"description": "Le visiteur souhaite prendre contact ou proposer une opportunité.",
+"sectionRecommandee": "contact",
+"messageReponse": "Parfait, je peux vous orienter vers la section de contact."
+},
+{
+"id": "prendre_rendez_vous",
+"libelle": "Prendre rendez-vous",
+"description": "Le visiteur souhaite planifier un échange avec Chérif selon le contexte de sa visite.",
+"sectionRecommandee": "contact",
+"messageReponse": "Parfait, je vous propose de passer par la section contact pour planifier un échange avec moi."
+},
+{
+"id": "proposer_stage",
+"libelle": "Proposer un stage",
+"description": "Le visiteur souhaite discuter d'une possibilité de stage.",
+"sectionRecommandee": "contact",
+"messageReponse": "Parfait, je vous propose de consulter rapidement mon profil et de me contacter pour discuter du stage."
+},
+{
+"id": "proposer_emploi",
+"libelle": "Proposer un emploi",
+"description": "Le visiteur souhaite discuter d'une possibilité d'emploi.",
+"sectionRecommandee": "contact",
+"messageReponse": "Très bien, je vous propose de consulter mon CV et de passer par la section contact."
+},
+{
+"id": "engager_programmeur",
+"libelle": "Engager un programmeur",
+"description": "Le visiteur souhaite discuter d'un service de programmation, de site web, d'API ou d'automatisation.",
+"sectionRecommandee": "contact",
+"messageReponse": "Parfait, je peux vous orienter vers mes projets et la section contact pour discuter du besoin."
+},
+{
+"id": "decouvrir_portfolio",
+"libelle": "Découvrir le portfolio",
+"description": "Le visiteur souhaite simplement découvrir le site et comprendre le profil général.",
+"sectionRecommandee": "accueil",
+"messageReponse": "Commençons par l'accueil pour avoir une première vue claire du portfolio."
+}
+],
+"contextesRendezVous": [
+{
+"id": "stage",
+"libelle": "Stage",
+"description": "Discussion concernant une possibilité de stage.",
+"sectionRecommandee": "contact"
+},
+{
+"id": "emploi_informatique",
+"libelle": "Emploi informatique",
+"description": "Discussion concernant un poste en programmation, développement web ou support technique.",
+"sectionRecommandee": "contact"
+},
+{
+"id": "emploi_general",
+"libelle": "Emploi général",
+"description": "Discussion concernant une opportunité professionnelle générale.",
+"sectionRecommandee": "contact"
+},
+{
+"id": "service_programmation",
+"libelle": "Service de programmation",
+"description": "Discussion concernant un besoin en développement web, automatisation, API ou correction de bogues.",
+"sectionRecommandee": "contact"
+},
+{
+"id": "projet_web",
+"libelle": "Projet web",
+"description": "Discussion concernant la création, l'amélioration ou la maintenance d'un site web.",
+"sectionRecommandee": "contact"
+},
+{
+"id": "discussion_academique",
+"libelle": "Discussion académique",
+"description": "Discussion concernant le parcours, les apprentissages, un projet scolaire ou une recommandation.",
+"sectionRecommandee": "contact"
+},
+{
+"id": "autre",
+"libelle": "Autre",
+"description": "Discussion concernant un contexte différent ou à préciser plus tard.",
+"sectionRecommandee": "contact"
+}
+],
+"modesContact": [
+{
+"id": "courriel",
+"libelle": "Courriel",
+"description": "Le visiteur préfère poursuivre l'échange par courriel."
+},
+{
+"id": "appel_video",
+"libelle": "Appel vidéo",
+"description": "Le visiteur préfère planifier une rencontre en ligne."
+},
+{
+"id": "appel_telephonique",
+"libelle": "Appel téléphonique",
+"description": "Le visiteur préfère discuter par téléphone si ce mode devient disponible plus tard."
+},
+{
+"id": "message_linkedin",
+"libelle": "Message LinkedIn",
+"description": "Le visiteur préfère poursuivre l'échange par LinkedIn."
+},
+{
+"id": "autre",
+"libelle": "Autre",
+"description": "Le visiteur préfère un autre mode de contact à préciser plus tard."
+}
+],
+"questionsConditionnelles": [
+{
+"id": "nomCompagnie",
+"cible": [
+"recruteur",
+"employeur"
+],
+"type": "texte_court",
+"libelle": "Pour quelle compagnie travaillez-vous ?",
+"obligatoire": false,
+"options": []
+},
+{
+"id": "typeOpportunite",
+"cible": [
+"recruteur",
+"employeur"
+],
+"type": "choix_unique",
+"libelle": "Quel type d'opportunité souhaitez-vous proposer ?",
+"obligatoire": false,
+"options": [
+"stage",
+"emploi",
+"contrat",
+"mandat",
+"collaboration",
+"autre"
+]
+},
+{
+"id": "secteurRecherche",
+"cible": [
+"recruteur",
+"employeur"
+],
+"type": "choix_unique",
+"libelle": "Dans quel secteur se situe l'opportunité ?",
+"obligatoire": false,
+"options": [
+"informatique",
+"developpement_web",
+"developpement_full_stack",
+"support_ti",
+"cuisine",
+"entretien_menager",
+"service_client",
+"autre"
+]
+},
+{
+"id": "posteRecherche",
+"cible": [
+"recruteur",
+"employeur"
+],
+"type": "texte_court",
+"libelle": "Pour quel poste ou rôle souhaitez-vous me considérer ?",
+"obligatoire": false,
+"options": []
+},
+{
+"id": "informationRecherchee",
+"cible": [
+"recruteur",
+"employeur",
+"professeur",
+"developpeur",
+"visiteur_curieux",
+"autre"
+],
+"type": "texte_long",
+"libelle": "Y a-t-il une information précise que vous souhaitez trouver ?",
+"obligatoire": false,
+"options": []
+},
+{
+"id": "typeService",
+"cible": [
+"client_potentiel"
+],
+"type": "choix_unique",
+"libelle": "Quel type de service de programmation recherchez-vous ?",
+"obligatoire": false,
+"options": [
+"site_web",
+"application_web",
+"api_backend",
+"automatisation",
+"correction_bug",
+"consultation",
+"autre"
+]
+},
+{
+"id": "descriptionBesoin",
+"cible": [
+"client_potentiel"
+],
+"type": "texte_long",
+"libelle": "Pouvez-vous décrire brièvement votre besoin ?",
+"obligatoire": false,
+"options": []
+},
+{
+"id": "urgenceProjet",
+"cible": [
+"client_potentiel"
+],
+"type": "choix_unique",
+"libelle": "Quel est le niveau d'urgence du projet ?",
+"obligatoire": false,
+"options": [
+"faible",
+"normale",
+"elevee",
+"a_preciser"
+]
+},
+{
+"id": "contexteRendezVous",
+"cible": [
+"recruteur",
+"employeur",
+"client_potentiel",
+"professeur",
+"developpeur",
+"autre"
+],
+"condition": {
+"champ": "intentionVisite",
+"valeurs": [
+"prendre_rendez_vous"
+]
+},
+"type": "choix_unique",
+"libelle": "Quel est le contexte du rendez-vous ?",
+"obligatoire": false,
+"options": [
+"stage",
+"emploi_informatique",
+"emploi_general",
+"service_programmation",
+"projet_web",
+"discussion_academique",
+"autre"
+]
+},
+{
+"id": "modeContactSouhaite",
+"cible": [
+"recruteur",
+"employeur",
+"client_potentiel",
+"professeur",
+"developpeur",
+"autre"
+],
+"type": "choix_unique",
+"libelle": "Quel mode de contact préférez-vous ?",
+"obligatoire": false,
+"options": [
+"courriel",
+"appel_video",
+"appel_telephonique",
+"message_linkedin",
+"autre"
+]
+},
+{
+"id": "messageRendezVous",
+"cible": [
+"recruteur",
+"employeur",
+"client_potentiel",
+"professeur",
+"developpeur",
+"autre"
+],
+"condition": {
+"champ": "intentionVisite",
+"valeurs": [
+"prendre_rendez_vous"
+]
+},
+"type": "texte_long",
+"libelle": "Souhaitez-vous ajouter un court message pour préparer l'échange ?",
+"obligatoire": false,
+"options": []
+}
+],
+"etapes": [
+{
+"id": "bienvenue",
+"type": "message",
+"titre": "Bienvenue",
+"message": "Je peux vous aider à trouver rapidement les informations utiles dans ce portfolio.",
+"options": [],
+"prochaineEtape": "selection_objectif"
+},
+{
+"id": "selection_objectif",
+"type": "choix_unique",
+"titre": "Votre objectif",
+"message": "Qu'est-ce qui vous amène sur mon portfolio aujourd'hui ?",
+"options": [
+"stage",
+"emploi",
+"services_programmation",
+"rendez_vous",
+"consultation_portfolio",
+"contact_general",
+"autre"
+],
+"prochaineEtape": "selection_profil"
+},
+{
+"id": "selection_profil",
+"type": "choix_unique",
+"titre": "Votre profil",
+"message": "Quel type de visiteur êtes-vous ?",
+"options": [
+"recruteur",
+"employeur",
+"client_potentiel",
+"professeur",
+"developpeur",
+"visiteur_curieux",
+"autre"
+],
+"prochaineEtape": "selection_intention"
+},
+{
+"id": "selection_intention",
+"type": "choix_unique",
+"titre": "Votre priorité",
+"message": "Que souhaitez-vous consulter ou faire en priorité ?",
+"options": [
+"voir_projets",
+"voir_cv",
+"voir_competences",
+"voir_parcours",
+"contacter",
+"prendre_rendez_vous",
+"proposer_stage",
+"proposer_emploi",
+"engager_programmeur",
+"decouvrir_portfolio"
+],
+"prochaineEtape": "questions_conditionnelles"
+},
+{
+"id": "questions_conditionnelles",
+"type": "questions_dynamiques",
+"titre": "Quelques précisions",
+"message": "Je peux vous poser quelques questions optionnelles pour mieux orienter la visite.",
+"options": [],
+"prochaineEtape": "recommandation"
+},
+{
+"id": "recommandation",
+"type": "recommandation",
+"titre": "Recommandation",
+"message": "Je peux proposer une section du portfolio selon votre profil et votre intention.",
+"options": [],
+"prochaineEtape": "fin"
+},
+{
+"id": "fin",
+"type": "message",
+"titre": "Bonne visite",
+"message": "Vous pouvez maintenant consulter le portfolio. Les informations choisies serviront à mieux orienter votre visite.",
+"options": []
+}
+],
+"structureDonneesSortie": {
+"objectifVisite": null,
+"typeVisiteur": null,
+"typeOpportunite": null,
+"secteurRecherche": null,
+"intentionVisite": null,
+"sectionRecommandee": null,
+"nomCompagnie": null,
+"posteRecherche": null,
+"informationRecherchee": null,
+"typeService": null,
+"descriptionBesoin": null,
+"urgenceProjet": null,
+"souhaiteRendezVous": false,
+"contexteRendezVous": null,
+"modeContactSouhaite": null,
+"messageRendezVous": null,
+"source": "assistant_accueil",
+"versionParcours": "1.2"
+}
+}

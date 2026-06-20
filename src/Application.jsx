@@ -2,13 +2,24 @@ import { useState } from 'react'
 import BarreLaterale from './components/BarreLaterale.jsx'
 import Header from './components/Header.jsx'
 import PageAccueil from './pages/PageAccueil.jsx'
+import PageDefaut from './pages/PageDefaut.jsx'
 import PixelCard from './components/PixelCard.jsx'
 
 function Application() {
   const [themeActuel, definirThemeActuel] = useState('sombre')
+  const [pageActive, definirPageActive] = useState('accueil')
 
   const basculerTheme = () => {
     definirThemeActuel((themeCourant) => (themeCourant === 'sombre' ? 'clair' : 'sombre'))
+  }
+
+  const choisirNavigationLaterale = (lienNavigation, evenement) => {
+    if (lienNavigation.icone !== 'accueil') {
+      return
+    }
+
+    evenement.preventDefault()
+    definirPageActive('defaut')
   }
 
   return (
@@ -20,10 +31,10 @@ function Application() {
         colors={themeActuel === 'sombre' ? '#ef4444,#fca5a5,#7f1d1d' : '#ef4444,#b91c1c,#fee2e2'}
       />
       <Header auChangementTheme={basculerTheme} theme={themeActuel} />
-      <BarreLaterale />
+      <BarreLaterale auChoixNavigation={choisirNavigationLaterale} />
       <div className="contenu-page">
         <main>
-          <PageAccueil />
+          {pageActive === 'defaut' ? <PageDefaut /> : <PageAccueil />}
         </main>
       </div>
     </div>

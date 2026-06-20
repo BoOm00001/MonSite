@@ -80,6 +80,7 @@ const BorderGlow = ({
   animated = false,
   colors,
   fillOpacity,
+  ...attributs
 }) => {
   const cardRef = useRef(null);
 
@@ -177,6 +178,7 @@ const BorderGlow = ({
 
   return (
     <div
+      {...attributs}
       ref={cardRef}
       onPointerMove={handlePointerMove}
       className={`border-glow-card ${className}`}

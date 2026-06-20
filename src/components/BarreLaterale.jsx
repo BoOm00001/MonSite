@@ -1,7 +1,7 @@
 import { liensNavigationLaterale } from '../data/donneesSite.js'
 import Icone from './Icone.jsx'
 
-function BarreLaterale() {
+function BarreLaterale({ auChoixNavigation }) {
   return (
     <aside className="rail-lateral" aria-label="Navigation principale du site">
       <div className="ligne-rail-lateral" aria-hidden="true" />
@@ -11,6 +11,7 @@ function BarreLaterale() {
             className="lien-navigation-laterale"
             href={lienNavigation.lien}
             key={lienNavigation.libelle}
+            onClick={(evenement) => auChoixNavigation?.(lienNavigation, evenement)}
           >
             <Icone nom={lienNavigation.icone} />
             {lienNavigation.libelle}

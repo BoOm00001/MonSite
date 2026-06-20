@@ -4,6 +4,29 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import Application from '../src/Application.jsx'
 
+const selecteurActionsThematiques = [
+  'button',
+  'a.bouton',
+  'a.header-action',
+  'a.lien-navigation-laterale',
+  'a[role="button"]',
+].join(',')
+
+const classesActionsThematiques = [
+  'theme-button',
+  'bouton',
+  'header-action',
+  'lien-navigation-laterale',
+]
+
+function obtenirActionsThematiques() {
+  return Array.from(document.querySelectorAll(selecteurActionsThematiques))
+}
+
+function elementSuitLeTheme(element) {
+  return classesActionsThematiques.some((nomClasse) => element.classList.contains(nomClasse))
+}
+
 describe('Application', () => {
   // Chérif : Ce test vérifie que la page principale affiche les zones essentielles.
   // Il évite une régression où l'en-tête, la barre latérale ou l'accueil disparaîtrait.
@@ -31,5 +54,46 @@ describe('Application', () => {
 
     expect(coquille).toHaveAttribute('data-theme', 'clair')
     expect(screen.getAllByRole('button', { name: 'Activer le thème sombre' }).length).toBeGreaterThan(0)
+  })
+
+  // Chérif : Ce test sert de garde pour les prochains boutons ajoutés dans l'application.
+  // Si un nouveau bouton est rendu sans classe du système de thème, le test échouera pour forcer une correction.
+  it('rend les boutons avec une classe compatible avec le thème actif', async () => {
+    const utilisateur = userEvent.setup()
+
+    render(<Application />)
+
+    let actionsThematiques = obtenirActionsThematiques()
+
+    expect(actionsThematiques.length).toBeGreaterThan(0)
+    actionsThematiques.forEach((action) => {
+      expect(action.closest('.coquille-application')).toHaveAttribute('data-theme', 'sombre')
+      expect(elementSuitLeTheme(action)).toBe(true)
+    })
+
+    const [boutonTheme] = screen.getAllByRole('button', { name: 'Activer le thème clair' })
+    await utilisateur.click(boutonTheme)
+
+    actionsThematiques = obtenirActionsThematiques()
+
+    actionsThematiques.forEach((action) => {
+      expect(action.closest('.coquille-application')).toHaveAttribute('data-theme', 'clair')
+      expect(elementSuitLeTheme(action)).toBe(true)
+    })
+  })
+
+  // Chérif : Ce test vérifie la première navigation interne sans router.
+  // Il protège le comportement demandé pour afficher une page vide de test depuis le bouton Accueil.
+  it('affiche la page par défaut quand le bouton Accueil est cliqué', async () => {
+    const utilisateur = userEvent.setup()
+
+    render(<Application />)
+
+    expect(screen.getByRole('heading', { name: 'Chérif Ouattara' })).toBeInTheDocument()
+
+    await utilisateur.click(screen.getByRole('link', { name: /^Accueil$/i }))
+
+    expect(screen.getByLabelText('Page par défaut')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Chérif Ouattara' })).not.toBeInTheDocument()
   })
 })
