@@ -31,7 +31,7 @@
   --decalage-fusion-vertical: calc(8 * 100cqi / 510);
   --decalage-fusion-horizontal: calc(18 * 100cqi / 510);
 
-  /* Parametres du BorderGlow */
+  /* Parametres du LueurBordure */
   --card-bg: var(--panneau-bg, rgba(20, 24, 23, 0.85));
   --edge-sensitivity: 40;
   --border-radius: 10px;

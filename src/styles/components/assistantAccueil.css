@@ -1,0 +1,119 @@
+/* Styles specifiques au composant AssistantAccueil (chatbox) */
+:root {
+  --assistant-bg: rgba(20, 24, 23, 0.85);
+}
+
+.assistant-accueil {
+  width: min(100%, 420px);
+
+  /* Parametres du LueurBordure */
+  --card-bg: var(--assistant-bg, rgba(20, 24, 23, 0.85));
+  --edge-sensitivity: 40;
+  --border-radius: 16px;
+  --glow-padding: 40px;
+  --cone-spread: 20;
+  --fill-opacity: 0.12;
+}
+
+.assistant-accueil-coquille {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  min-height: 360px;
+}
+
+.assistant-accueil-entete {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.assistant-accueil-pastille {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: hsl(140deg 70% 55%);
+  box-shadow: 0 0 8px hsl(140deg 70% 55% / 70%);
+}
+
+.assistant-accueil-fil {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.assistant-accueil-bulle {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  line-height: 1.4;
+  font-size: 0.9rem;
+}
+
+.assistant-accueil-bulle--assistant {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.08);
+  border-bottom-left-radius: 4px;
+}
+
+.assistant-accueil-bulle--visiteur {
+  align-self: flex-end;
+  background: hsl(40deg 90% 60% / 22%);
+  border-bottom-right-radius: 4px;
+}
+
+.assistant-accueil-saisie {
+  display: flex;
+  gap: 8px;
+}
+
+.assistant-accueil-saisie input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.25);
+  color: inherit;
+  font: inherit;
+}
+
+.assistant-accueil-saisie input:focus-visible {
+  outline: 2px solid hsl(40deg 90% 60%);
+  outline-offset: 1px;
+}
+
+.assistant-accueil-saisie button {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  background: hsl(40deg 90% 60%);
+  color: #1a1a1a;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.assistant-accueil-saisie button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Utilitaire : visible uniquement pour les lecteurs d'ecran */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

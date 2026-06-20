@@ -1,5 +1,3 @@
-import './ConteneurBordureOrganique.css'
-
 const formeDeBase = '34% 66% 62% 38% / 10% 14% 86% 90%'
 const formeAnimee = '42% 58% 54% 46% / 14% 10% 90% 86%'
 const dureeAnimation = 8

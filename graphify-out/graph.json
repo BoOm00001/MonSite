@@ -19,21 +19,7 @@
         "relation": "implement",
         "confidence": "EXTRACTED",
         "confidence_score": 1.0,
-        "source_file": "ContexteTestsAccueil.md"
-      },
-      {
-        "id": "docs_requirements_triad",
-        "label": "Triangle Exigences: Personas \u2192 User Stories \u2192 Fonctionnalit\u00e9s \u2192 Crit\u00e8res",
-        "nodes": [
-          "docs_personas",
-          "docs_user_stories",
-          "docs_fonctionnalites",
-          "docs_criteres_acceptation"
-        ],
-        "relation": "participate_in",
-        "confidence": "EXTRACTED",
-        "confidence_score": 1.0,
-        "source_file": "docs/fonctionnalites.md"
+        "source_file": "D:\\Perso\\Portfolio\\MonSite\\ContexteTestsAccueil.md"
       },
       {
         "id": "animated_canvas_components",
@@ -47,7 +33,93 @@
         "relation": "participate_in",
         "confidence": "INFERRED",
         "confidence_score": 0.85,
-        "source_file": "ContexteTestsAccueil.md"
+        "source_file": "D:\\Perso\\Portfolio\\MonSite\\ContexteTestsAccueil.md"
+      },
+      {
+        "id": "docs_requirements_triad",
+        "label": "Triangle Exigences: Personas \u2192 User Stories \u2192 Fonctionnalit\u00e9s \u2192 Crit\u00e8res",
+        "nodes": [
+          "docs_personas",
+          "docs_user_stories",
+          "docs_fonctionnalites",
+          "docs_criteres_acceptation"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "D:\\Perso\\Portfolio\\MonSite\\docs\\fonctionnalites.md"
+      },
+      {
+        "id": "flux_suivi_visites",
+        "label": "Flux de suivi des visites (front -> API -> Oracle)",
+        "nodes": [
+          "monsite_api_endpoint_visites_evenements",
+          "contrats_demandesuivivisite",
+          "contrats_reponsesuivivisite",
+          "001_creer_tables_suivi_visites_evenement_visite"
+        ],
+        "relation": "participate_in",
+        "confidence": "INFERRED",
+        "confidence_score": 0.85,
+        "source_file": "backend/MonSite.Api/Programme.cs"
+      },
+      {
+        "id": "schema_suivi_visites_oracle",
+        "label": "Schema Oracle de suivi des visites",
+        "nodes": [
+          "001_creer_tables_suivi_visites_session_visiteur",
+          "001_creer_tables_suivi_visites_onglet_application",
+          "001_creer_tables_suivi_visites_evenement_visite"
+        ],
+        "relation": "form",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "BD/001_creer_tables_suivi_visites.sql"
+      },
+      {
+        "id": "application_composed_components",
+        "label": "Components composed by Application",
+        "nodes": [
+          "application_application",
+          "components_pixelcard_pixelcard",
+          "components_header_header",
+          "components_barrelaterale_barrelaterale",
+          "pages_pageaccueil_pageaccueil",
+          "pages_pagedefaut_pagedefaut"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 0.95,
+        "source_file": "src/Application.jsx"
+      },
+      {
+        "id": "donneessite_data_consumers",
+        "label": "Components sharing donneesSite navigation data",
+        "nodes": [
+          "data_donneessite_donneessite",
+          "components_header_header",
+          "components_footer_footer",
+          "components_barrelaterale_barrelaterale"
+        ],
+        "relation": "participate_in",
+        "confidence": "INFERRED",
+        "confidence_score": 0.95,
+        "source_file": "src/data/donneesSite.js"
+      },
+      {
+        "id": "icone_consumers",
+        "label": "Components rendering the Icone component",
+        "nodes": [
+          "components_icone_icone",
+          "components_header_header",
+          "components_footer_footer",
+          "components_barrelaterale_barrelaterale",
+          "components_cartecompetence_cartecompetence"
+        ],
+        "relation": "participate_in",
+        "confidence": "INFERRED",
+        "confidence_score": 0.85,
+        "source_file": "src/components/Icone.jsx"
       }
     ]
   },
@@ -59,7 +131,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "contrats_demandesuivivisite",
-      "community": 12,
+      "community": 4,
       "norm_label": "demandesuivivisite.cs"
     },
     {
@@ -69,7 +141,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "contrats_reponsesuivivisite",
-      "community": 13,
+      "community": 4,
       "norm_label": "reponsesuivivisite.cs"
     },
     {
@@ -79,7 +151,7 @@
       "source_location": null,
       "_origin": "ast",
       "id": "monsite_api_monsite_api",
-      "community": 10,
+      "community": 12,
       "norm_label": "monsite.api"
     },
     {
@@ -89,7 +161,7 @@
       "source_location": null,
       "_origin": "ast",
       "id": "framework_net10_0",
-      "community": 10,
+      "community": 12,
       "norm_label": "net10.0"
     },
     {
@@ -99,7 +171,7 @@
       "source_location": null,
       "_origin": "ast",
       "id": "sdk_microsoft_net_sdk_web",
-      "community": 10,
+      "community": 12,
       "norm_label": "microsoft.net.sdk.web"
     },
     {
@@ -109,7 +181,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "monsite_api_programme",
-      "community": 14,
+      "community": 4,
       "norm_label": "programme.cs"
     },
     {
@@ -119,7 +191,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "properties_launchsettings",
-      "community": 8,
+      "community": 9,
       "norm_label": "launchsettings.json"
     },
     {
@@ -129,7 +201,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "properties_launchsettings_schema",
-      "community": 8,
+      "community": 9,
       "norm_label": "$schema"
     },
     {
@@ -139,7 +211,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "properties_launchsettings_profiles",
-      "community": 8,
+      "community": 9,
       "norm_label": "profiles"
     },
     {
@@ -149,7 +221,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "properties_launchsettings_profiles_http",
-      "community": 8,
+      "community": 9,
       "norm_label": "http"
     },
     {
@@ -159,7 +231,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "properties_launchsettings_http_commandname",
-      "community": 8,
+      "community": 9,
       "norm_label": "commandname"
     },
     {
@@ -169,7 +241,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "properties_launchsettings_http_dotnetrunmessages",
-      "community": 8,
+      "community": 9,
       "norm_label": "dotnetrunmessages"
     },
     {
@@ -179,7 +251,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "properties_launchsettings_http_launchbrowser",
-      "community": 8,
+      "community": 9,
       "norm_label": "launchbrowser"
     },
     {
@@ -189,7 +261,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "properties_launchsettings_http_applicationurl",
-      "community": 8,
+      "community": 9,
       "norm_label": "applicationurl"
     },
     {
@@ -199,7 +271,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "properties_launchsettings_http_environmentvariables",
-      "community": 8,
+      "community": 9,
       "norm_label": "environmentvariables"
     },
     {
@@ -209,7 +281,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "properties_launchsettings_environmentvariables_aspnetcore_environment",
-      "community": 8,
+      "community": 9,
       "norm_label": "aspnetcore_environment"
     },
     {
@@ -219,7 +291,7 @@
       "source_location": null,
       "_origin": "ast",
       "id": "backend_monsite",
-      "community": 10,
+      "community": 12,
       "norm_label": "monsite.slnx"
     },
     {
@@ -459,18 +531,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app",
-      "community": 4,
+      "community": 6,
       "norm_label": "app.jsx"
-    },
-    {
-      "label": "App()",
-      "file_type": "code",
-      "source_file": "src/App.jsx",
-      "source_location": "L6",
-      "_origin": "ast",
-      "id": "src_app_app",
-      "community": 4,
-      "norm_label": "app()"
     },
     {
       "label": "Application.jsx",
@@ -479,17 +541,17 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_application",
-      "community": 4,
+      "community": 6,
       "norm_label": "application.jsx"
     },
     {
       "label": "Application()",
       "file_type": "code",
       "source_file": "src/Application.jsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "_origin": "ast",
       "id": "src_application_application",
-      "community": 4,
+      "community": 6,
       "norm_label": "application()"
     },
     {
@@ -499,7 +561,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_apercucontact",
-      "community": 3,
+      "community": 0,
       "norm_label": "apercucontact.jsx"
     },
     {
@@ -509,7 +571,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "components_apercucontact_apercucontact",
-      "community": 3,
+      "community": 0,
       "norm_label": "apercucontact()"
     },
     {
@@ -519,7 +581,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_barrelaterale",
-      "community": 3,
+      "community": 0,
       "norm_label": "barrelaterale.jsx"
     },
     {
@@ -529,7 +591,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "components_barrelaterale_barrelaterale",
-      "community": 3,
+      "community": 0,
       "norm_label": "barrelaterale()"
     },
     {
@@ -539,7 +601,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_borderglow",
-      "community": 5,
+      "community": 3,
       "norm_label": "borderglow.jsx"
     },
     {
@@ -549,7 +611,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "components_borderglow_parsehsl",
-      "community": 5,
+      "community": 3,
       "norm_label": "parsehsl()"
     },
     {
@@ -559,7 +621,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "components_borderglow_buildglowvars",
-      "community": 5,
+      "community": 3,
       "norm_label": "buildglowvars()"
     },
     {
@@ -569,7 +631,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "components_borderglow_gradient_positions",
-      "community": 5,
+      "community": 3,
       "norm_label": "gradient_positions"
     },
     {
@@ -579,7 +641,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "components_borderglow_gradient_keys",
-      "community": 5,
+      "community": 3,
       "norm_label": "gradient_keys"
     },
     {
@@ -589,7 +651,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "components_borderglow_color_map",
-      "community": 5,
+      "community": 3,
       "norm_label": "color_map"
     },
     {
@@ -599,7 +661,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "components_borderglow_buildgradientvars",
-      "community": 5,
+      "community": 3,
       "norm_label": "buildgradientvars()"
     },
     {
@@ -609,7 +671,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "components_borderglow_easeoutcubic",
-      "community": 5,
+      "community": 3,
       "norm_label": "easeoutcubic()"
     },
     {
@@ -619,7 +681,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "components_borderglow_easeincubic",
-      "community": 5,
+      "community": 3,
       "norm_label": "easeincubic()"
     },
     {
@@ -629,17 +691,17 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "components_borderglow_animatevalue",
-      "community": 5,
+      "community": 3,
       "norm_label": "animatevalue()"
     },
     {
       "label": "BorderGlow()",
       "file_type": "code",
       "source_file": "src/components/BorderGlow.jsx",
-      "source_location": "L51",
+      "source_location": "L70",
       "_origin": "ast",
       "id": "components_borderglow_borderglow",
-      "community": 5,
+      "community": 3,
       "norm_label": "borderglow()"
     },
     {
@@ -649,7 +711,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_cartecompetence",
-      "community": 6,
+      "community": 0,
       "norm_label": "cartecompetence.jsx"
     },
     {
@@ -659,8 +721,28 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "components_cartecompetence_cartecompetence",
-      "community": 6,
+      "community": 0,
       "norm_label": "cartecompetence()"
+    },
+    {
+      "label": "ConteneurBordureOrganique.jsx",
+      "file_type": "code",
+      "source_file": "src/components/EffetsVisuels/ConteneurBordureOrganique.jsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "effetsvisuels_conteneurbordureorganique",
+      "community": 3,
+      "norm_label": "conteneurbordureorganique.jsx"
+    },
+    {
+      "label": "ConteneurBordureOrganique()",
+      "file_type": "code",
+      "source_file": "src/components/EffetsVisuels/ConteneurBordureOrganique.jsx",
+      "source_location": "L9",
+      "_origin": "ast",
+      "id": "effetsvisuels_conteneurbordureorganique_conteneurbordureorganique",
+      "community": 3,
+      "norm_label": "conteneurbordureorganique()"
     },
     {
       "label": "Footer.jsx",
@@ -673,13 +755,23 @@
       "norm_label": "footer.jsx"
     },
     {
+      "label": "liensSociaux",
+      "file_type": "code",
+      "source_file": "src/components/Footer.jsx",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "components_footer_lienssociaux",
+      "community": 2,
+      "norm_label": "lienssociaux"
+    },
+    {
       "label": "Footer()",
       "file_type": "code",
       "source_file": "src/components/Footer.jsx",
-      "source_location": "L3",
+      "source_location": "L8",
       "_origin": "ast",
       "id": "components_footer_footer",
-      "community": 2,
+      "community": 0,
       "norm_label": "footer()"
     },
     {
@@ -689,7 +781,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_header",
-      "community": 4,
+      "community": 2,
       "norm_label": "header.jsx"
     },
     {
@@ -699,7 +791,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "components_header_header",
-      "community": 4,
+      "community": 0,
       "norm_label": "header()"
     },
     {
@@ -709,7 +801,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_icone",
-      "community": 3,
+      "community": 0,
       "norm_label": "icone.jsx"
     },
     {
@@ -719,47 +811,47 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_icone_tracesicones",
-      "community": 3,
+      "community": 0,
       "norm_label": "tracesicones"
     },
     {
       "label": "iconesRemplies",
       "file_type": "code",
       "source_file": "src/components/Icone.jsx",
-      "source_location": "L164",
+      "source_location": "L177",
       "_origin": "ast",
       "id": "components_icone_iconesremplies",
-      "community": 3,
+      "community": 0,
       "norm_label": "iconesremplies"
     },
     {
       "label": "iconesCouleurFixe",
       "file_type": "code",
       "source_file": "src/components/Icone.jsx",
-      "source_location": "L165",
+      "source_location": "L178",
       "_origin": "ast",
       "id": "components_icone_iconescouleurfixe",
-      "community": 3,
+      "community": 0,
       "norm_label": "iconescouleurfixe"
     },
     {
       "label": "viewBoxParIcone",
       "file_type": "code",
       "source_file": "src/components/Icone.jsx",
-      "source_location": "L166",
+      "source_location": "L179",
       "_origin": "ast",
       "id": "components_icone_viewboxparicone",
-      "community": 3,
+      "community": 0,
       "norm_label": "viewboxparicone"
     },
     {
       "label": "Icone()",
       "file_type": "code",
       "source_file": "src/components/Icone.jsx",
-      "source_location": "L171",
+      "source_location": "L184",
       "_origin": "ast",
       "id": "components_icone_icone",
-      "community": 3,
+      "community": 0,
       "norm_label": "icone()"
     },
     {
@@ -789,7 +881,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pageaccueil_panneauprofil",
-      "community": 6,
+      "community": 7,
       "norm_label": "panneauprofil.jsx"
     },
     {
@@ -799,7 +891,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "pageaccueil_panneauprofil_panneauprofil",
-      "community": 6,
+      "community": 7,
       "norm_label": "panneauprofil()"
     },
     {
@@ -809,7 +901,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pageaccueil_sectionprojets",
-      "community": 3,
+      "community": 2,
       "norm_label": "sectionprojets.jsx"
     },
     {
@@ -819,7 +911,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "pageaccueil_sectionprojets_sectionprojets",
-      "community": 3,
+      "community": 2,
       "norm_label": "sectionprojets()"
     },
     {
@@ -829,7 +921,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_pixelcard",
-      "community": 4,
+      "community": 6,
       "norm_label": "pixelcard.jsx"
     },
     {
@@ -839,7 +931,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "components_pixelcard_pixel",
-      "community": 9,
+      "community": 11,
       "norm_label": "pixel"
     },
     {
@@ -849,7 +941,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "components_pixelcard_pixel_constructor",
-      "community": 9,
+      "community": 11,
       "norm_label": ".constructor()"
     },
     {
@@ -859,7 +951,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "components_pixelcard_pixel_getrandomvalue",
-      "community": 9,
+      "community": 11,
       "norm_label": ".getrandomvalue()"
     },
     {
@@ -869,7 +961,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "components_pixelcard_pixel_draw",
-      "community": 9,
+      "community": 11,
       "norm_label": ".draw()"
     },
     {
@@ -879,7 +971,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "components_pixelcard_pixel_appear",
-      "community": 9,
+      "community": 11,
       "norm_label": ".appear()"
     },
     {
@@ -889,7 +981,7 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "components_pixelcard_pixel_disappear",
-      "community": 9,
+      "community": 11,
       "norm_label": ".disappear()"
     },
     {
@@ -899,7 +991,7 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "components_pixelcard_pixel_shimmer",
-      "community": 9,
+      "community": 11,
       "norm_label": ".shimmer()"
     },
     {
@@ -909,7 +1001,7 @@
       "source_location": "L79",
       "_origin": "ast",
       "id": "components_pixelcard_geteffectivespeed",
-      "community": 4,
+      "community": 6,
       "norm_label": "geteffectivespeed()"
     },
     {
@@ -919,7 +1011,7 @@
       "source_location": "L94",
       "_origin": "ast",
       "id": "components_pixelcard_variants",
-      "community": 4,
+      "community": 6,
       "norm_label": "variants"
     },
     {
@@ -929,7 +1021,7 @@
       "source_location": "L132",
       "_origin": "ast",
       "id": "components_pixelcard_pixelcard",
-      "community": 4,
+      "community": 6,
       "norm_label": "pixelcard()"
     },
     {
@@ -959,7 +1051,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_textedecrypte",
-      "community": 6,
+      "community": 7,
       "norm_label": "textedecrypte.jsx"
     },
     {
@@ -969,7 +1061,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "components_textedecrypte_styles",
-      "community": 6,
+      "community": 7,
       "norm_label": "styles"
     },
     {
@@ -979,7 +1071,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "components_textedecrypte_textedecrypte",
-      "community": 6,
+      "community": 7,
       "norm_label": "textedecrypte()"
     },
     {
@@ -1079,7 +1171,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main",
-      "community": 4,
+      "community": 6,
       "norm_label": "main.jsx"
     },
     {
@@ -1089,7 +1181,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pages_pageaccueil",
-      "community": 6,
+      "community": 7,
       "norm_label": "pageaccueil.jsx"
     },
     {
@@ -1099,8 +1191,28 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "pages_pageaccueil_pageaccueil",
-      "community": 6,
+      "community": 7,
       "norm_label": "pageaccueil()"
+    },
+    {
+      "label": "PageDefaut.jsx",
+      "file_type": "code",
+      "source_file": "src/pages/PageDefaut.jsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "pages_pagedefaut",
+      "community": 0,
+      "norm_label": "pagedefaut.jsx"
+    },
+    {
+      "label": "PageDefaut()",
+      "file_type": "code",
+      "source_file": "src/pages/PageDefaut.jsx",
+      "source_location": "L4",
+      "_origin": "ast",
+      "id": "pages_pagedefaut_pagedefaut",
+      "community": 0,
+      "norm_label": "pagedefaut()"
     },
     {
       "label": "Application.test.jsx",
@@ -1109,8 +1221,48 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tests_application_test",
-      "community": 4,
+      "community": 6,
       "norm_label": "application.test.jsx"
+    },
+    {
+      "label": "selecteurActionsThematiques",
+      "file_type": "code",
+      "source_file": "tests/Application.test.jsx",
+      "source_location": "L7",
+      "_origin": "ast",
+      "id": "tests_application_test_selecteuractionsthematiques",
+      "community": 6,
+      "norm_label": "selecteuractionsthematiques"
+    },
+    {
+      "label": "classesActionsThematiques",
+      "file_type": "code",
+      "source_file": "tests/Application.test.jsx",
+      "source_location": "L15",
+      "_origin": "ast",
+      "id": "tests_application_test_classesactionsthematiques",
+      "community": 6,
+      "norm_label": "classesactionsthematiques"
+    },
+    {
+      "label": "obtenirActionsThematiques()",
+      "file_type": "code",
+      "source_file": "tests/Application.test.jsx",
+      "source_location": "L22",
+      "_origin": "ast",
+      "id": "tests_application_test_obteniractionsthematiques",
+      "community": 6,
+      "norm_label": "obteniractionsthematiques()"
+    },
+    {
+      "label": "elementSuitLeTheme()",
+      "file_type": "code",
+      "source_file": "tests/Application.test.jsx",
+      "source_location": "L26",
+      "_origin": "ast",
+      "id": "tests_application_test_elementsuitletheme",
+      "community": 6,
+      "norm_label": "elementsuitletheme()"
     },
     {
       "label": "BarreLaterale.test.jsx",
@@ -1119,8 +1271,28 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_barrelaterale_test",
-      "community": 3,
+      "community": 0,
       "norm_label": "barrelaterale.test.jsx"
+    },
+    {
+      "label": "CarteCompetence.test.jsx",
+      "file_type": "code",
+      "source_file": "tests/components/CarteCompetence.test.jsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "components_cartecompetence_test",
+      "community": 0,
+      "norm_label": "cartecompetence.test.jsx"
+    },
+    {
+      "label": "ConteneurBordureOrganique.test.jsx",
+      "file_type": "code",
+      "source_file": "tests/components/EffetsVisuels/ConteneurBordureOrganique.test.jsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "effetsvisuels_conteneurbordureorganique_test",
+      "community": 3,
+      "norm_label": "conteneurbordureorganique.test.jsx"
     },
     {
       "label": "Header.test.jsx",
@@ -1129,7 +1301,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_header_test",
-      "community": 4,
+      "community": 0,
       "norm_label": "header.test.jsx"
     },
     {
@@ -1139,8 +1311,18 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_icone_test",
-      "community": 3,
+      "community": 0,
       "norm_label": "icone.test.jsx"
+    },
+    {
+      "label": "PanneauProfil.test.jsx",
+      "file_type": "code",
+      "source_file": "tests/components/PageAccueil/PanneauProfil.test.jsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "pageaccueil_panneauprofil_test",
+      "community": 7,
+      "norm_label": "panneauprofil.test.jsx"
     },
     {
       "label": "configTests.js",
@@ -1149,7 +1331,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tests_configtests",
-      "community": 15,
+      "community": 20,
       "norm_label": "configtests.js"
     },
     {
@@ -1163,13 +1345,103 @@
       "norm_label": "donneessite.test.js"
     },
     {
+      "label": "parcoursAssistantAccueil.test.js",
+      "file_type": "code",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "data_parcoursassistantaccueil_test",
+      "community": 10,
+      "norm_label": "parcoursassistantaccueil.test.js"
+    },
+    {
+      "label": "profilsAttendus",
+      "file_type": "code",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "data_parcoursassistantaccueil_test_profilsattendus",
+      "community": 10,
+      "norm_label": "profilsattendus"
+    },
+    {
+      "label": "intentionsAttendues",
+      "file_type": "code",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": "L15",
+      "_origin": "ast",
+      "id": "data_parcoursassistantaccueil_test_intentionsattendues",
+      "community": 10,
+      "norm_label": "intentionsattendues"
+    },
+    {
+      "label": "etapesAttendues",
+      "file_type": "code",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": "L25",
+      "_origin": "ast",
+      "id": "data_parcoursassistantaccueil_test_etapesattendues",
+      "community": 10,
+      "norm_label": "etapesattendues"
+    },
+    {
+      "label": "contextesRendezVousAttendus",
+      "file_type": "code",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": "L32",
+      "_origin": "ast",
+      "id": "data_parcoursassistantaccueil_test_contextesrendezvousattendus",
+      "community": 10,
+      "norm_label": "contextesrendezvousattendus"
+    },
+    {
+      "label": "modesContactAttendus",
+      "file_type": "code",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": "L42",
+      "_origin": "ast",
+      "id": "data_parcoursassistantaccueil_test_modescontactattendus",
+      "community": 10,
+      "norm_label": "modescontactattendus"
+    },
+    {
+      "label": "questionsRendezVousAttendues",
+      "file_type": "code",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": "L50",
+      "_origin": "ast",
+      "id": "data_parcoursassistantaccueil_test_questionsrendezvousattendues",
+      "community": 10,
+      "norm_label": "questionsrendezvousattendues"
+    },
+    {
+      "label": "valeurTexteNonVide()",
+      "file_type": "code",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": "L56",
+      "_origin": "ast",
+      "id": "data_parcoursassistantaccueil_test_valeurtextenonvide",
+      "community": 10,
+      "norm_label": "valeurtextenonvide()"
+    },
+    {
+      "label": "idsDepuis()",
+      "file_type": "code",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": "L60",
+      "_origin": "ast",
+      "id": "data_parcoursassistantaccueil_test_idsdepuis",
+      "community": 10,
+      "norm_label": "idsdepuis()"
+    },
+    {
       "label": "PageAccueil.test.jsx",
       "file_type": "code",
       "source_file": "tests/pages/PageAccueil.test.jsx",
       "source_location": "L1",
       "_origin": "ast",
       "id": "pages_pageaccueil_test",
-      "community": 6,
+      "community": 7,
       "norm_label": "pageaccueil.test.jsx"
     },
     {
@@ -1179,479 +1451,802 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "vite_config",
-      "community": 16,
+      "community": 21,
       "norm_label": "vite.config.js"
-    },
-    {
-      "label": "CLAUDE.md - Project Guidance",
-      "file_type": "document",
-      "source_file": "CLAUDE.md",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "claude_md",
-      "community": 11,
-      "norm_label": "claude.md - project guidance"
-    },
-    {
-      "label": "ContexteTestsAccueil - Test Context Reference",
-      "file_type": "document",
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "contextetestsaccueil",
-      "community": 11,
-      "norm_label": "contextetestsaccueil - test context reference"
-    },
-    {
-      "label": "README - Site Personnel Portfolio",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "readme",
-      "community": 7,
-      "norm_label": "readme - site personnel portfolio"
-    },
-    {
-      "label": "ResumeDerniereTache - Last Task Summary",
-      "file_type": "document",
-      "source_file": "ResumeDerniereTache.md",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "resumedernieretrache",
-      "community": 0,
-      "norm_label": "resumedernieretache - last task summary"
-    },
-    {
-      "label": "Azure Pipelines CI Configuration",
-      "file_type": "document",
-      "source_file": "azure-pipelines.yml",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "azure_pipelines",
-      "community": 0,
-      "norm_label": "azure pipelines ci configuration"
-    },
-    {
-      "label": "Architecture du Projet - Site Personnel",
-      "file_type": "document",
-      "source_file": "docs/architecture-projet.md",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "docs_architecture_projet",
-      "community": 7,
-      "norm_label": "architecture du projet - site personnel"
-    },
-    {
-      "label": "Crit\u00e8res d'Acceptation des Fonctionnalit\u00e9s",
-      "file_type": "document",
-      "source_file": "docs/criteres-acceptation.md",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "docs_criteres_acceptation",
-      "community": 7,
-      "norm_label": "criteres d'acceptation des fonctionnalites"
-    },
-    {
-      "label": "Fonctionnalit\u00e9s du Site Personnel",
-      "file_type": "document",
-      "source_file": "docs/fonctionnalites.md",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "docs_fonctionnalites",
-      "community": 7,
-      "norm_label": "fonctionnalites du site personnel"
-    },
-    {
-      "label": "Personas - Visiteurs du Portfolio",
-      "file_type": "document",
-      "source_file": "docs/personas.md",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "docs_personas",
-      "community": 7,
-      "norm_label": "personas - visiteurs du portfolio"
-    },
-    {
-      "label": "User Stories - Besoins des Visiteurs",
-      "file_type": "document",
-      "source_file": "docs/user-stories.md",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "docs_user_stories",
-      "community": 7,
-      "norm_label": "user stories - besoins des visiteurs"
-    },
-    {
-      "label": "index.html - Point d'entr\u00e9e HTML",
-      "file_type": "code",
-      "source_file": "index.html",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "index_html",
-      "community": 0,
-      "norm_label": "index.html - point d'entree html"
-    },
-    {
-      "label": "Application.jsx - Composant Racine React",
-      "file_type": "code",
-      "source_file": "src/Application.jsx",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "application_jsx",
-      "community": 0,
-      "norm_label": "application.jsx - composant racine react"
-    },
-    {
-      "label": "Header.jsx - En-t\u00eate avec Navigation et Th\u00e8me",
-      "file_type": "code",
-      "source_file": "src/components/Header.jsx",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "header_jsx",
-      "community": 0,
-      "norm_label": "header.jsx - en-tete avec navigation et theme"
-    },
-    {
-      "label": "BarreLaterale.jsx - Navigation Lat\u00e9rale",
-      "file_type": "code",
-      "source_file": "src/components/BarreLaterale.jsx",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "barre_laterale_jsx",
-      "community": 0,
-      "norm_label": "barrelaterale.jsx - navigation laterale"
-    },
-    {
-      "label": "PageAccueil.jsx - Page d'Accueil",
-      "file_type": "code",
-      "source_file": "src/pages/PageAccueil.jsx",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "page_accueil_jsx",
-      "community": 0,
-      "norm_label": "pageaccueil.jsx - page d'accueil"
-    },
-    {
-      "label": "PanneauProfil.jsx - Panneau Visuel du Profil",
-      "file_type": "code",
-      "source_file": "src/components/PageAccueil/PanneauProfil.jsx",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "panneau_profil_jsx",
-      "community": 0,
-      "norm_label": "panneauprofil.jsx - panneau visuel du profil"
-    },
-    {
-      "label": "SectionProjets.jsx - Grille de Projets",
-      "file_type": "code",
-      "source_file": "src/components/PageAccueil/SectionProjets.jsx",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "section_projets_jsx",
-      "community": 0,
-      "norm_label": "sectionprojets.jsx - grille de projets"
-    },
-    {
-      "label": "CarteCompetence.jsx - Carte de Comp\u00e9tence R\u00e9utilisable",
-      "file_type": "code",
-      "source_file": "src/components/CarteCompetence.jsx",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "carte_competence_jsx",
-      "community": 0,
-      "norm_label": "cartecompetence.jsx - carte de competence reutilisable"
-    },
-    {
-      "label": "Icone.jsx - Biblioth\u00e8que d'Ic\u00f4nes SVG",
-      "file_type": "code",
-      "source_file": "src/components/Icone.jsx",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "icone_jsx",
-      "community": 0,
-      "norm_label": "icone.jsx - bibliotheque d'icones svg"
-    },
-    {
-      "label": "BorderGlow.jsx - Effet Bordure Lumineuse",
-      "file_type": "code",
-      "source_file": "src/components/BorderGlow.jsx",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "border_glow_jsx",
-      "community": 0,
-      "norm_label": "borderglow.jsx - effet bordure lumineuse"
-    },
-    {
-      "label": "PixelCard.jsx - Fond Anim\u00e9 Canvas Pixels",
-      "file_type": "code",
-      "source_file": "src/components/PixelCard.jsx",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "pixel_card_jsx",
-      "community": 0,
-      "norm_label": "pixelcard.jsx - fond anime canvas pixels"
-    },
-    {
-      "label": "TexteDecrypte.jsx - Animation Texte D\u00e9cryptage",
-      "file_type": "code",
-      "source_file": "src/components/TexteDecrypte.jsx",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "texte_decrypte_jsx",
-      "community": 0,
-      "norm_label": "textedecrypte.jsx - animation texte decryptage"
     },
     {
       "label": "ApercuContact.jsx - Section Contact CTA",
       "file_type": "code",
-      "source_file": "src/components/ApercuContact.jsx",
+      "source_file": "D:/Perso/Portfolio/MonSite/src/components/ApercuContact.jsx",
       "source_location": null,
       "source_url": null,
       "captured_at": null,
       "author": "Ch\u00e9rif Ouattara",
       "contributor": null,
       "id": "apercu_contact_jsx",
-      "community": 0,
+      "community": 17,
       "norm_label": "apercucontact.jsx - section contact cta"
+    },
+    {
+      "label": "CarteCompetence.jsx - Carte de Comp\u00e9tence R\u00e9utilisable",
+      "file_type": "code",
+      "source_file": "D:/Perso/Portfolio/MonSite/src/components/CarteCompetence.jsx",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Ch\u00e9rif Ouattara",
+      "contributor": null,
+      "id": "carte_competence_jsx",
+      "community": 5,
+      "norm_label": "cartecompetence.jsx - carte de competence reutilisable"
     },
     {
       "label": "LiensRapides.jsx - Acc\u00e8s Rapide et Forces",
       "file_type": "code",
-      "source_file": "src/components/LiensRapides.jsx",
+      "source_file": "D:/Perso/Portfolio/MonSite/src/components/LiensRapides.jsx",
       "source_location": null,
       "source_url": null,
       "captured_at": null,
       "author": "Ch\u00e9rif Ouattara",
       "contributor": null,
       "id": "liens_rapides_jsx",
-      "community": 0,
+      "community": 5,
       "norm_label": "liensrapides.jsx - acces rapide et forces"
+    },
+    {
+      "label": "PanneauProfil.jsx - Panneau Visuel du Profil",
+      "file_type": "code",
+      "source_file": "D:/Perso/Portfolio/MonSite/src/components/PageAccueil/PanneauProfil.jsx",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Ch\u00e9rif Ouattara",
+      "contributor": null,
+      "id": "panneau_profil_jsx",
+      "community": 5,
+      "norm_label": "panneauprofil.jsx - panneau visuel du profil"
+    },
+    {
+      "label": "SectionProjets.jsx - Grille de Projets",
+      "file_type": "code",
+      "source_file": "D:/Perso/Portfolio/MonSite/src/components/PageAccueil/SectionProjets.jsx",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Ch\u00e9rif Ouattara",
+      "contributor": null,
+      "id": "section_projets_jsx",
+      "community": 5,
+      "norm_label": "sectionprojets.jsx - grille de projets"
+    },
+    {
+      "label": "PixelCard.jsx - Fond Anim\u00e9 Canvas Pixels",
+      "file_type": "code",
+      "source_file": "D:/Perso/Portfolio/MonSite/src/components/PixelCard.jsx",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Ch\u00e9rif Ouattara",
+      "contributor": null,
+      "id": "pixel_card_jsx",
+      "community": 5,
+      "norm_label": "pixelcard.jsx - fond anime canvas pixels"
     },
     {
       "label": "PointsFortsProfil.jsx - Points Forts du Profil",
       "file_type": "code",
-      "source_file": "src/components/PointsFortsProfil.jsx",
+      "source_file": "D:/Perso/Portfolio/MonSite/src/components/PointsFortsProfil.jsx",
       "source_location": null,
       "source_url": null,
       "captured_at": null,
       "author": "Ch\u00e9rif Ouattara",
       "contributor": null,
       "id": "points_forts_profil_jsx",
-      "community": 0,
+      "community": 5,
       "norm_label": "pointsfortsprofil.jsx - points forts du profil"
     },
     {
-      "label": "Footer.jsx - Pied de Page",
+      "label": "TexteDecrypte.jsx - Animation Texte D\u00e9cryptage",
       "file_type": "code",
-      "source_file": "src/components/Footer.jsx",
+      "source_file": "D:/Perso/Portfolio/MonSite/src/components/TexteDecrypte.jsx",
       "source_location": null,
       "source_url": null,
       "captured_at": null,
       "author": "Ch\u00e9rif Ouattara",
       "contributor": null,
-      "id": "footer_jsx",
-      "community": 0,
-      "norm_label": "footer.jsx - pied de page"
+      "id": "texte_decrypte_jsx",
+      "community": 5,
+      "norm_label": "textedecrypte.jsx - animation texte decryptage"
     },
     {
       "label": "donneesSite.js - Source Unique de Donn\u00e9es Statiques",
       "file_type": "code",
-      "source_file": "src/data/donneesSite.js",
+      "source_file": "D:/Perso/Portfolio/MonSite/src/data/donneesSite.js",
       "source_location": null,
       "source_url": null,
       "captured_at": null,
       "author": "Ch\u00e9rif Ouattara",
       "contributor": null,
       "id": "donnees_site_js",
-      "community": 0,
+      "community": 5,
       "norm_label": "donneessite.js - source unique de donnees statiques"
+    },
+    {
+      "label": "PageAccueil.jsx - Page d'Accueil",
+      "file_type": "code",
+      "source_file": "D:/Perso/Portfolio/MonSite/src/pages/PageAccueil.jsx",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Ch\u00e9rif Ouattara",
+      "contributor": null,
+      "id": "page_accueil_jsx",
+      "community": 5,
+      "norm_label": "pageaccueil.jsx - page d'accueil"
     },
     {
       "label": "configTests.js - Configuration Globale des Tests",
       "file_type": "code",
-      "source_file": "tests/configTests.js",
+      "source_file": "D:/Perso/Portfolio/MonSite/tests/configTests.js",
       "source_location": null,
       "source_url": null,
       "captured_at": null,
       "author": "Ch\u00e9rif Ouattara",
       "contributor": null,
       "id": "config_tests_js",
-      "community": 0,
+      "community": 5,
       "norm_label": "configtests.js - configuration globale des tests"
     },
     {
-      "label": "Persona - Recruteur TI",
-      "file_type": "concept",
-      "source_file": "docs/personas.md",
+      "label": "CLAUDE.md - Project Guidance",
+      "file_type": "document",
+      "source_file": "D:/Perso/Portfolio/MonSite/CLAUDE.md",
       "source_location": null,
       "source_url": null,
       "captured_at": null,
       "author": "Ch\u00e9rif Ouattara",
       "contributor": null,
-      "id": "persona_recruteur_ti",
-      "community": 7,
-      "norm_label": "persona - recruteur ti"
-    },
-    {
-      "label": "Persona - Employeur Hors Informatique",
-      "file_type": "concept",
-      "source_file": "docs/personas.md",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "persona_employeur_hors_info",
-      "community": 7,
-      "norm_label": "persona - employeur hors informatique"
-    },
-    {
-      "label": "Persona - D\u00e9veloppeur Senior / Gestionnaire Technique",
-      "file_type": "concept",
-      "source_file": "docs/personas.md",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "persona_dev_senior",
-      "community": 7,
-      "norm_label": "persona - developpeur senior / gestionnaire technique"
-    },
-    {
-      "label": "Syst\u00e8me de Th\u00e8me Sombre/Clair",
-      "file_type": "concept",
-      "source_file": "src/Application.jsx",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": "Ch\u00e9rif Ouattara",
-      "contributor": null,
-      "id": "theme_sombre_clair",
-      "community": 0,
-      "norm_label": "systeme de theme sombre/clair"
+      "id": "claude_md",
+      "community": 15,
+      "norm_label": "claude.md - project guidance"
     },
     {
       "label": "Couplage .coquille-application avec PixelCard",
       "file_type": "rationale",
-      "source_file": "CLAUDE.md",
+      "source_file": "D:/Perso/Portfolio/MonSite/CLAUDE.md",
       "source_location": null,
       "source_url": null,
       "captured_at": null,
       "author": "Ch\u00e9rif Ouattara",
       "contributor": null,
       "id": "coquille_application_couplage",
-      "community": 0,
+      "community": 5,
       "norm_label": "couplage .coquille-application avec pixelcard"
     },
     {
-      "label": "Effet Gooey 2D - PanneauProfil SVG Filter",
-      "file_type": "concept",
-      "source_file": "ResumeDerniereTache.md",
+      "label": "ContexteTestsAccueil - Test Context Reference",
+      "file_type": "document",
+      "source_file": "D:/Perso/Portfolio/MonSite/ContexteTestsAccueil.md",
       "source_location": null,
       "source_url": null,
       "captured_at": null,
       "author": "Ch\u00e9rif Ouattara",
       "contributor": null,
-      "id": "gooey_effect_2d",
-      "community": 0,
-      "norm_label": "effet gooey 2d - panneauprofil svg filter"
+      "id": "contextetestsaccueil",
+      "community": 15,
+      "norm_label": "contextetestsaccueil - test context reference"
     },
     {
       "label": "Environnement de Test Vitest + jsdom",
       "file_type": "concept",
-      "source_file": "ContexteTestsAccueil.md",
+      "source_file": "D:/Perso/Portfolio/MonSite/ContexteTestsAccueil.md",
       "source_location": null,
       "source_url": null,
       "captured_at": null,
       "author": "Ch\u00e9rif Ouattara",
       "contributor": null,
       "id": "vitest_jsdom_env",
-      "community": 0,
+      "community": 5,
       "norm_label": "environnement de test vitest + jsdom"
+    },
+    {
+      "label": "README - Site Personnel Portfolio",
+      "file_type": "document",
+      "source_file": "D:/Perso/Portfolio/MonSite/README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Ch\u00e9rif Ouattara",
+      "contributor": null,
+      "id": "readme",
+      "community": 8,
+      "norm_label": "readme - site personnel portfolio"
+    },
+    {
+      "label": "Azure Pipelines CI Configuration",
+      "file_type": "document",
+      "source_file": "D:/Perso/Portfolio/MonSite/azure-pipelines.yml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Ch\u00e9rif Ouattara",
+      "contributor": null,
+      "id": "azure_pipelines",
+      "community": 5,
+      "norm_label": "azure pipelines ci configuration"
+    },
+    {
+      "label": "Architecture du Projet - Site Personnel",
+      "file_type": "document",
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/architecture-projet.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Ch\u00e9rif Ouattara",
+      "contributor": null,
+      "id": "docs_architecture_projet",
+      "community": 8,
+      "norm_label": "architecture du projet - site personnel"
+    },
+    {
+      "label": "Crit\u00e8res d'Acceptation des Fonctionnalit\u00e9s",
+      "file_type": "document",
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/criteres-acceptation.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Ch\u00e9rif Ouattara",
+      "contributor": null,
+      "id": "docs_criteres_acceptation",
+      "community": 8,
+      "norm_label": "criteres d'acceptation des fonctionnalites"
+    },
+    {
+      "label": "Fonctionnalit\u00e9s du Site Personnel",
+      "file_type": "document",
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/fonctionnalites.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Ch\u00e9rif Ouattara",
+      "contributor": null,
+      "id": "docs_fonctionnalites",
+      "community": 8,
+      "norm_label": "fonctionnalites du site personnel"
     },
     {
       "label": "Responsive Design - F-07",
       "file_type": "concept",
-      "source_file": "docs/fonctionnalites.md",
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/fonctionnalites.md",
       "source_location": null,
       "source_url": null,
       "captured_at": null,
       "author": "Ch\u00e9rif Ouattara",
       "contributor": null,
       "id": "responsive_design_f07",
-      "community": 7,
+      "community": 8,
       "norm_label": "responsive design - f-07"
+    },
+    {
+      "label": "Personas - Visiteurs du Portfolio",
+      "file_type": "document",
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/personas.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Ch\u00e9rif Ouattara",
+      "contributor": null,
+      "id": "docs_personas",
+      "community": 8,
+      "norm_label": "personas - visiteurs du portfolio"
+    },
+    {
+      "label": "Persona - Recruteur TI",
+      "file_type": "concept",
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/personas.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Ch\u00e9rif Ouattara",
+      "contributor": null,
+      "id": "persona_recruteur_ti",
+      "community": 8,
+      "norm_label": "persona - recruteur ti"
+    },
+    {
+      "label": "Persona - Employeur Hors Informatique",
+      "file_type": "concept",
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/personas.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Ch\u00e9rif Ouattara",
+      "contributor": null,
+      "id": "persona_employeur_hors_info",
+      "community": 8,
+      "norm_label": "persona - employeur hors informatique"
+    },
+    {
+      "label": "Persona - D\u00e9veloppeur Senior / Gestionnaire Technique",
+      "file_type": "concept",
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/personas.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Ch\u00e9rif Ouattara",
+      "contributor": null,
+      "id": "persona_dev_senior",
+      "community": 8,
+      "norm_label": "persona - developpeur senior / gestionnaire technique"
+    },
+    {
+      "label": "User Stories - Besoins des Visiteurs",
+      "file_type": "document",
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/user-stories.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Ch\u00e9rif Ouattara",
+      "contributor": null,
+      "id": "docs_user_stories",
+      "community": 8,
+      "norm_label": "user stories - besoins des visiteurs"
+    },
+    {
+      "label": "index.html - Point d'entr\u00e9e HTML",
+      "file_type": "code",
+      "source_file": "D:/Perso/Portfolio/MonSite/index.html",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Ch\u00e9rif Ouattara",
+      "contributor": null,
+      "id": "index_html",
+      "community": 18,
+      "norm_label": "index.html - point d'entree html"
+    },
+    {
+      "label": "Table session_visiteur",
+      "file_type": "code",
+      "source_file": "BD/001_creer_tables_suivi_visites.sql",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "001_creer_tables_suivi_visites_session_visiteur",
+      "community": 4,
+      "norm_label": "table session_visiteur"
+    },
+    {
+      "label": "Table onglet_application",
+      "file_type": "code",
+      "source_file": "BD/001_creer_tables_suivi_visites.sql",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "001_creer_tables_suivi_visites_onglet_application",
+      "community": 4,
+      "norm_label": "table onglet_application"
+    },
+    {
+      "label": "Table evenement_visite",
+      "file_type": "code",
+      "source_file": "BD/001_creer_tables_suivi_visites.sql",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "001_creer_tables_suivi_visites_evenement_visite",
+      "community": 4,
+      "norm_label": "table evenement_visite"
+    },
+    {
+      "label": "Hachage IP cote API (anonymisation)",
+      "file_type": "rationale",
+      "source_file": "BD/001_creer_tables_suivi_visites.sql",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "001_creer_tables_suivi_visites_hash_ip",
+      "community": 4,
+      "norm_label": "hachage ip cote api (anonymisation)"
+    },
+    {
+      "label": "Endpoint POST /api/visites/evenements",
+      "file_type": "code",
+      "source_file": "backend/MonSite.Api/Programme.cs",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "monsite_api_endpoint_visites_evenements",
+      "community": 4,
+      "norm_label": "endpoint post /api/visites/evenements"
+    },
+    {
+      "label": "Endpoint GET /sante",
+      "file_type": "code",
+      "source_file": "backend/MonSite.Api/Programme.cs",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "monsite_api_endpoint_sante",
+      "community": 4,
+      "norm_label": "endpoint get /sante"
+    },
+    {
+      "label": "Politique CORS InterfacePortfolio",
+      "file_type": "code",
+      "source_file": "backend/MonSite.Api/Programme.cs",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "monsite_api_cors_interfaceportfolio",
+      "community": 4,
+      "norm_label": "politique cors interfaceportfolio"
+    },
+    {
+      "label": "Frontend portfolio-cherif (package.json)",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "package_portfolio_cherif",
+      "community": 4,
+      "norm_label": "frontend portfolio-cherif (package.json)"
+    },
+    {
+      "label": "Configuration Vite + Vitest",
+      "file_type": "code",
+      "source_file": "vite.config.js",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "vite_config_configuration",
+      "community": 4,
+      "norm_label": "configuration vite + vitest"
+    },
+    {
+      "label": "Point d'entree React (main.jsx)",
+      "file_type": "code",
+      "source_file": "src/main.jsx",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "main_racine_react",
+      "community": 14,
+      "norm_label": "point d'entree react (main.jsx)"
+    },
+    {
+      "label": "App.jsx (re-export Application)",
+      "file_type": "code",
+      "source_file": "src/App.jsx",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "app_reexport_application",
+      "community": 14,
+      "norm_label": "app.jsx (re-export application)"
+    },
+    {
+      "label": "Systeme de design Portfolio",
+      "file_type": "document",
+      "source_file": "design-system/MASTER.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "master_systeme_design",
+      "community": 13,
+      "norm_label": "systeme de design portfolio"
+    },
+    {
+      "label": "Glassmorphism + double theme",
+      "file_type": "rationale",
+      "source_file": "design-system/MASTER.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "master_glassmorphism_double_theme",
+      "community": 13,
+      "norm_label": "glassmorphism + double theme"
+    },
+    {
+      "label": "Accent rouge unique de marque",
+      "file_type": "rationale",
+      "source_file": "design-system/MASTER.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "master_accent_rouge_marque",
+      "community": 13,
+      "norm_label": "accent rouge unique de marque"
+    },
+    {
+      "label": "Tache ConteneurBordureOrganique",
+      "file_type": "document",
+      "source_file": "ResumeDerniereTache.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "resumedernieretache_conteneurbordureorganique",
+      "community": 19,
+      "norm_label": "tache conteneurbordureorganique"
+    },
+    {
+      "label": "Parcours assistant d'accueil (donnees)",
+      "file_type": "code",
+      "source_file": "src/data/parcoursAssistantAccueil.json",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "data_parcoursassistantaccueil_parcours",
+      "community": 4,
+      "norm_label": "parcours assistant d'accueil (donnees)"
+    },
+    {
+      "label": "structureDonneesSortie (assistant)",
+      "file_type": "code",
+      "source_file": "src/data/parcoursAssistantAccueil.json",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "data_parcoursassistantaccueil_structuredonneessortie",
+      "community": 4,
+      "norm_label": "structuredonneessortie (assistant)"
+    },
+    {
+      "label": "Application",
+      "file_type": "code",
+      "source_file": "src/Application.jsx",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "application_application",
+      "community": 0,
+      "norm_label": "application"
+    },
+    {
+      "label": "donneesSite",
+      "file_type": "code",
+      "source_file": "src/data/donneesSite.js",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "data_donneessite_donneessite",
+      "community": 0,
+      "norm_label": "donneessite"
+    },
+    {
+      "label": "parcoursAssistantAccueil",
+      "file_type": "code",
+      "source_file": "src/data/parcoursAssistantAccueil.json",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "data_parcoursassistantaccueil_parcoursassistantaccueil",
+      "community": 16,
+      "norm_label": "parcoursassistantaccueil"
+    },
+    {
+      "label": "Application test",
+      "file_type": "code",
+      "source_file": "tests/Application.test.jsx",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "application_test_application",
+      "community": 0,
+      "norm_label": "application test"
+    },
+    {
+      "label": "BarreLaterale test",
+      "file_type": "code",
+      "source_file": "tests/components/BarreLaterale.test.jsx",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "components_barrelaterale_test_barrelaterale",
+      "community": 0,
+      "norm_label": "barrelaterale test"
+    },
+    {
+      "label": "CarteCompetence test",
+      "file_type": "code",
+      "source_file": "tests/components/CarteCompetence.test.jsx",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "components_cartecompetence_test_cartecompetence",
+      "community": 0,
+      "norm_label": "cartecompetence test"
+    },
+    {
+      "label": "ConteneurBordureOrganique test",
+      "file_type": "code",
+      "source_file": "tests/components/EffetsVisuels/ConteneurBordureOrganique.test.jsx",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "effetsvisuels_conteneurbordureorganique_test_conteneurbordureorganique",
+      "community": 3,
+      "norm_label": "conteneurbordureorganique test"
+    },
+    {
+      "label": "Header test",
+      "file_type": "code",
+      "source_file": "tests/components/Header.test.jsx",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "components_header_test_header",
+      "community": 0,
+      "norm_label": "header test"
+    },
+    {
+      "label": "Icone test",
+      "file_type": "code",
+      "source_file": "tests/components/Icone.test.jsx",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "components_icone_test_icone",
+      "community": 0,
+      "norm_label": "icone test"
+    },
+    {
+      "label": "PanneauProfil test",
+      "file_type": "code",
+      "source_file": "tests/components/PageAccueil/PanneauProfil.test.jsx",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "pageaccueil_panneauprofil_test_panneauprofil",
+      "community": 7,
+      "norm_label": "panneauprofil test"
+    },
+    {
+      "label": "donneesSite test",
+      "file_type": "code",
+      "source_file": "tests/data/donneesSite.test.js",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "data_donneessite_test_donneessite",
+      "community": 0,
+      "norm_label": "donneessite test"
+    },
+    {
+      "label": "parcoursAssistantAccueil test",
+      "file_type": "code",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "data_parcoursassistantaccueil_test_parcoursassistantaccueil",
+      "community": 16,
+      "norm_label": "parcoursassistantaccueil test"
+    },
+    {
+      "label": "PageAccueil test",
+      "file_type": "code",
+      "source_file": "tests/pages/PageAccueil.test.jsx",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "pages_pageaccueil_test_pageaccueil",
+      "community": 7,
+      "norm_label": "pageaccueil test"
     }
   ],
   "links": [
+    {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/MonSite.Api/Contrats/DemandeSuiviVisite.cs",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "contrats_demandesuivivisite",
+      "target": "001_creer_tables_suivi_visites_evenement_visite"
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/MonSite.Api/Contrats/DemandeSuiviVisite.cs",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "contrats_demandesuivivisite",
+      "target": "001_creer_tables_suivi_visites_session_visiteur"
+    },
+    {
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.7,
+      "source_file": "src/data/parcoursAssistantAccueil.json",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "data_parcoursassistantaccueil_structuredonneessortie",
+      "target": "contrats_demandesuivivisite"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/MonSite.Api/Programme.cs",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "monsite_api_endpoint_visites_evenements",
+      "target": "contrats_demandesuivivisite"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/MonSite.Api/Programme.cs",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "monsite_api_endpoint_visites_evenements",
+      "target": "contrats_reponsesuivivisite"
+    },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -1678,6 +2273,36 @@
       "source": "monsite_api_monsite_api",
       "target": "sdk_microsoft_net_sdk_web",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/MonSite.Api/Programme.cs",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "monsite_api_programme",
+      "target": "monsite_api_cors_interfaceportfolio"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/MonSite.Api/Programme.cs",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "monsite_api_programme",
+      "target": "monsite_api_endpoint_sante"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/MonSite.Api/Programme.cs",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "monsite_api_programme",
+      "target": "monsite_api_endpoint_visites_evenements"
     },
     {
       "relation": "contains",
@@ -1990,14 +2615,14 @@
       "confidence_score": 1.0
     },
     {
-      "relation": "imports_from",
-      "context": "import",
+      "relation": "re_exports",
+      "context": "export",
       "confidence": "EXTRACTED",
       "source_file": "src/App.jsx",
-      "source_location": "L2",
+      "source_location": "L3",
       "weight": 1.0,
       "source": "src_app",
-      "target": "components_header",
+      "target": "src_application",
       "confidence_score": 1.0
     },
     {
@@ -2005,42 +2630,10 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/App.jsx",
-      "source_location": "L2",
+      "source_location": "L1",
       "weight": 1.0,
       "source": "src_app",
-      "target": "components_header_header",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/App.jsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "source": "src_app",
-      "target": "pages_pageaccueil",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/App.jsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "source": "src_app",
-      "target": "pages_pageaccueil_pageaccueil",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/App.jsx",
-      "source_location": "L6",
-      "weight": 1.0,
-      "source": "src_app",
-      "target": "src_app_app",
+      "target": "src_application_application",
       "confidence_score": 1.0
     },
     {
@@ -2092,7 +2685,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/Application.jsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "source": "src_application",
       "target": "components_pixelcard",
@@ -2103,7 +2696,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/Application.jsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "source": "src_application",
       "target": "components_pixelcard_pixelcard",
@@ -2132,10 +2725,32 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/Application.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_application",
+      "target": "pages_pagedefaut",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/Application.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_application",
+      "target": "pages_pagedefaut_pagedefaut",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/Application.jsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "source": "src_application",
       "target": "src_application_application",
@@ -2283,6 +2898,36 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/Application.jsx",
+      "source_location": null,
+      "weight": 0.8,
+      "source": "application_application",
+      "target": "components_barrelaterale_barrelaterale"
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "src/components/BarreLaterale.jsx",
+      "source_location": null,
+      "weight": 0.9,
+      "source": "components_barrelaterale_barrelaterale",
+      "target": "components_icone_icone"
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/BarreLaterale.jsx",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "components_barrelaterale_barrelaterale",
+      "target": "data_donneessite_donneessite"
+    },
+    {
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -2292,6 +2937,16 @@
       "source": "components_barrelaterale_test",
       "target": "components_barrelaterale_barrelaterale",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/components/BarreLaterale.test.jsx",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "components_barrelaterale_test_barrelaterale",
+      "target": "components_barrelaterale_barrelaterale"
     },
     {
       "relation": "contains",
@@ -2307,7 +2962,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/BorderGlow.jsx",
-      "source_location": "L51",
+      "source_location": "L70",
       "weight": 1.0,
       "source": "components_borderglow",
       "target": "components_borderglow_borderglow",
@@ -2409,33 +3064,53 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/BorderGlow.jsx",
-      "source_location": "L11",
+      "source_location": null,
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_borderglow_buildglowvars",
-      "target": "components_borderglow_parsehsl",
-      "confidence_score": 1.0
+      "target": "components_borderglow_parsehsl"
     },
     {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/BorderGlow.jsx",
-      "source_location": "L140",
+      "source_location": null,
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_borderglow_borderglow",
-      "target": "components_borderglow_buildglowvars",
-      "confidence_score": 1.0
+      "target": "components_borderglow_buildglowvars"
     },
     {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/BorderGlow.jsx",
-      "source_location": "L144",
+      "source_location": null,
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "components_borderglow_borderglow",
+      "target": "components_borderglow_buildgradientvars"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/BorderGlow.jsx",
+      "source_location": null,
       "weight": 1.0,
       "source": "components_borderglow_borderglow",
-      "target": "components_borderglow_buildgradientvars",
-      "confidence_score": 1.0
+      "target": "components_borderglow_animatevalue"
+    },
+    {
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/components/EffetsVisuels/ConteneurBordureOrganique.jsx",
+      "source_location": null,
+      "weight": 0.7,
+      "source": "effetsvisuels_conteneurbordureorganique_conteneurbordureorganique",
+      "target": "components_borderglow_borderglow"
     },
     {
       "relation": "imports",
@@ -2484,12 +3159,65 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "tests/components/CarteCompetence.test.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "components_cartecompetence_test",
+      "target": "components_cartecompetence",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/components/PageAccueil/PanneauProfil.jsx",
       "source_location": "L1",
       "weight": 1.0,
       "source": "pageaccueil_panneauprofil",
       "target": "components_cartecompetence",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/PageDefaut.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "pages_pagedefaut",
+      "target": "components_cartecompetence",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/pages/PageDefaut.jsx",
+      "source_location": null,
+      "weight": 0.8,
+      "source": "components_cartecompetence_cartecompetence",
+      "target": "components_icone_icone"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/components/CarteCompetence.test.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "components_cartecompetence_test",
+      "target": "components_cartecompetence_cartecompetence",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/components/CarteCompetence.test.jsx",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "components_cartecompetence_test_cartecompetence",
+      "target": "components_cartecompetence_cartecompetence"
     },
     {
       "relation": "imports",
@@ -2503,13 +3231,108 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/PageDefaut.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "pages_pagedefaut",
+      "target": "components_cartecompetence_cartecompetence",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/pages/PageDefaut.jsx",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "pages_pagedefaut_pagedefaut",
+      "target": "components_cartecompetence_cartecompetence"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/EffetsVisuels/ConteneurBordureOrganique.jsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "effetsvisuels_conteneurbordureorganique",
+      "target": "effetsvisuels_conteneurbordureorganique_conteneurbordureorganique",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/components/EffetsVisuels/ConteneurBordureOrganique.test.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "effetsvisuels_conteneurbordureorganique_test",
+      "target": "effetsvisuels_conteneurbordureorganique",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/components/EffetsVisuels/ConteneurBordureOrganique.test.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "effetsvisuels_conteneurbordureorganique_test",
+      "target": "effetsvisuels_conteneurbordureorganique_conteneurbordureorganique",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/components/EffetsVisuels/ConteneurBordureOrganique.test.jsx",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "effetsvisuels_conteneurbordureorganique_test_conteneurbordureorganique",
+      "target": "effetsvisuels_conteneurbordureorganique_conteneurbordureorganique"
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Footer.jsx",
-      "source_location": "L3",
+      "source_location": "L8",
       "weight": 1.0,
       "source": "components_footer",
       "target": "components_footer_footer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Footer.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "components_footer",
+      "target": "components_footer_lienssociaux",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Footer.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "components_footer",
+      "target": "components_icone",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Footer.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "components_footer",
+      "target": "components_icone_icone",
       "confidence_score": 1.0
     },
     {
@@ -2531,8 +3354,49 @@
       "source_location": "L1",
       "weight": 1.0,
       "source": "components_footer",
+      "target": "data_donneessite_liensnavigation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Footer.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "components_footer",
       "target": "data_donneessite_profil",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "src/components/Footer.jsx",
+      "source_location": null,
+      "weight": 0.8,
+      "source": "components_footer_footer",
+      "target": "components_header_header"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/Footer.jsx",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "components_footer_footer",
+      "target": "components_icone_icone"
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/Footer.jsx",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "components_footer_footer",
+      "target": "data_donneessite_donneessite"
     },
     {
       "relation": "contains",
@@ -2611,6 +3475,36 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/Application.jsx",
+      "source_location": null,
+      "weight": 0.8,
+      "source": "application_application",
+      "target": "components_header_header"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/Header.jsx",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "components_header_header",
+      "target": "components_icone_icone"
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/Header.jsx",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "components_header_header",
+      "target": "data_donneessite_donneessite"
+    },
+    {
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -2622,10 +3516,20 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/components/Header.test.jsx",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "components_header_test_header",
+      "target": "components_header_header"
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Icone.jsx",
-      "source_location": "L171",
+      "source_location": "L184",
       "weight": 1.0,
       "source": "components_icone",
       "target": "components_icone_icone",
@@ -2635,7 +3539,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Icone.jsx",
-      "source_location": "L165",
+      "source_location": "L178",
       "weight": 1.0,
       "source": "components_icone",
       "target": "components_icone_iconescouleurfixe",
@@ -2645,7 +3549,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Icone.jsx",
-      "source_location": "L164",
+      "source_location": "L177",
       "weight": 1.0,
       "source": "components_icone",
       "target": "components_icone_iconesremplies",
@@ -2665,7 +3569,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Icone.jsx",
-      "source_location": "L166",
+      "source_location": "L179",
       "weight": 1.0,
       "source": "components_icone",
       "target": "components_icone_viewboxparicone",
@@ -2716,6 +3620,17 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/PageDefaut.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "pages_pagedefaut",
+      "target": "components_icone",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -2725,6 +3640,16 @@
       "source": "components_icone_test",
       "target": "components_icone_icone",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/components/Icone.test.jsx",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "components_icone_test_icone",
+      "target": "components_icone_icone"
     },
     {
       "relation": "imports",
@@ -2758,6 +3683,27 @@
       "source": "pages_pageaccueil",
       "target": "components_icone_icone",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/PageDefaut.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "pages_pagedefaut",
+      "target": "components_icone_icone",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/pages/PageDefaut.jsx",
+      "source_location": null,
+      "weight": 0.5,
+      "source": "pages_pagedefaut_pagedefaut",
+      "target": "components_icone_icone"
     },
     {
       "relation": "contains",
@@ -2827,12 +3773,44 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "tests/components/PageAccueil/PanneauProfil.test.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "pageaccueil_panneauprofil_test",
+      "target": "pageaccueil_panneauprofil",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/pages/PageAccueil.jsx",
       "source_location": "L3",
       "weight": 1.0,
       "source": "pages_pageaccueil",
       "target": "pageaccueil_panneauprofil",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/components/PageAccueil/PanneauProfil.test.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "pageaccueil_panneauprofil_test",
+      "target": "pageaccueil_panneauprofil_panneauprofil",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/components/PageAccueil/PanneauProfil.test.jsx",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "pageaccueil_panneauprofil_test_panneauprofil",
+      "target": "pageaccueil_panneauprofil_panneauprofil"
     },
     {
       "relation": "imports",
@@ -3020,6 +3998,16 @@
       "source": "components_pixelcard_pixel_appear",
       "target": "components_pixelcard_pixel_shimmer",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/Application.jsx",
+      "source_location": null,
+      "weight": 0.7,
+      "source": "application_application",
+      "target": "components_pixelcard_pixelcard"
     },
     {
       "relation": "contains",
@@ -3307,6 +4295,16 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/Application.jsx",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "application_application",
+      "target": "pages_pageaccueil_pageaccueil"
+    },
+    {
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -3321,437 +4319,197 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "CLAUDE.md",
-      "source_location": "line 9",
+      "source_file": "tests/pages/PageAccueil.test.jsx",
+      "source_location": null,
       "weight": 1.0,
-      "source": "claude_md",
-      "target": "contextetestsaccueil"
+      "source": "pages_pageaccueil_test_pageaccueil",
+      "target": "pages_pageaccueil_pageaccueil"
     },
     {
-      "relation": "references",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "source_file": "README.md",
-      "source_location": "lines 36-48",
-      "weight": 0.8,
-      "source": "readme",
-      "target": "docs_architecture_projet"
-    },
-    {
-      "relation": "references",
+      "relation": "contains",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ResumeDerniereTache.md",
-      "source_location": "line 9",
+      "source_file": "src/pages/PageDefaut.jsx",
+      "source_location": "L4",
       "weight": 1.0,
-      "source": "resumedernieretrache",
-      "target": "panneau_profil_jsx"
-    },
-    {
-      "relation": "conceptually_related_to",
-      "confidence": "INFERRED",
-      "confidence_score": 0.75,
-      "source_file": "ResumeDerniereTache.md",
-      "source_location": "line 21",
-      "weight": 0.7,
-      "source": "resumedernieretrache",
-      "target": "responsive_design_f07"
-    },
-    {
-      "relation": "conceptually_related_to",
-      "confidence": "INFERRED",
-      "confidence_score": 0.55,
-      "source_file": "azure-pipelines.yml",
-      "source_location": "line 45",
-      "weight": 0.5,
-      "source": "azure_pipelines",
-      "target": "donnees_site_js"
-    },
-    {
-      "relation": "conceptually_related_to",
-      "confidence": "INFERRED",
-      "confidence_score": 0.75,
-      "source_file": "docs/architecture-projet.md",
-      "source_location": "lines 135-230",
-      "weight": 0.7,
-      "source": "docs_architecture_projet",
-      "target": "application_jsx"
-    },
-    {
-      "relation": "references",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "source_file": "docs/architecture-projet.md",
-      "source_location": "lines 50-68",
-      "weight": 0.8,
-      "source": "docs_architecture_projet",
-      "target": "docs_fonctionnalites"
+      "source": "pages_pagedefaut",
+      "target": "pages_pagedefaut_pagedefaut",
+      "confidence_score": 1.0
     },
     {
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "docs/criteres-acceptation.md",
-      "source_location": "lines 83-93",
+      "source_file": "src/Application.jsx",
+      "source_location": null,
       "weight": 1.0,
-      "source": "docs_criteres_acceptation",
-      "target": "responsive_design_f07"
+      "source": "application_application",
+      "target": "pages_pagedefaut_pagedefaut"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Application.test.jsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "tests_application_test",
+      "target": "tests_application_test_classesactionsthematiques",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Application.test.jsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "tests_application_test",
+      "target": "tests_application_test_elementsuitletheme",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Application.test.jsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "tests_application_test",
+      "target": "tests_application_test_obteniractionsthematiques",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Application.test.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "tests_application_test",
+      "target": "tests_application_test_selecteuractionsthematiques",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "data_parcoursassistantaccueil_test",
+      "target": "data_parcoursassistantaccueil_test_contextesrendezvousattendus",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "data_parcoursassistantaccueil_test",
+      "target": "data_parcoursassistantaccueil_test_etapesattendues",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": "L60",
+      "weight": 1.0,
+      "source": "data_parcoursassistantaccueil_test",
+      "target": "data_parcoursassistantaccueil_test_idsdepuis",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "data_parcoursassistantaccueil_test",
+      "target": "data_parcoursassistantaccueil_test_intentionsattendues",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "data_parcoursassistantaccueil_test",
+      "target": "data_parcoursassistantaccueil_test_modescontactattendus",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "data_parcoursassistantaccueil_test",
+      "target": "data_parcoursassistantaccueil_test_profilsattendus",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": "L50",
+      "weight": 1.0,
+      "source": "data_parcoursassistantaccueil_test",
+      "target": "data_parcoursassistantaccueil_test_questionsrendezvousattendues",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": "L56",
+      "weight": 1.0,
+      "source": "data_parcoursassistantaccueil_test",
+      "target": "data_parcoursassistantaccueil_test_valeurtextenonvide",
+      "confidence_score": 1.0
     },
     {
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "docs/fonctionnalites.md",
-      "source_location": "line 1",
-      "weight": 1.0,
-      "source": "docs_fonctionnalites",
-      "target": "docs_criteres_acceptation"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/fonctionnalites.md",
-      "source_location": "lines 11-19",
-      "weight": 1.0,
-      "source": "docs_fonctionnalites",
-      "target": "docs_user_stories"
-    },
-    {
-      "relation": "implements",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/fonctionnalites.md",
-      "source_location": "line 17",
-      "weight": 1.0,
-      "source": "docs_fonctionnalites",
-      "target": "responsive_design_f07"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/user-stories.md",
-      "source_location": "lines 20-24",
-      "weight": 1.0,
-      "source": "docs_user_stories",
-      "target": "docs_personas"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/personas.md",
-      "source_location": "lines 119-166",
-      "weight": 1.0,
-      "source": "persona_dev_senior",
-      "target": "docs_personas"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/personas.md",
-      "source_location": "lines 71-116",
-      "weight": 1.0,
-      "source": "persona_employeur_hors_info",
-      "target": "docs_personas"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/personas.md",
-      "source_location": "lines 21-68",
-      "weight": 1.0,
-      "source": "persona_recruteur_ti",
-      "target": "docs_personas"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/user-stories.md",
-      "source_location": "lines 146-194",
-      "weight": 1.0,
-      "source": "docs_user_stories",
-      "target": "persona_dev_senior"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/user-stories.md",
-      "source_location": "lines 94-142",
-      "weight": 1.0,
-      "source": "docs_user_stories",
-      "target": "persona_employeur_hors_info"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/user-stories.md",
-      "source_location": "lines 32-88",
-      "weight": 1.0,
-      "source": "docs_user_stories",
-      "target": "persona_recruteur_ti"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "index.html",
-      "source_location": "line 14",
-      "weight": 1.0,
-      "source": "index_html",
-      "target": "application_jsx"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 96",
-      "weight": 1.0,
-      "source": "application_jsx",
-      "target": "barre_laterale_jsx"
-    },
-    {
-      "relation": "implements",
-      "confidence": "INFERRED",
-      "confidence_score": 0.95,
-      "source_file": "CLAUDE.md",
-      "source_location": "line 52",
-      "weight": 0.9,
-      "source": "application_jsx",
-      "target": "coquille_application_couplage"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 96",
-      "weight": 1.0,
-      "source": "application_jsx",
-      "target": "header_jsx"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 96",
-      "weight": 1.0,
-      "source": "application_jsx",
-      "target": "page_accueil_jsx"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 96",
-      "weight": 1.0,
-      "source": "application_jsx",
-      "target": "pixel_card_jsx"
-    },
-    {
-      "relation": "implements",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 101",
-      "weight": 1.0,
-      "source": "application_jsx",
-      "target": "theme_sombre_clair"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 122",
-      "weight": 1.0,
-      "source": "header_jsx",
-      "target": "donnees_site_js"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 122",
-      "weight": 1.0,
-      "source": "header_jsx",
-      "target": "icone_jsx"
-    },
-    {
-      "relation": "implements",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 119",
-      "weight": 1.0,
-      "source": "header_jsx",
-      "target": "theme_sombre_clair"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 138",
-      "weight": 1.0,
-      "source": "barre_laterale_jsx",
-      "target": "donnees_site_js"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 138",
-      "weight": 1.0,
-      "source": "barre_laterale_jsx",
-      "target": "icone_jsx"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 154",
-      "weight": 1.0,
-      "source": "page_accueil_jsx",
-      "target": "donnees_site_js"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 154",
-      "weight": 1.0,
-      "source": "page_accueil_jsx",
-      "target": "icone_jsx"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 154",
-      "weight": 1.0,
-      "source": "page_accueil_jsx",
-      "target": "panneau_profil_jsx"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 154",
-      "weight": 1.0,
-      "source": "page_accueil_jsx",
-      "target": "texte_decrypte_jsx"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 168",
-      "weight": 1.0,
-      "source": "panneau_profil_jsx",
-      "target": "border_glow_jsx"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
+      "source_file": "D:/Perso/Portfolio/MonSite/ContexteTestsAccueil.md",
       "source_location": "line 168",
       "weight": 1.0,
       "source": "panneau_profil_jsx",
       "target": "carte_competence_jsx"
     },
     {
-      "relation": "implements",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ResumeDerniereTache.md",
-      "source_location": "line 4",
-      "weight": 1.0,
-      "source": "panneau_profil_jsx",
-      "target": "gooey_effect_2d"
-    },
-    {
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 183",
+      "source_file": "D:/Perso/Portfolio/MonSite/ContexteTestsAccueil.md",
+      "source_location": "line 286",
       "weight": 1.0,
-      "source": "section_projets_jsx",
+      "source": "liens_rapides_jsx",
       "target": "donnees_site_js"
     },
     {
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
+      "source_file": "D:/Perso/Portfolio/MonSite/ContexteTestsAccueil.md",
+      "source_location": "line 154",
+      "weight": 1.0,
+      "source": "page_accueil_jsx",
+      "target": "panneau_profil_jsx"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:/Perso/Portfolio/MonSite/ContexteTestsAccueil.md",
       "source_location": "line 183",
       "weight": 1.0,
       "source": "section_projets_jsx",
-      "target": "icone_jsx"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 197",
-      "weight": 1.0,
-      "source": "carte_competence_jsx",
-      "target": "icone_jsx"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 274",
-      "weight": 1.0,
-      "source": "apercu_contact_jsx",
-      "target": "icone_jsx"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 286",
-      "weight": 1.0,
-      "source": "liens_rapides_jsx",
-      "target": "icone_jsx"
-    },
-    {
-      "relation": "conceptually_related_to",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 228",
-      "weight": 0.8,
-      "source": "border_glow_jsx",
-      "target": "vitest_jsdom_env"
+      "target": "donnees_site_js"
     },
     {
       "relation": "implements",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
+      "source_file": "D:/Perso/Portfolio/MonSite/ContexteTestsAccueil.md",
       "source_location": "line 241",
       "weight": 1.0,
       "source": "pixel_card_jsx",
@@ -3761,37 +4519,17 @@
       "relation": "conceptually_related_to",
       "confidence": "INFERRED",
       "confidence_score": 0.85,
-      "source_file": "ContexteTestsAccueil.md",
+      "source_file": "D:/Perso/Portfolio/MonSite/ContexteTestsAccueil.md",
       "source_location": "line 244",
       "weight": 0.8,
       "source": "pixel_card_jsx",
       "target": "vitest_jsdom_env"
     },
     {
-      "relation": "conceptually_related_to",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 256",
-      "weight": 0.8,
-      "source": "texte_decrypte_jsx",
-      "target": "vitest_jsdom_env"
-    },
-    {
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 286",
-      "weight": 1.0,
-      "source": "liens_rapides_jsx",
-      "target": "donnees_site_js"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
+      "source_file": "D:/Perso/Portfolio/MonSite/ContexteTestsAccueil.md",
       "source_location": "line 297",
       "weight": 1.0,
       "source": "points_forts_profil_jsx",
@@ -3801,31 +4539,351 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
-      "source_location": "line 308",
+      "source_file": "D:/Perso/Portfolio/MonSite/ContexteTestsAccueil.md",
+      "source_location": "line 154",
       "weight": 1.0,
-      "source": "footer_jsx",
+      "source": "page_accueil_jsx",
+      "target": "texte_decrypte_jsx"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:/Perso/Portfolio/MonSite/ContexteTestsAccueil.md",
+      "source_location": "line 256",
+      "weight": 0.8,
+      "source": "texte_decrypte_jsx",
+      "target": "vitest_jsdom_env"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.55,
+      "source_file": "D:/Perso/Portfolio/MonSite/azure-pipelines.yml",
+      "source_location": "line 45",
+      "weight": 0.5,
+      "source": "azure_pipelines",
+      "target": "donnees_site_js"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:/Perso/Portfolio/MonSite/ContexteTestsAccueil.md",
+      "source_location": "line 154",
+      "weight": 1.0,
+      "source": "page_accueil_jsx",
       "target": "donnees_site_js"
     },
     {
       "relation": "implements",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md",
+      "source_file": "D:/Perso/Portfolio/MonSite/ContexteTestsAccueil.md",
       "source_location": "line 87",
       "weight": 1.0,
       "source": "config_tests_js",
       "target": "vitest_jsdom_env"
     },
     {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:/Perso/Portfolio/MonSite/CLAUDE.md",
+      "source_location": "line 9",
+      "weight": 1.0,
+      "source": "claude_md",
+      "target": "contextetestsaccueil"
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:/Perso/Portfolio/MonSite/README.md",
+      "source_location": "lines 36-48",
+      "weight": 0.8,
+      "source": "readme",
+      "target": "docs_architecture_projet"
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/architecture-projet.md",
+      "source_location": "lines 50-68",
+      "weight": 0.8,
+      "source": "docs_architecture_projet",
+      "target": "docs_fonctionnalites"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/criteres-acceptation.md",
+      "source_location": "lines 83-93",
+      "weight": 1.0,
+      "source": "docs_criteres_acceptation",
+      "target": "responsive_design_f07"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/fonctionnalites.md",
+      "source_location": "line 1",
+      "weight": 1.0,
+      "source": "docs_fonctionnalites",
+      "target": "docs_criteres_acceptation"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/fonctionnalites.md",
+      "source_location": "lines 11-19",
+      "weight": 1.0,
+      "source": "docs_fonctionnalites",
+      "target": "docs_user_stories"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/fonctionnalites.md",
+      "source_location": "line 17",
+      "weight": 1.0,
+      "source": "docs_fonctionnalites",
+      "target": "responsive_design_f07"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/user-stories.md",
+      "source_location": "lines 20-24",
+      "weight": 1.0,
+      "source": "docs_user_stories",
+      "target": "docs_personas"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/personas.md",
+      "source_location": "lines 119-166",
+      "weight": 1.0,
+      "source": "persona_dev_senior",
+      "target": "docs_personas"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/personas.md",
+      "source_location": "lines 71-116",
+      "weight": 1.0,
+      "source": "persona_employeur_hors_info",
+      "target": "docs_personas"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/personas.md",
+      "source_location": "lines 21-68",
+      "weight": 1.0,
+      "source": "persona_recruteur_ti",
+      "target": "docs_personas"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/user-stories.md",
+      "source_location": "lines 32-88",
+      "weight": 1.0,
+      "source": "docs_user_stories",
+      "target": "persona_recruteur_ti"
+    },
+    {
       "relation": "semantically_similar_to",
       "confidence": "INFERRED",
       "confidence_score": 0.65,
-      "source_file": "docs/personas.md",
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/personas.md",
       "source_location": null,
       "weight": 0.6,
       "source": "persona_recruteur_ti",
       "target": "persona_dev_senior"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/user-stories.md",
+      "source_location": "lines 94-142",
+      "weight": 1.0,
+      "source": "docs_user_stories",
+      "target": "persona_employeur_hors_info"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:/Perso/Portfolio/MonSite/docs/user-stories.md",
+      "source_location": "lines 146-194",
+      "weight": 1.0,
+      "source": "docs_user_stories",
+      "target": "persona_dev_senior"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "BD/001_creer_tables_suivi_visites.sql",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "001_creer_tables_suivi_visites_evenement_visite",
+      "target": "001_creer_tables_suivi_visites_session_visiteur"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "BD/001_creer_tables_suivi_visites.sql",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "001_creer_tables_suivi_visites_session_visiteur",
+      "target": "001_creer_tables_suivi_visites_hash_ip"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "BD/001_creer_tables_suivi_visites.sql",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "001_creer_tables_suivi_visites_evenement_visite",
+      "target": "001_creer_tables_suivi_visites_onglet_application"
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "BD/001_creer_tables_suivi_visites.sql",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "001_creer_tables_suivi_visites_onglet_application",
+      "target": "data_parcoursassistantaccueil_parcours"
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/MonSite.Api/Programme.cs",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "monsite_api_endpoint_visites_evenements",
+      "target": "001_creer_tables_suivi_visites_evenement_visite"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "backend/MonSite.Api/Programme.cs",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "monsite_api_cors_interfaceportfolio",
+      "target": "package_portfolio_cherif"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "vite.config.js",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "vite_config_configuration",
+      "target": "package_portfolio_cherif"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/main.jsx",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "main_racine_react",
+      "target": "app_reexport_application"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "design-system/MASTER.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "master_systeme_design",
+      "target": "master_accent_rouge_marque"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "design-system/MASTER.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "master_systeme_design",
+      "target": "master_glassmorphism_double_theme"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/data/parcoursAssistantAccueil.json",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "data_parcoursassistantaccueil_parcours",
+      "target": "data_parcoursassistantaccueil_structuredonneessortie"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/Application.jsx",
+      "source_location": null,
+      "weight": 0.5,
+      "source": "application_application",
+      "target": "application_application"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/Application.test.jsx",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "application_test_application",
+      "target": "application_application"
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "tests/data/donneesSite.test.js",
+      "source_location": null,
+      "weight": 0.9,
+      "source": "data_donneessite_test_donneessite",
+      "target": "data_donneessite_donneessite"
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "tests/data/parcoursAssistantAccueil.test.js",
+      "source_location": null,
+      "weight": 0.9,
+      "source": "data_parcoursassistantaccueil_test_parcoursassistantaccueil",
+      "target": "data_parcoursassistantaccueil_parcoursassistantaccueil"
     }
   ],
   "hyperedges": [
@@ -3845,21 +4903,7 @@
       "relation": "implement",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "ContexteTestsAccueil.md"
-    },
-    {
-      "id": "docs_requirements_triad",
-      "label": "Triangle Exigences: Personas \u2192 User Stories \u2192 Fonctionnalit\u00e9s \u2192 Crit\u00e8res",
-      "nodes": [
-        "docs_personas",
-        "docs_user_stories",
-        "docs_fonctionnalites",
-        "docs_criteres_acceptation"
-      ],
-      "relation": "participate_in",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/fonctionnalites.md"
+      "source_file": "D:\\Perso\\Portfolio\\MonSite\\ContexteTestsAccueil.md"
     },
     {
       "id": "animated_canvas_components",
@@ -3873,8 +4917,94 @@
       "relation": "participate_in",
       "confidence": "INFERRED",
       "confidence_score": 0.85,
-      "source_file": "ContexteTestsAccueil.md"
+      "source_file": "D:\\Perso\\Portfolio\\MonSite\\ContexteTestsAccueil.md"
+    },
+    {
+      "id": "docs_requirements_triad",
+      "label": "Triangle Exigences: Personas \u2192 User Stories \u2192 Fonctionnalit\u00e9s \u2192 Crit\u00e8res",
+      "nodes": [
+        "docs_personas",
+        "docs_user_stories",
+        "docs_fonctionnalites",
+        "docs_criteres_acceptation"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\Perso\\Portfolio\\MonSite\\docs\\fonctionnalites.md"
+    },
+    {
+      "id": "flux_suivi_visites",
+      "label": "Flux de suivi des visites (front -> API -> Oracle)",
+      "nodes": [
+        "monsite_api_endpoint_visites_evenements",
+        "contrats_demandesuivivisite",
+        "contrats_reponsesuivivisite",
+        "001_creer_tables_suivi_visites_evenement_visite"
+      ],
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/MonSite.Api/Programme.cs"
+    },
+    {
+      "id": "schema_suivi_visites_oracle",
+      "label": "Schema Oracle de suivi des visites",
+      "nodes": [
+        "001_creer_tables_suivi_visites_session_visiteur",
+        "001_creer_tables_suivi_visites_onglet_application",
+        "001_creer_tables_suivi_visites_evenement_visite"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "BD/001_creer_tables_suivi_visites.sql"
+    },
+    {
+      "id": "application_composed_components",
+      "label": "Components composed by Application",
+      "nodes": [
+        "application_application",
+        "components_pixelcard_pixelcard",
+        "components_header_header",
+        "components_barrelaterale_barrelaterale",
+        "pages_pageaccueil_pageaccueil",
+        "pages_pagedefaut_pagedefaut"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.95,
+      "source_file": "src/Application.jsx"
+    },
+    {
+      "id": "donneessite_data_consumers",
+      "label": "Components sharing donneesSite navigation data",
+      "nodes": [
+        "data_donneessite_donneessite",
+        "components_header_header",
+        "components_footer_footer",
+        "components_barrelaterale_barrelaterale"
+      ],
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "src/data/donneesSite.js"
+    },
+    {
+      "id": "icone_consumers",
+      "label": "Components rendering the Icone component",
+      "nodes": [
+        "components_icone_icone",
+        "components_header_header",
+        "components_footer_footer",
+        "components_barrelaterale_barrelaterale",
+        "components_cartecompetence_cartecompetence"
+      ],
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/components/Icone.jsx"
     }
   ],
-  "built_at_commit": "28c485571e5cd482415869fb8d578518fb25da2f"
+  "built_at_commit": "f06d13388018b83a4c44aaf610b56e84ae093bbd"
 }

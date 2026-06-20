@@ -3,7 +3,7 @@ import BarreLaterale from './components/BarreLaterale.jsx'
 import Header from './components/Header.jsx'
 import PageAccueil from './pages/PageAccueil.jsx'
 import PageDefaut from './pages/PageDefaut.jsx'
-import PixelCard from './components/PixelCard.jsx'
+import PixelCard from './components/EffetsVisuels/PixelCard.jsx'
 
 function Application() {
   const [themeActuel, definirThemeActuel] = useState('sombre')

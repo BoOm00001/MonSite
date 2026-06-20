@@ -1,7 +1,7 @@
 import { profil } from '../data/donneesSite.js'
 import Icone from '../components/Icone.jsx'
 import PanneauProfil from '../components/PageAccueil/PanneauProfil.jsx'
-import TexteDecrypte from '../components/TexteDecrypte.jsx'
+import TexteDecrypte from '../components/EffetsVisuels/TexteDecrypte.jsx'
 
 function PageAccueil() {
   return (

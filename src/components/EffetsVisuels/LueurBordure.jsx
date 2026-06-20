@@ -1,5 +1,4 @@
 import { useRef, useCallback, useEffect } from 'react';
-import '../styles/components/borderGlow.css';
 
 function parseHSL(hslStr) {
   const match = hslStr.match(/([\d.]+)\s*([\d.]+)%?\s*([\d.]+)%?/);
@@ -67,7 +66,7 @@ function animateValue({ start = 0, end = 100, duration = 1000, delay = 0, ease =
   };
 }
 
-const BorderGlow = ({
+const LueurBordure = ({
   children,
   className = '',
   edgeSensitivity,
@@ -192,4 +191,4 @@ const BorderGlow = ({
   );
 };
 
-export default BorderGlow;
+export default LueurBordure;

@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import '../styles/components/pixelCard.css';
 
 class Pixel {
   constructor(canvas, context, x, y, color, speed, delay) {

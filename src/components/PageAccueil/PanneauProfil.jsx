@@ -1,9 +1,9 @@
 import CarteCompetence from '../CarteCompetence.jsx'
-import BorderGlow from '../BorderGlow.jsx'
+import LueurBordure from '../EffetsVisuels/LueurBordure.jsx'
 
 function PanneauProfil() {
   return (
-    <BorderGlow
+    <LueurBordure
       className="panneau-profil"
       animated={true}
       aria-label="Résumé visuel du profil"
@@ -58,7 +58,7 @@ function PanneauProfil() {
           classeSupplementaire="competence-bas-gauche"
         />
       </div>
-    </BorderGlow>
+    </LueurBordure>
   )
 }
 

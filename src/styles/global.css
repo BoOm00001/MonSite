@@ -6,7 +6,10 @@
 @import './pages/pageAccueil.css';
 @import './pages/pageDefaut.css';
 @import './components/panneauProfil.css';
-@import './components/borderGlow.css';
+@import './components/assistantAccueil.css';
+@import './components/lueurBordure.css';
+@import './components/pixelCard.css';
+@import './components/conteneurBordureOrganique.css';
 @import './components/liensRapides.css';
 @import './components/sectionProjets.css';
 @import './components/apercuContact.css';
