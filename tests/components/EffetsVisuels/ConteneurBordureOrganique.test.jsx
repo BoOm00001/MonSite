@@ -1,12 +1,11 @@
-// Chérif : Ce fichier teste le conteneur visuel organique basé sur SVG.
-// Il vérifie que le composant peut envelopper du contenu sans imposer une page ou un chatbot complet.
-// Ces tests protègent la structure du composant avant son intégration future dans l'assistant d'accueil.
+// Chérif : Ce fichier teste le conteneur organique principal.
+// Il vérifie que le composant public continue de fonctionner tout en utilisant le moteur réutilisable CadreOrganique.
 import { render, screen } from '@testing-library/react'
 import ConteneurBordureOrganique from '../../../src/components/EffetsVisuels/ConteneurBordureOrganique.jsx'
 
 describe('ConteneurBordureOrganique', () => {
-  // Chérif : Ce test vérifie que le composant expose un conteneur accessible.
-  // C'est important parce que l'effet visuel ne doit pas rendre son contenu invisible aux tests et aux aides techniques.
+  // Chérif : Ce test vérifie que le composant expose toujours un conteneur accessible.
+  // C'est important parce que son refactor ne doit pas casser les tests ni l'accessibilité du contenu enfant.
   it('affiche le contenu transmis dans un conteneur accessible', () => {
     render(
       <ConteneurBordureOrganique etiquette="Assistant visuel">
@@ -18,9 +17,9 @@ describe('ConteneurBordureOrganique', () => {
     expect(screen.getByText('Assistant en ligne')).toBeInTheDocument()
   })
 
-  // Chérif : Ce test vérifie que les options visuelles restent personnalisables.
-  // Cela permet de réutiliser le conteneur avec la couleur rouge du portfolio ou une variante future.
-  it('applique les classes et couleurs personnalisées', () => {
+  // Chérif : Ce test vérifie que l'API publique du conteneur conserve les options visuelles.
+  // Cela évite une régression si la couleur rouge ou une variante CSS est ajustée plus tard.
+  it('applique les classes et couleurs personnalisées au moteur organique', () => {
     render(
       <ConteneurBordureOrganique
         classeSupplementaire="variante-test"
@@ -31,38 +30,41 @@ describe('ConteneurBordureOrganique', () => {
 
     const conteneur = screen.getByLabelText('Conteneur visuel organique du Chatbox')
 
+    expect(conteneur).toHaveClass('cadre-organique')
     expect(conteneur).toHaveClass('conteneur-bordure-organique')
     expect(conteneur).toHaveClass('variante-test')
     expect(conteneur).toHaveStyle({
-      '--couleur-bordure-organique': '#ff2121',
-      '--couleur-fond-organique': '#111111',
+      '--cadre-couleur-bordure': '#ff2121',
+      '--cadre-couleur-fond': '#111111',
     })
   })
 
-  // Chérif : Ce test vérifie que le SVG décoratif est présent et caché aux lecteurs d'écran.
-  // Le SVG porte la silhouette organique ; il ne doit pas interférer avec l'accessibilité.
-  it("contient un SVG décoratif caché aux lecteurs d'écran", () => {
+  // Chérif : Ce test confirme que le SVG décoratif est encore caché aux lecteurs d'écran.
+  // Le dessin organique doit rester visuel seulement ; le contenu React doit porter le sens.
+  it("contient un SVG décoratif générique caché aux lecteurs d'écran", () => {
     const { container } = render(
       <ConteneurBordureOrganique>
         <p>Contenu</p>
       </ConteneurBordureOrganique>
     )
 
-    const svg = container.querySelector('svg.forme-organique-svg')
+    const svg = container.querySelector('svg.cadre-organique-svg')
     expect(svg).toBeInTheDocument()
     expect(svg).toHaveAttribute('aria-hidden', 'true')
+    expect(container.querySelector('path.cadre-organique-bordure')).toBeInTheDocument()
   })
 
-  // Chérif : Ce test vérifie que la bordure vivante (tracé morphé) est présente et qu'aucune
-  // texture de points interne n'est réintroduite (le conteneur reste une coquille transparente).
-  it('expose une bordure vivante sans texture de points interne', () => {
+  // Chérif : Ce test protège le nettoyage du vieux code expérimental.
+  // Il évite de réintroduire des textures ou anciennes classes SVG inutilisées dans cette base réutilisable.
+  it('ne réintroduit pas les anciennes textures ou lignes expérimentales', () => {
     const { container } = render(
       <ConteneurBordureOrganique>
         <p>Contenu</p>
       </ConteneurBordureOrganique>
     )
 
-    expect(container.querySelector('path.forme-organique-bordure-vivante')).toBeInTheDocument()
     expect(container.querySelectorAll('.texture-points-organique').length).toBe(0)
+    expect(container.querySelectorAll('.forme-organique-ligne-vivante').length).toBe(0)
+    expect(container.querySelectorAll('.forme-organique-ligne-vivante-secondaire').length).toBe(0)
   })
 })

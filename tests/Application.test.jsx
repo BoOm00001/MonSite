@@ -1,4 +1,4 @@
-﻿// Chérif : Ce fichier teste le rendu global de l'application.
+// Chérif : Ce fichier teste le rendu global de l'application.
 // Il vérifie que les éléments principaux de la page d'accueil restent visibles.
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -83,9 +83,8 @@ describe('Application', () => {
   })
 
   // Chérif : Ce test vérifie la première navigation interne sans router.
-  // Pendant la mise au point de la silhouette, la page Accueil affiche le bac à sable
-  // de la bordure organique (conteneur seul, sans l'assistant).
-  it('affiche le bac à sable de la silhouette quand le bouton Accueil est cliqué', async () => {
+  // Le bac à sable affiche maintenant la bordure Chatbox à l'intérieur du conteneur organique principal.
+  it("affiche le bac à sable de l'assistant quand le bouton Accueil est cliqué", async () => {
     const utilisateur = userEvent.setup()
 
     render(<Application />)
@@ -94,8 +93,9 @@ describe('Application', () => {
 
     await utilisateur.click(screen.getByRole('link', { name: /^Accueil$/i }))
 
-    expect(screen.getByLabelText('Bac à sable de la bordure organique')).toBeInTheDocument()
+    expect(screen.getByLabelText("Bac à sable de l'assistant d'accueil")).toBeInTheDocument()
     expect(screen.getByLabelText('Conteneur visuel organique du Chatbox')).toBeInTheDocument()
+    expect(screen.getByLabelText('Bordure visuelle du Chatbox')).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Chérif Ouattara' })).not.toBeInTheDocument()
   })
 })

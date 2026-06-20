@@ -1,0 +1,57 @@
+/* ===== Conteneur Chatbot =====
+   Base visuelle simple du futur assistant IA.
+   La couche decorative reste separee du contenu pour preparer les futures animations.
+   ======================================== */
+
+.conteneur-chatbot {
+  position: relative;
+  isolation: isolate;
+  width: min(420px, 100%);
+  min-height: 420px;
+  overflow: visible;
+  color: #fff8ef;
+}
+
+.conteneur-chatbot-effet {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border: 1px solid rgba(255, 59, 59, 0.7);
+  border-radius: 32px;
+  background: #0b090a;
+  box-shadow:
+    0 0 24px rgba(255, 59, 59, 0.32),
+    0 0 72px rgba(255, 59, 59, 0.16);
+}
+
+.conteneur-chatbot-contenu {
+  position: relative;
+  z-index: 1;
+  min-height: 420px;
+  padding: 32px;
+}
+
+.coquille-application[data-theme='clair'] .conteneur-chatbot {
+  color: #14201d;
+}
+
+.coquille-application[data-theme='clair'] .conteneur-chatbot-effet {
+  background: rgba(255, 248, 239, 0.92);
+  border-color: rgba(224, 32, 32, 0.5);
+  box-shadow:
+    0 0 20px rgba(224, 32, 32, 0.18),
+    0 0 58px rgba(224, 32, 32, 0.1);
+}
+
+@media (max-width: 640px) {
+  .conteneur-chatbot {
+    width: 100%;
+    min-height: 360px;
+  }
+
+  .conteneur-chatbot-contenu {
+    min-height: 360px;
+    padding: 24px;
+  }
+}

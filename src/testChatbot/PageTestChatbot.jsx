@@ -1,13 +1,14 @@
 import PageDefaut from '../pages/PageDefaut.jsx'
 import ConteneurBordureOrganique from '../components/EffetsVisuels/ConteneurBordureOrganique.jsx'
+import BordureChatbox from '../components/EffetsVisuels/BordureChatbox.jsx'
 
-// Test de silhouette : on affiche uniquement le conteneur organique vide pour
-// valider la forme extérieure (sans AssistantAccueil, qui a son propre cadre).
 function PageTestChatbot() {
   return (
-    <PageDefaut etiquette="Bac à sable de la bordure organique">
+    <PageDefaut etiquette="Bac à sable de l'assistant d'accueil">
       <div style={{ display: 'flex', justifyContent: 'center', padding: '48px' }}>
-        <ConteneurBordureOrganique />
+        <ConteneurBordureOrganique>
+          <BordureChatbox />
+        </ConteneurBordureOrganique>
       </div>
     </PageDefaut>
   )
