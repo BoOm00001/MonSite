@@ -2,7 +2,7 @@ import { useState } from 'react'
 import BarreLaterale from './components/BarreLaterale.jsx'
 import Header from './components/Header.jsx'
 import PageAccueil from './pages/PageAccueil.jsx'
-import PageDefaut from './testChatbot/PageDefaut.jsx'
+import PageTestChatbot from './testChatbot/PageTestChatbot.jsx'
 import PixelCard from './components/EffetsVisuels/PixelCard.jsx'
 
 function Application() {
@@ -34,7 +34,7 @@ function Application() {
       <BarreLaterale auChoixNavigation={choisirNavigationLaterale} />
       <div className="contenu-page">
         <main>
-          {pageActive === 'defaut' ? <PageDefaut /> : <PageAccueil />}
+          {pageActive === 'defaut' ? <PageTestChatbot /> : <PageAccueil />}
         </main>
       </div>
     </div>
