@@ -83,8 +83,9 @@ describe('Application', () => {
   })
 
   // Chérif : Ce test vérifie la première navigation interne sans router.
-  // Il protège le comportement demandé pour afficher la page bac à sable (assistant) depuis le bouton Accueil.
-  it('affiche le bac à sable de l\'assistant quand le bouton Accueil est cliqué', async () => {
+  // Pendant la mise au point de la silhouette, la page Accueil affiche le bac à sable
+  // de la bordure organique (conteneur seul, sans l'assistant).
+  it('affiche le bac à sable de la silhouette quand le bouton Accueil est cliqué', async () => {
     const utilisateur = userEvent.setup()
 
     render(<Application />)
@@ -93,8 +94,8 @@ describe('Application', () => {
 
     await utilisateur.click(screen.getByRole('link', { name: /^Accueil$/i }))
 
-    expect(screen.getByLabelText("Bac à sable de l'assistant d'accueil")).toBeInTheDocument()
-    expect(screen.getByLabelText("Assistant d'accueil")).toBeInTheDocument()
+    expect(screen.getByLabelText('Bac à sable de la bordure organique')).toBeInTheDocument()
+    expect(screen.getByLabelText('Conteneur visuel organique du Chatbox')).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Chérif Ouattara' })).not.toBeInTheDocument()
   })
 })

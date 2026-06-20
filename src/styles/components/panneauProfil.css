@@ -14,8 +14,8 @@
 
   /* Formules de mise a l'echelle pour que tout retrecisse proportionnellement */
   /* L'unite de base est 100cqi (largeur du composant). 510 est la largeur max native */
-  --taille-profil: calc(340 * 100cqi / 510);
-  --rayon-profil: calc(170 * 100cqi / 510);
+  --taille-profil: calc(384 * 100cqi / 510);
+  --rayon-profil: calc(192 * 100cqi / 510);
   --largeur-carte-competence: calc(180 * 100cqi / 510);
   --hauteur-carte-competence: calc(110 * 100cqi / 510);
   --rayon-carte-competence: calc(24 * 100cqi / 510);
@@ -190,7 +190,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center;
   border-radius: inherit;
   z-index: 0;
   opacity: 0;

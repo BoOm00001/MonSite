@@ -53,18 +53,16 @@ describe('ConteneurBordureOrganique', () => {
     expect(svg).toHaveAttribute('aria-hidden', 'true')
   })
 
-  // Chérif : Ce test vérifie que les spans de texture décorative sont cachés aux lecteurs d'écran.
-  it("contient des éléments de texture cachés aux lecteurs d'écran", () => {
+  // Chérif : Ce test vérifie que la bordure vivante (tracé morphé) est présente et qu'aucune
+  // texture de points interne n'est réintroduite (le conteneur reste une coquille transparente).
+  it('expose une bordure vivante sans texture de points interne', () => {
     const { container } = render(
       <ConteneurBordureOrganique>
         <p>Contenu</p>
       </ConteneurBordureOrganique>
     )
 
-    const spans = container.querySelectorAll('.texture-points-organique')
-    expect(spans.length).toBeGreaterThan(0)
-    spans.forEach((span) => {
-      expect(span).toHaveAttribute('aria-hidden', 'true')
-    })
+    expect(container.querySelector('path.forme-organique-bordure-vivante')).toBeInTheDocument()
+    expect(container.querySelectorAll('.texture-points-organique').length).toBe(0)
   })
 })

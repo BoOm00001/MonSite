@@ -6,10 +6,12 @@
 .conteneur-bordure-organique {
   position: relative;
   isolation: isolate;
-  width: min(360px, 90vw);
-  min-height: 460px;
+  width: min(870px, 94vw);
+  aspect-ratio: 561 / 701;
   overflow: visible;
   color: #fff8ef;
+  background: transparent;
+  transform-origin: center;
 }
 
 /* ---- SVG de silhouette ---- */
@@ -23,65 +25,31 @@
   overflow: visible;
   pointer-events: none;
   transform-origin: center;
-  animation: respiration-forme-organique var(--duree-animation-organique, 8s) ease-in-out infinite;
+  /* Respiration de forme désactivée le temps de valider la silhouette statique. */
+  animation: none;
 }
 
 .forme-organique-remplissage {
-  fill: var(--couleur-fond-organique, #0b090a);
+  fill: var(--couleur-fond-organique, transparent);
 }
 
-.forme-organique-bordure {
+/* ---- Bordure rouge vivante (le tracé d morphe entre variantes, glow néon) ---- */
+
+.forme-organique-bordure-vivante {
   fill: none;
   stroke: var(--couleur-bordure-organique, #ff3b3b);
-  stroke-width: 1.2;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.96;
   filter: url(#halo-organique);
-  animation: pulsation-bordure-organique var(--duree-animation-organique, 8s) ease-in-out infinite;
-}
-
-/* ---- Texture de points rouges ---- */
-
-.texture-points-organique {
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-  background-image: radial-gradient(
-    circle,
-    rgba(255, 59, 59, 0.75) 1px,
-    transparent 1.6px
-  );
-  background-size: 12px 12px;
-}
-
-.texture-points-organique-gauche {
-  left: 10%;
-  top: 22%;
-  width: 20%;
-  height: 56%;
-  opacity: 0.28;
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 22%,
-    black 78%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 22%,
-    black 78%,
-    transparent 100%
-  );
-}
-
-.texture-points-organique-droite {
-  right: 10%;
-  bottom: 16%;
-  width: 20%;
-  height: 28%;
-  opacity: 0.18;
-  mask-image: radial-gradient(circle, black 0 45%, transparent 75%);
-  -webkit-mask-image: radial-gradient(circle, black 0 45%, transparent 75%);
+  mix-blend-mode: screen;
+  animation: pulsation-bordure-vivante var(--duree-animation-organique, 8s) ease-in-out infinite;
+  /* Seule la LIGNE capte le pointeur (l'intérieur transparent laisse passer les
+     clics) : on peut l'attraper pour redimensionner la silhouette au glisser. */
+  pointer-events: stroke;
+  cursor: grab;
+  touch-action: none;
 }
 
 /* ---- Contenu intérieur — toujours stable ---- */
@@ -89,9 +57,10 @@
 .contenu-bordure-organique {
   position: relative;
   z-index: 2;
-  min-height: 460px;
-  padding: clamp(44px, 6vw, 56px) clamp(36px, 5vw, 48px);
+  min-height: 100%;
+  padding: clamp(44px, 6vw, 58px) clamp(36px, 5vw, 50px);
   color: #fff8ef;
+  background: transparent;
 }
 
 /* ---- Thème clair ---- */
@@ -105,11 +74,12 @@
 }
 
 .coquille-application[data-theme='clair'] .forme-organique-remplissage {
-  fill: rgba(255, 248, 240, 0.92);
+  fill: transparent;
 }
 
 /* ---- Animations ---- */
 
+/* Respiration de forme conservée pour une réactivation ultérieure (Étape 5). */
 @keyframes respiration-forme-organique {
   0%,
   100% {
@@ -121,10 +91,10 @@
   }
 }
 
-@keyframes pulsation-bordure-organique {
+@keyframes pulsation-bordure-vivante {
   0%,
   100% {
-    stroke-opacity: 0.88;
+    stroke-opacity: 0.78;
   }
 
   50% {
@@ -136,8 +106,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .forme-organique-svg,
-  .forme-organique-bordure {
+  .forme-organique-bordure-vivante {
     animation: none;
+  }
+
+  .forme-organique-bordure-vivante {
+    filter: url(#halo-organique);
+    opacity: 0.75;
   }
 }
 
@@ -145,12 +120,6 @@
 
 @media (max-width: 640px) {
   .conteneur-bordure-organique {
-    width: min(320px, 92vw);
-    min-height: 400px;
-  }
-
-  .contenu-bordure-organique {
-    min-height: 400px;
-    padding: 44px 34px;
+    width: min(360px, 94vw);
   }
 }
