@@ -1,4 +1,7 @@
 .page-defaut {
   min-height: inherit;
   width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 32px;
 }
