@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import LueurBordure from '../EffetsVisuels/LueurBordure.jsx'
-import parcours from '../../data/parcoursAssistantAccueil.json'
+import LueurBordure from '../components/EffetsVisuels/LueurBordure.jsx'
+import parcours from '../data/parcoursAssistantAccueil.json'
 
 function AssistantAccueil() {
   const [messages, setMessages] = useState([

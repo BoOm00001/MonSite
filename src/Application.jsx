@@ -2,7 +2,7 @@ import { useState } from 'react'
 import BarreLaterale from './components/BarreLaterale.jsx'
 import Header from './components/Header.jsx'
 import PageAccueil from './pages/PageAccueil.jsx'
-import PageDefaut from './pages/PageDefaut.jsx'
+import PageDefaut from './testChatbot/PageDefaut.jsx'
 import PixelCard from './components/EffetsVisuels/PixelCard.jsx'
 
 function Application() {
