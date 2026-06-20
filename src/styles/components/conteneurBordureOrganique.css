@@ -6,8 +6,11 @@
 .conteneur-bordure-organique {
   position: relative;
   isolation: isolate;
-  width: min(870px, 94vw);
+  /* Bornée à la page : la hauteur (≈ largeur × 1.25 via le ratio) reste sous la
+     fenêtre, et la largeur sous 94vw. */
+  width: min(94vw, 66dvh);
   aspect-ratio: 561 / 701;
+  max-width: 94vw;
   overflow: visible;
   color: #fff8ef;
   background: transparent;
@@ -19,7 +22,7 @@
 .forme-organique-svg {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 3;
   width: 100%;
   height: 100%;
   overflow: visible;
@@ -48,7 +51,7 @@
   /* Seule la LIGNE capte le pointeur (l'intérieur transparent laisse passer les
      clics) : on peut l'attraper pour redimensionner la silhouette au glisser. */
   pointer-events: stroke;
-  cursor: grab;
+  cursor: default;
   touch-action: none;
 }
 

@@ -126,20 +126,25 @@ export default function ConteneurBordureOrganique({
   const auPointerDownBordure = (evenement) => {
     evenement.currentTarget.setPointerCapture(evenement.pointerId)
     glisserRef.current = { yDepart: evenement.clientY, echelleDepart: echelleRef.current }
-    document.body.style.cursor = 'grabbing'
   }
   const auPointerMoveBordure = (evenement) => {
-    if (!glisserRef.current) return
+    if (!glisserRef.current || !refSection.current) return
     const delta = (glisserRef.current.yDepart - evenement.clientY) * 0.004
-    const echelle = Math.min(2, Math.max(0.5, glisserRef.current.echelleDepart + delta))
+    // Échelle max dynamique : la silhouette ne dépasse jamais la page (offsetWidth
+    // /offsetHeight sont la taille de base, hors transform).
+    const baseLargeur = refSection.current.offsetWidth || 1
+    const baseHauteur = refSection.current.offsetHeight || 1
+    const echelleMax = Math.min(
+      2,
+      (window.innerWidth * 0.96) / baseLargeur,
+      (window.innerHeight * 0.94) / baseHauteur,
+    )
+    const echelle = Math.min(echelleMax, Math.max(0.5, glisserRef.current.echelleDepart + delta))
     echelleRef.current = echelle
-    if (refSection.current) {
-      refSection.current.style.transform = `scale(${echelle})`
-    }
+    refSection.current.style.transform = `scale(${echelle})`
   }
   const auPointerUpBordure = (evenement) => {
     glisserRef.current = null
-    document.body.style.cursor = ''
     try {
       evenement.currentTarget.releasePointerCapture(evenement.pointerId)
     } catch {
