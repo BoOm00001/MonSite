@@ -3,6 +3,7 @@ import BarreLaterale from './components/BarreLaterale.jsx'
 import Header from './components/Header.jsx'
 import PageAccueil from './pages/PageAccueil.jsx'
 import PageTestChatbot from './testChatbot/PageTestChatbot.jsx'
+import PageCarriere from './pages/PageCarriere.jsx'
 import PixelCard from './components/EffetsVisuels/PixelCard.jsx'
 
 function Application() {
@@ -14,12 +15,15 @@ function Application() {
   }
 
   const choisirNavigationLaterale = (lienNavigation, evenement) => {
-    if (lienNavigation.icone !== 'accueil') {
-      return
+    if (evenement) evenement.preventDefault()
+    
+    if (lienNavigation.icone === 'accueil') {
+      definirPageActive('defaut')
+    } else if (lienNavigation.lien === '#carriere' || lienNavigation.texte === 'Carrière') {
+      definirPageActive('carriere')
+    } else {
+      definirPageActive('accueil')
     }
-
-    evenement.preventDefault()
-    definirPageActive('defaut')
   }
 
   return (
@@ -34,7 +38,13 @@ function Application() {
       <BarreLaterale auChoixNavigation={choisirNavigationLaterale} />
       <div className="contenu-page">
         <main>
-          {pageActive === 'defaut' ? <PageTestChatbot /> : <PageAccueil />}
+          {pageActive === 'defaut' ? (
+            <PageTestChatbot />
+          ) : pageActive === 'carriere' ? (
+            <PageCarriere />
+          ) : (
+            <PageAccueil />
+          )}
         </main>
       </div>
     </div>
