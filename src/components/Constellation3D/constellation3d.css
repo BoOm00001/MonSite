@@ -1,0 +1,52 @@
+.constellation-3d {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding: 2rem;
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  border-radius: 24px;
+  background: rgba(11, 9, 10, 0.72);
+  color: #fff8ef;
+}
+
+.constellation-3d-placeholder {
+  margin: 0;
+  color: rgba(255, 248, 239, 0.78);
+}
+
+.constellation-3d-structure {
+  display: grid;
+  gap: 1rem;
+}
+
+.scene-constellation-3d {
+  min-height: 320px;
+  border: 1px dashed rgba(239, 68, 68, 0.28);
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.noeud-constellation-3d {
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  border-radius: 999px;
+  padding: 0.75rem 1rem;
+  color: #fff8ef;
+  background: rgba(239, 68, 68, 0.12);
+  cursor: pointer;
+}
+
+.lien-constellation-3d {
+  display: block;
+  width: 100px;
+  height: 1px;
+  background: rgba(239, 68, 68, 0.35);
+}
+
+.panneau-constellation-3d {
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  border-radius: 20px;
+  padding: 1rem;
+  background: rgba(7, 6, 7, 0.75);
+}

@@ -200,3 +200,5 @@ L'IP brute ne doit pas être stockée; l'API devra calculer un hash plus tard.
 - **Pourquoi** : Offre la flexibilité totale de Three.js avec la syntaxe déclarative de React. Drei fournit tous les outils (caméras, contrôles, overlays) pour accélérer le développement tout en gardant une intégration React propre.
 - **Risques** : Poids du bundle (`three` est lourd) et impact sur la performance (utilisation GPU).
 - **Mitigation** : Chargement dynamique/isolé du composant de la scène pour ne pas bloquer le premier rendu (accueil), optimisation du rendu (gestion fine du `dpr`) et fallback accessible pour le mobile.
+
+L’architecture 3D commencée pour la page Carrière est en cours de refactorisation vers un système générique `Constellation3D`. Ce système est prévu pour être réutilisable dans plusieurs pages du portfolio. Pour l’instant, seul le squelette des composants est préparé : scène, nœud, lien, panneau d’information et point d’entrée. Aucune donnée réelle, aucune vraie scène Three.js, aucune animation avancée et aucune logique de sélection ne sont encore ajoutées.
