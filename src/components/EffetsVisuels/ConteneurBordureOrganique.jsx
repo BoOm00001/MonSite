@@ -7,6 +7,8 @@ export default function ConteneurBordureOrganique({
   etiquette = 'Conteneur visuel organique du Chatbox',
   couleurBordurePersonnalisee = '#ff3b3b',
   couleurFondPersonnalisee = 'transparent',
+  ondule = true,
+  redimensionnable = true,
 }) {
   return (
     <CadreOrganique
@@ -19,6 +21,8 @@ export default function ConteneurBordureOrganique({
       couleurBordure={couleurBordurePersonnalisee}
       couleurFond={couleurFondPersonnalisee}
       dureeAnimation={8}
+      ondule={ondule}
+      redimensionnable={redimensionnable}
     >
       {contenu}
     </CadreOrganique>

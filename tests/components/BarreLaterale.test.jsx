@@ -23,9 +23,9 @@ describe('BarreLaterale', () => {
     render(<BarreLaterale />)
 
     expect(screen.getByRole('link', { name: /^Accueil$/i })).toHaveAttribute('href', '#accueil')
-    expect(screen.getByRole('link', { name: /^CV$/i })).toHaveAttribute('href', '#accueil')
+    expect(screen.getByRole('link', { name: /^CV$/i })).toHaveAttribute('href', '#cv')
 
     const lienContact = screen.getByRole('link', { name: /^Contact$/i })
-    expect(lienContact.getAttribute('href')).toMatch(/^(#accueil|mailto:)/)
+    expect(lienContact.getAttribute('href')).toMatch(/^(#accueil|#contact|mailto:)/)
   })
 })

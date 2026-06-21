@@ -51,7 +51,7 @@ describe('données statiques du portfolio', () => {
     ])
 
     for (const lienNavigation of liensNavigationLaterale) {
-      expect(lienNavigation.lien).toBe('#accueil')
+      expect(lienNavigation.lien).toMatch(/^#/)
       expect(lienNavigation.icone).toEqual(expect.any(String))
     }
   })

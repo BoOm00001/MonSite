@@ -1,11 +1,41 @@
-import { useId } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 
 const dureeAnimationDefaut = 8
 const couleurBordureDefaut = '#ff3b3b'
 const couleurFondDefaut = 'transparent'
 
+// Paramètres de l'ondulation (onde qui circule le long du contour).
+const AMPLITUDE_ONDE = 2.3
+const VITESSE_ONDE = 1.0
+const NB_VAGUES = 3
+
 function normaliserIdSvg(idReact) {
   return idReact.replace(/[^a-zA-Z0-9_-]/g, '')
+}
+
+// Extrait les points (x,y) d'un tracé "M ... C ... Z".
+function analyserPoints(chemin) {
+  const nombres = chemin.match(/-?\d+\.?\d*/g)
+  if (!nombres) return []
+  const valeurs = nombres.map(Number)
+  const points = []
+  for (let i = 0; i + 1 < valeurs.length; i += 2) {
+    points.push({ x: valeurs[i], y: valeurs[i + 1] })
+  }
+  return points
+}
+
+// Reconstruit un "M + C... + Z" à partir des points (même structure que l'entrée).
+function construireChemin(points) {
+  if (points.length === 0) return ''
+  let d = `M${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}`
+  for (let i = 1; i + 2 < points.length; i += 3) {
+    const a = points[i]
+    const b = points[i + 1]
+    const c = points[i + 2]
+    d += ` C${a.x.toFixed(2)} ${a.y.toFixed(2)} ${b.x.toFixed(2)} ${b.y.toFixed(2)} ${c.x.toFixed(2)} ${c.y.toFixed(2)}`
+  }
+  return `${d} Z`
 }
 
 export default function CadreOrganique({
@@ -19,9 +49,97 @@ export default function CadreOrganique({
   couleurBordure = couleurBordureDefaut,
   couleurFond = couleurFondDefaut,
   dureeAnimation = dureeAnimationDefaut,
+  ondule = false,
+  redimensionnable = false,
 }) {
   const idHalo = `cadre-organique-halo-${normaliserIdSvg(useId())}`
+  const refSection = useRef(null)
+  const refBordure = useRef(null)
+  const refPoignee = useRef(null)
+  const echelleRef = useRef(1)
+  const glisserRef = useRef(null)
+  const [animationsReduites, setAnimationsReduites] = useState(false)
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return undefined
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setAnimationsReduites(media.matches)
+    const auChangement = (evenement) => setAnimationsReduites(evenement.matches)
+    media.addEventListener('change', auChangement)
+    return () => media.removeEventListener('change', auChangement)
+  }, [])
+
+  // Ondulation : on recalcule le tracé `d` à chaque frame (onde qui voyage
+  // tout autour du contour). Désactivée si `ondule` est faux ou mouvement réduit.
+  useEffect(() => {
+    if (!ondule) return undefined
+    const path = refBordure.current
+    if (!path) return undefined
+    if (animationsReduites) {
+      path.setAttribute('d', chemin)
+      return undefined
+    }
+
+    const points = analyserPoints(chemin)
+    const N = points.length
+    if (N === 0) return undefined
+    const xs = points.map((p) => p.x)
+    const ys = points.map((p) => p.y)
+    const centreX = (Math.min(...xs) + Math.max(...xs)) / 2
+    const centreY = (Math.min(...ys) + Math.max(...ys)) / 2
+
+    let raf
+    const debut = performance.now()
+    const animer = (maintenant) => {
+      const t = (maintenant - debut) / 1000
+      const pts = points.map((p, i) => {
+        const dx = p.x - centreX
+        const dy = p.y - centreY
+        const dist = Math.hypot(dx, dy) || 1
+        const onde = Math.sin((2 * Math.PI * NB_VAGUES * i) / N - VITESSE_ONDE * t)
+        const k = (AMPLITUDE_ONDE * onde) / dist
+        return { x: p.x + dx * k, y: p.y + dy * k }
+      })
+      const d = construireChemin(pts)
+      path.setAttribute('d', d)
+      if (refPoignee.current) refPoignee.current.setAttribute('d', d)
+      raf = requestAnimationFrame(animer)
+    }
+    raf = requestAnimationFrame(animer)
+    return () => cancelAnimationFrame(raf)
+  }, [ondule, animationsReduites, chemin])
+
+  // Redimensionnement par glisser vertical sur la ligne (impératif, sans
+  // re-render, pour ne pas interrompre l'ondulation).
+  const auPointerDown = (evenement) => {
+    evenement.currentTarget.setPointerCapture(evenement.pointerId)
+    glisserRef.current = { yDepart: evenement.clientY, echelleDepart: echelleRef.current }
+  }
+  const auPointerMove = (evenement) => {
+    if (!glisserRef.current || !refSection.current) return
+    const delta = (glisserRef.current.yDepart - evenement.clientY) * 0.004
+    const baseLargeur = refSection.current.offsetWidth || 1
+    const baseHauteur = refSection.current.offsetHeight || 1
+    const echelleMax = Math.min(
+      2,
+      (window.innerWidth * 0.96) / baseLargeur,
+      (window.innerHeight * 0.94) / baseHauteur,
+    )
+    const echelle = Math.min(echelleMax, Math.max(0.5, glisserRef.current.echelleDepart + delta))
+    echelleRef.current = echelle
+    refSection.current.style.transform = `scale(${echelle})`
+  }
+  const auPointerUp = (evenement) => {
+    glisserRef.current = null
+    try {
+      evenement.currentTarget.releasePointerCapture(evenement.pointerId)
+    } catch {
+      // capture déjà relâchée, rien à faire
+    }
+  }
+
   const styleCadre = {
+    transform: `scale(${echelleRef.current})`,
     '--cadre-largeur': largeur,
     '--cadre-ratio': ratio,
     '--cadre-couleur-bordure': couleurBordure,
@@ -29,12 +147,16 @@ export default function CadreOrganique({
     '--cadre-duree-animation': `${dureeAnimation}s`,
   }
 
+  const classes = [
+    'cadre-organique',
+    redimensionnable ? 'cadre-redimensionnable' : '',
+    classeSupplementaire,
+  ]
+    .filter(Boolean)
+    .join(' ')
+
   return (
-    <section
-      aria-label={etiquette}
-      className={`cadre-organique ${classeSupplementaire}`.trim()}
-      style={styleCadre}
-    >
+    <section ref={refSection} aria-label={etiquette} className={classes} style={styleCadre}>
       <svg
         className="cadre-organique-svg"
         viewBox={viewBox}
@@ -81,11 +203,24 @@ export default function CadreOrganique({
         />
 
         <path
+          ref={refBordure}
           className="cadre-organique-bordure"
           d={chemin}
           filter={`url(#${idHalo})`}
           vectorEffect="non-scaling-stroke"
         />
+
+        {redimensionnable && (
+          <path
+            ref={refPoignee}
+            className="cadre-organique-poignee"
+            d={chemin}
+            vectorEffect="non-scaling-stroke"
+            onPointerDown={auPointerDown}
+            onPointerMove={auPointerMove}
+            onPointerUp={auPointerUp}
+          />
+        )}
       </svg>
 
       <div className="cadre-organique-contenu">

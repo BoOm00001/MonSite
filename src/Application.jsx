@@ -19,7 +19,7 @@ function Application() {
     
     if (lienNavigation.icone === 'accueil') {
       definirPageActive('defaut')
-    } else if (lienNavigation.lien === '#carriere' || lienNavigation.texte === 'Carrière') {
+    } else if (lienNavigation.lien === '#carriere' || lienNavigation.libelle === 'Carrière') {
       definirPageActive('carriere')
     } else {
       definirPageActive('accueil')

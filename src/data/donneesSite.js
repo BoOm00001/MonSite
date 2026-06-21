@@ -15,11 +15,11 @@ export const liensNavigation = [
 
 export const liensNavigationLaterale = [
   { libelle: 'Accueil', lien: '#accueil', icone: 'accueil' },
-  { libelle: 'Carrière', lien: '#accueil', icone: 'code' },
-  { libelle: 'Portfolio', lien: '#accueil', icone: 'portfolio' },
-  { libelle: 'Parcours', lien: '#accueil', icone: 'parcours' },
-  { libelle: 'CV', lien: '#accueil', icone: 'fichier' },
-  { libelle: 'Contact', lien: '#accueil', icone: 'courriel' },
+  { libelle: 'Carrière', lien: '#carriere', icone: 'code' },
+  { libelle: 'Portfolio', lien: '#portfolio', icone: 'portfolio' },
+  { libelle: 'Parcours', lien: '#parcours', icone: 'parcours' },
+  { libelle: 'CV', lien: '#cv', icone: 'fichier' },
+  { libelle: 'Contact', lien: '#contact', icone: 'courriel' },
 ]
 
 export const liensRapides = [

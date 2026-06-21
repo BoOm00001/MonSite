@@ -11,6 +11,24 @@
   overflow: visible;
   color: #fff8ef;
   background: transparent;
+  transform-origin: center;
+}
+
+/* Mode redimensionnable : la ligne capte le pointeur (le SVG passe au-dessus
+   du contenu, mais reste pointer-events:none sauf sur le trait). */
+.cadre-redimensionnable .cadre-organique-svg {
+  z-index: 3;
+}
+
+/* Poignée invisible épaisse : zone de saisie large pour attraper la ligne
+   (la bordure visible reste fine grâce à non-scaling-stroke). */
+.cadre-organique-poignee {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 20;
+  cursor: default;
+  pointer-events: stroke;
+  touch-action: none;
 }
 
 .cadre-organique-svg {
