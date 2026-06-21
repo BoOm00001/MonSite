@@ -1,211 +1,22 @@
-/* Conteneur principal */
 .conteneur-page-carriere {
   position: relative;
   width: 100%;
-  height: 100vh; /* Prendre toute la hauteur disponible */
-  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   background-color: var(--couleur-fond, #121212);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Scène et zone des bulles */
-.scene-carriere-conteneur {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.zone-bulles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  justify-content: center;
-  align-items: center;
-  padding: 2rem;
-  max-width: 1200px;
-}
-
-/* Style des bulles individuelles */
-.bulle-categorie {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, var(--couleur-bulle), rgba(0,0,0,0.8));
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 20px rgba(255,255,255,0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: filter 0.3s ease;
-}
-
-.bulle-categorie:hover {
-  filter: brightness(1.2);
-}
-
-.bulle-categorie.active {
-  position: absolute;
-  left: 10%;
-  top: 10%;
-  transform: scale(0.8) !important;
-  pointer-events: none;
-}
-
-.contenu-bulle {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
   color: white;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
-}
-
-.titre-bulle {
-  font-weight: 600;
-  font-size: 1rem;
-  text-align: center;
-}
-
-/* Panneau de détail latéral */
-.panneau-detail {
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 100%;
-  max-width: 600px;
-  height: 100vh;
-  background-color: rgba(30, 30, 30, 0.95);
-  backdrop-filter: blur(10px);
-  border-left: 1px solid rgba(255,255,255,0.1);
   padding: 2rem;
-  overflow-y: auto;
-  box-shadow: -10px 0 30px rgba(0,0,0,0.5);
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
 }
 
-.bouton-fermer {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  background: transparent;
-  border: none;
-  color: #fff;
-  cursor: pointer;
-  opacity: 0.7;
-  transition: opacity 0.2s ease;
-  padding: 0.5rem;
+.conteneur-page-carriere h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
 }
 
-.bouton-fermer:hover {
-  opacity: 1;
-}
-
-.entete-detail {
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-  text-align: center;
-}
-
-.icone-detail {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 1rem;
-  box-shadow: 0 0 20px var(--couleur-detail);
-}
-
-.entete-detail h2 {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
-  background: linear-gradient(to right, #fff, var(--couleur-detail));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.description-courte {
+.conteneur-page-carriere p {
   color: #aaa;
-  font-size: 1.1rem;
-  line-height: 1.5;
-}
-
-/* Liste des expériences */
-.liste-experiences {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.carte-experience {
-  background-color: rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
-  padding: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.carte-experience:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-.carte-experience h3 {
-  font-size: 1.25rem;
-  margin-bottom: 0.5rem;
-  color: #fff;
-}
-
-.meta-experience {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-  color: #888;
-  margin-bottom: 1rem;
-}
-
-.separateur {
-  color: #555;
-}
-
-.description-experience {
-  color: #ddd;
-  line-height: 1.6;
-  margin-bottom: 1rem;
-  font-size: 0.95rem;
-}
-
-.liste-competences {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.badge-competence {
-  font-size: 0.8rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 100px;
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #bbb;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .panneau-detail {
-    max-width: 100%;
-    border-left: none;
-  }
-  
-  .bulle-categorie {
-    width: 120px;
-    height: 120px;
-  }
+  font-size: 1.2rem;
 }
