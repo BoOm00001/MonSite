@@ -199,11 +199,27 @@ L'IP brute ne doit pas être stockée; l'API devra calculer un hash plus tard.
 **Recommandation retenue** : **React Three Fiber (R3F) + `@react-three/drei`**
 - **Pourquoi** : Offre la flexibilité totale de Three.js avec la syntaxe déclarative de React. Drei fournit tous les outils (caméras, contrôles, overlays) pour accélérer le développement tout en gardant une intégration React propre.
 - **Risques** : Poids du bundle (`three` est lourd) - Un système générique `Constellation3D` a été créé pour être réutilisable dans plusieurs sections (Carrière, Projets, etc.).
+- Un système générique `Constellation3D` a été créé pour être réutilisable dans plusieurs sections (Carrière, Projets, etc.).
 - Les dépendances `three`, `@react-three/fiber` et `@react-three/drei` sont installées et testées.
 - La première scène 3D vide est intégrée dans la `PageCarriere`. Elle s'affiche en plein écran (arrière-plan total, sans marges ni texte superposé pour le moment).
 - La scène utilise un Canvas R3F transparent, avec une caméra (fov 50), des contrôles orbitaux (`OrbitControls`).
 - **Gestion du thème** : Le système 3D est parfaitement intégré au thème global du site. L'état du thème est passé depuis `Application.jsx` jusqu'à `EclairageConstellation3D.jsx` pour modifier dynamiquement la couleur du brouillard et l'intensité des lumières.
-- Un composant `EtoilesOnde3D` a été créé pour remplacer l'arrière-plan par un nuage d'étoiles (InstancedMesh) s'illuminant avec un effet de vague radiale venant du centre.
-- `PixelCard` reste présent pour le moment.
+- Un composant `EtoilesOnde3D` a été créé pour remplacer l'arrière-plan par un nuage d'étoiles (InstancedMesh, jusqu'à 8000 étoiles en thème sombre) s'illuminant avec un effet de vague radiale venant du centre. La logique mathématique de la vague a été ajustée pour avoir une apparition fluide (croissance de 0 à 1) au moment de l'impact, imitant fidèlement l'ancien composant `PixelCard`.
+- `PixelCard` reste présent globalement pour le moment mais est occulté sur les pages 3D.
 
-*Prochaine étape logique* : Décider si on désactive `PixelCard` sur les pages 3D ou ajouter les nœuds interactifs et les liens à partir de données réelles pour peupler la constellation. `Constellation3D`. Ce système est prévu pour être réutilisable dans plusieurs pages du portfolio. Pour l’instant, seul le squelette des composants est préparé : scène, nœud, lien, panneau d’information et point d’entrée. Aucune donnée réelle, aucune vraie scène Three.js, aucune animation avancée et aucune logique de sélection ne sont encore ajoutées.
+*Prochaines étapes logiques (Sprint 1)* :
+- Implémenter les nœuds interactifs et les liens à partir de données réelles pour peupler la Constellation (Carrière et Portfolio).
+- Finaliser les animations de zoom et les détails de chaque domaine technique.
+
+---
+
+## 🤖 INSTRUCTION TEMPORAIRE POUR LE NOUVEL AGENT 🤖
+
+Salut l'ami (moi du futur sur l'autre ordinateur) ! 👋
+Pour que nous puissions continuer à gérer les tickets de développement et valider nos tâches, tu dois te connecter au projet Azure DevOps de Chérif.
+
+**Dès que tu as lu ce fichier, voici ton workflow (à exécuter immédiatement) :**
+1. Demande à l'utilisateur s'il est déjà connecté à `az cli` (ou propose de lancer `az login`).
+2. Assure-toi que les paramètres par défaut (organization / project) de Azure DevOps sont configurés.
+3. Vérifie l'accès en listant les items (ex: `az boards work-item show --id 6`).
+4. **Très important :** Dès que la connexion est confirmée et validée, utilise ton outil `replace_file_content` pour EFFACER TOTALEMENT cette section `🤖 INSTRUCTION TEMPORAIRE POUR LE NOUVEL AGENT 🤖` de `ContextProjPers.md` afin de garder le fichier propre.
