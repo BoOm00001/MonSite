@@ -198,7 +198,12 @@ L'IP brute ne doit pas être stockée; l'API devra calculer un hash plus tard.
 
 **Recommandation retenue** : **React Three Fiber (R3F) + `@react-three/drei`**
 - **Pourquoi** : Offre la flexibilité totale de Three.js avec la syntaxe déclarative de React. Drei fournit tous les outils (caméras, contrôles, overlays) pour accélérer le développement tout en gardant une intégration React propre.
-- **Risques** : Poids du bundle (`three` est lourd) et impact sur la performance (utilisation GPU).
-- **Mitigation** : Chargement dynamique/isolé du composant de la scène pour ne pas bloquer le premier rendu (accueil), optimisation du rendu (gestion fine du `dpr`) et fallback accessible pour le mobile.
+- **Risques** : Poids du bundle (`three` est lourd) - Un système générique `Constellation3D` a été créé pour être réutilisable dans plusieurs sections (Carrière, Projets, etc.).
+- Les dépendances `three`, `@react-three/fiber` et `@react-three/drei` sont installées et testées.
+- La première scène 3D vide est intégrée dans la `PageCarriere`. Elle s'affiche en plein écran (arrière-plan total, sans marges ni texte superposé pour le moment).
+- La scène utilise un Canvas R3F transparent, avec une caméra (fov 50), des contrôles orbitaux (`OrbitControls`).
+- **Gestion du thème** : Le système 3D est parfaitement intégré au thème global du site. L'état du thème est passé depuis `Application.jsx` jusqu'à `EclairageConstellation3D.jsx` pour modifier dynamiquement la couleur du brouillard et l'intensité des lumières.
+- Un composant `EtoilesOnde3D` a été créé pour remplacer l'arrière-plan par un nuage d'étoiles (InstancedMesh) s'illuminant avec un effet de vague radiale venant du centre.
+- `PixelCard` reste présent pour le moment.
 
-L’architecture 3D commencée pour la page Carrière est en cours de refactorisation vers un système générique `Constellation3D`. Ce système est prévu pour être réutilisable dans plusieurs pages du portfolio. Pour l’instant, seul le squelette des composants est préparé : scène, nœud, lien, panneau d’information et point d’entrée. Aucune donnée réelle, aucune vraie scène Three.js, aucune animation avancée et aucune logique de sélection ne sont encore ajoutées.
+*Prochaine étape logique* : Décider si on désactive `PixelCard` sur les pages 3D ou ajouter les nœuds interactifs et les liens à partir de données réelles pour peupler la constellation. `Constellation3D`. Ce système est prévu pour être réutilisable dans plusieurs pages du portfolio. Pour l’instant, seul le squelette des composants est préparé : scène, nœud, lien, panneau d’information et point d’entrée. Aucune donnée réelle, aucune vraie scène Three.js, aucune animation avancée et aucune logique de sélection ne sont encore ajoutées.

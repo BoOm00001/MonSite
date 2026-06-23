@@ -41,7 +41,7 @@ function Application() {
           {pageActive === 'defaut' ? (
             <PageTestChatbot />
           ) : pageActive === 'carriere' ? (
-            <PageCarriere />
+            <PageCarriere theme={themeActuel} />
           ) : (
             <PageAccueil />
           )}

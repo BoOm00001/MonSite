@@ -1,6 +1,5 @@
 import './constellation3d.css'
 import SceneConstellation3D from './SceneConstellation3D.jsx'
-import PanneauConstellation3D from './PanneauConstellation3D.jsx'
 
 /**
  * Point d’entrée générique du système Constellation3D.
@@ -12,16 +11,11 @@ import PanneauConstellation3D from './PanneauConstellation3D.jsx'
  *
  * Pour l’instant, ce composant reste volontairement minimal.
  */
-export default function Constellation3D() {
+export default function Constellation3D({ theme }) {
   return (
     <section className="constellation-3d" aria-label="Système Constellation 3D">
-      <p className="constellation-3d-placeholder">
-        Squelette du système Constellation 3D
-      </p>
-
       <div className="constellation-3d-structure">
-        <SceneConstellation3D />
-        <PanneauConstellation3D />
+        <SceneConstellation3D theme={theme} />
       </div>
     </section>
   )

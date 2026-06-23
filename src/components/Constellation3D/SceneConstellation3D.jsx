@@ -1,22 +1,57 @@
-import NoeudConstellation3D from './NoeudConstellation3D.jsx'
-import LienConstellation3D from './LienConstellation3D.jsx'
+import { Canvas } from '@react-three/fiber'
+import { OrbitControls } from '@react-three/drei'
+import EclairageConstellation3D from './EclairageConstellation3D.jsx'
+import EtoilesOnde3D from './EtoilesOnde3D.jsx'
 
 /**
- * Scène principale de la Constellation3D.
+ * Contenu interne de la scène 3D vide.
  *
- * Rôle futur :
- * - contenir le Canvas ou la zone 3D ;
- * - afficher les noeuds ;
- * - afficher les liens ;
- * - gérer la navigation visuelle dans l’espace.
+ * Cette scène reste volontairement simple.
  *
- * Pour l’instant, aucune vraie scène Three.js n’est créée.
+ * Elle sert à valider :
+ * - le Canvas React Three Fiber ;
+ * - l'ambiance spatiale légère ;
+ * - la caméra ;
+ * - les contrôles de navigation ;
+ * - l'intégration avec le gabarit visuel existant.
+ *
+ * Important :
+ * - aucune donnée réelle ;
+ * - aucun noeud dynamique ;
+ * - aucun lien dynamique ;
+ * - aucune logique de sélection ;
+ * - aucun déplacement de caméra au clic.
  */
-export default function SceneConstellation3D() {
+function SceneVideConstellation({ theme }) {
   return (
-    <div className="scene-constellation-3d" aria-label="Zone future de la scène 3D">
-      <LienConstellation3D />
-      <NoeudConstellation3D />
+    <>
+      <EclairageConstellation3D theme={theme} />
+
+      {/* Fond étoilé avec animation d'onde radiale et scintillement */}
+      <EtoilesOnde3D theme={theme} count={theme === 'clair' ? 3000 : 8000} radius={60} />
+
+      <OrbitControls
+        enableZoom={true}
+        enablePan={true}
+        enableRotate={true}
+        autoRotate={false}
+        maxDistance={100}
+        minDistance={5}
+      />
+    </>
+  )
+}
+
+export default function SceneConstellation3D({ theme }) {
+  return (
+    <div className="scene-constellation-3d" aria-label="Scène 3D vide du système Constellation">
+      <Canvas
+        camera={{ position: [0, 0, 15], fov: 50 }}
+        dpr={[1, 2]} // Optimisation pour les écrans haute densité (Retina)
+        gl={{ alpha: true, antialias: true }}
+      >
+        <SceneVideConstellation theme={theme} />
+      </Canvas>
     </div>
   )
 }
