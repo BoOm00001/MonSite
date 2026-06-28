@@ -15,7 +15,7 @@ Objectif technique à moyen terme : frontend portfolio + API C# + future base Or
 - Backend : ASP.NET Core Web API C# dans `backend/MonSite.Api`.
 - Base prévue : Oracle, scripts SQL dans `BD/`.
 - CI/CD : Azure DevOps via `azure-pipelines.yml`.
-- Données frontend : statiques dans `src/data/donneesSite.js` et `src/data/parcoursAssistantAccueil.json`; aucun fetch pour l'instant.
+- Données frontend : statiques dans `src/data/donneesSite.js`, `src/data/parcoursAssistantAccueil.json` et `src/data/cv.json`; aucun fetch pour l'instant.
 - Scripts npm : `dev`, `build`, `preview`, `test`, `test:run`.
 
 ## Important architecture
@@ -38,6 +38,8 @@ MonSite/
 │   │   ├── BarreLaterale.jsx
 │   │   ├── CarteCompetence.jsx
 │   │   └── Icone.jsx
+│   ├── contextes/
+│   │   └── NavigationContext.jsx
 │   ├── data/
 │   ├── pages/
 │   ├── styles/
@@ -50,9 +52,11 @@ Exclure des scans ordinaires : `.git/`, `node_modules/`, `dist/`, `bin/`, `obj/`
 ## Important files
 
 - `src/main.jsx` : point d'entrée React; importe `Application` et `src/styles/global.css`.
-- `src/Application.jsx` : coquille principale, états `themeActuel` et `pageActive`, `PixelCard`, `Header`, `BarreLaterale`, `PageAccueil` et page de test Chatbox.
+- `src/Application.jsx` : coquille principale, thème et `pageActive` (maintenant via `NavigationContext`), `PixelCard`, `Header`, `BarreLaterale`, pages.
 - `src/App.jsx` : alias de compatibilité qui réexporte `Application`.
+- `src/contextes/NavigationContext.jsx` : contexte React partagé; expose `pageActive` et `definirPageActive`; gère le `hashchange` global.
 - `src/pages/PageAccueil.jsx` : page index statique actuelle avec `TexteDecrypte`, CTA et `PanneauProfil`.
+- `src/pages/PageCV.jsx` : page CV; lit `src/data/cv.json`; affiche l'en-tête avec trois informations rapides et leurs icônes SVG.
 - `src/pages/PageDefaut.jsx` : gabarit réutilisable de page standard avec `children` et `etiquette`.
 - `src/testChatbot/PageTestChatbot.jsx` : bac à sable affiché via le bouton latéral `Accueil`; rend `ConteneurBordureOrganique` contenant `BordureChatbox`.
 - `src/testChatbot/AssistantAccueil.jsx` : composant d'assistant local basé sur `parcoursAssistantAccueil.json`; pas relié au backend et pas actuellement rendu par `PageTestChatbot`.
@@ -68,7 +72,8 @@ Exclure des scans ordinaires : `.git/`, `node_modules/`, `dist/`, `bin/`, `obj/`
 - `src/components/EffetsVisuels/LueurBordure.jsx` : cadre lumineux interactif.
 - `src/components/EffetsVisuels/TexteDecrypte.jsx` : texte animé avec `motion/react`.
 - `src/components/Icone.jsx` : bibliothèque SVG inline; inclut notamment React, C#, Python, GitHub, LinkedIn.
-- `src/data/donneesSite.js` : source unique des contenus statiques frontend.
+- `src/data/donneesSite.js` : source unique des contenus statiques frontend (nav, profil, projets, etc.).
+- `src/data/cv.json` : données du CV de Chérif (identite, coordonnees, entete, resume, competences, experiences, formation, langues). Champ `meta` inclus pour versionnage. Source de vérité abstraite, réutilisable hors `PageCV`.
 - `src/data/parcoursAssistantAccueil.json` : parcours initial de l'assistant d'accueil, version `1.2`.
 - `src/styles/global.css` : importe base, layout, thème, responsive, CSS composants et CSS pages.
 - `tests/configTests.js` : setup Vitest + jest-dom + `cleanup()` global.
@@ -82,7 +87,6 @@ Backend minimal dans `backend/MonSite.Api/Programme.cs` :
 - `POST /api/visites/evenements` reçoit `DemandeSuiviVisite` et répond `202 Accepted` avec `ReponseSuiviVisite`.
 
 Contrat `DemandeSuiviVisite` : `TypeEvenement`, `CodeOnglet`, `CheminPage`, `LibelleClique`, `CleVisiteur`, `MetadonneesJson`.
-
 Contrat `ReponseSuiviVisite` : `Accepte`, `Message`.
 
 CORS est permissif en développement; à resserrer avant production.
@@ -90,7 +94,6 @@ CORS est permissif en développement; à resserrer avant production.
 ## Data model
 
 Script Oracle : `BD/001_creer_tables_suivi_visites.sql`.
-
 Tables prévues : `session_visiteur`, `onglet_application`, `evenement_visite`.
 L'IP brute ne doit pas être stockée; l'API devra calculer un hash plus tard.
 
@@ -118,13 +121,14 @@ L'IP brute ne doit pas être stockée; l'API devra calculer un hash plus tard.
 - Base/layout/theme/responsive sont séparés.
 - CSS composants : `src/styles/components/*.css`, importés via `global.css`; aucun composant n'importe son CSS directement.
 - CSS organique générique : `cadreOrganique.css`; ajustements spécifiques : `conteneurBordureOrganique.css`, `bordureChatbox.css`, `conteneurChatbot.css`.
-- CSS pages : `src/styles/pages/pageAccueil.css` et `src/styles/pages/pageDefaut.css`.
+- CSS pages : `src/styles/pages/pageAccueil.css`, `pageDefaut.css`, `pageCarriere.css` et `pageCV.css`.
+- `pageCV.css` contient les styles de la section en-tête CV (surtitre, titre, sous-titre, description, pills d'info).
 - Les règles responsive globales sont surtout dans `responsive.css`.
 
 ## Tests
 
 - Tests regroupés dans `tests/`; aucun `.test.*` dans `src/`.
-- Suite actuelle : 13 fichiers, 49 tests.
+- Suite actuelle : 17 fichiers, 60 tests.
 - Couverture utile : `Application`, `Header`, `BarreLaterale`, `Icone`, `CarteCompetence`, `PanneauProfil`, `CadreOrganique`, `ConteneurBordureOrganique`, `BordureChatbox`, `ConteneurChatbot`, `PageAccueil`, `donneesSite`, `parcoursAssistantAccueil`.
 - `npm run test:run` exécute Vitest en jsdom.
 - Warnings jsdom `HTMLCanvasElement.getContext()` liés à `PixelCard` connus et non bloquants.
@@ -159,24 +163,25 @@ L'IP brute ne doit pas être stockée; l'API devra calculer un hash plus tard.
 
 ## Current state
 
-- Branche observée : `Designer-chatbox-coherente-style-visuel-du-site`.
-- `git status --short` contient les fichiers liés à `CadreOrganique`, `BordureChatbox` et `ConteneurChatbot` sur la branche actuelle.
-- Frontend : tests et build réussis après l'extraction du moteur organique.
-- Serveur Vite local lancé sur `http://127.0.0.1:5173/` pendant la validation; la page répond `200`.
-- Validation navigateur headless non finalisée : Playwright/Edge/Chrome bloqués par `spawn EPERM` dans l'environnement.
-- Backend minimal : présent mais sans persistance.
-- Placeholders encore présents : `contact@example.com`, vrais liens GitHub/LinkedIn/CV, contenu projets final.
+- Branche active : `sauvegarde/refactor-constellation-3d`.
+- Navigation : `NavigationContext` gère `pageActive` globalement; `Header` et `BarreLaterale` consomment le contexte et appliquent la classe `.actif` (rouge) sur le lien de la page courante.
+- Page CV : accessible via le bouton CV (header + barre latérale); affiche la section en-tête lue depuis `src/data/cv.json`.
+- Frontend : tests et build réussis.
+- Placeholders encore présents : `contact@example.com`, vrais liens GitHub/LinkedIn dans `donneesSite.js`.
 
 ## Next tasks
 
-- Tester visuellement `PageTestChatbot` dans un navigateur local réel et ajuster largeur/ratio de `BordureChatbox` si nécessaire.
-- Intégrer plus tard le vrai contenu du Chatbox dans `BordureChatbox` ou `ConteneurChatbot`.
-- Confirmer les vrais liens GitHub/LinkedIn/CV/email.
+- Peupler les prochaines sections de `PageCV` (résumé, compétences, expériences, formation).
+- Remplacer les placeholders `contact@example.com` et liens pro dans `donneesSite.js`.
+- Intégrer plus tard le vrai contenu du Chatbox.
 - Ajouter la persistance Oracle dans l'API C#.
 - Resserrer CORS avant production.
 
 ## Last changes
 
+- 2026-06-28 : Remplacement des puces de l'en-tête CV par des icônes SVG sémantiques (localisation, opportunité et code); ajout des tests `PageCV` et `Icone`. Validation : 17 fichiers/60 tests et build Vite réussis.
+- 2026-06-28 : Création de `NavigationContext` (contexte React global); refactor `Header`, `BarreLaterale`, `Application` et `PageAccueil` pour consommer le contexte. Classe `.actif` CSS appliquée dynamiquement sur le lien de la page courante (rouge permanent, même style que hover). Tous les liens de navigation fonctionnent via le hashchange.
+- 2026-06-28 : Création de `PageCV` et de `src/data/cv.json` (données CV abstraites avec `meta`, `identite`, `coordonnees`, `entete`, etc.). Section en-tête affichée. CSS dans `src/styles/pages/pageCV.css`.
 - 2026-06-20 : Extraction d'un moteur SVG réutilisable `CadreOrganique`, déplacement des chemins dans `formesOrganiques.js`, refactor de `ConteneurBordureOrganique` pour utiliser ce moteur, création de `BordureChatbox` et affichage temporaire `ConteneurBordureOrganique > BordureChatbox` dans `PageTestChatbot`. Validation `npm run test:run` et `npm run build`.
 - 2026-06-20 : Ajout de `ConteneurChatbot` comme base visuelle simple et séparée du futur chatbot; `ConteneurBordureOrganique` reste inchangé comme conteneur organique du box. Ajout du CSS `conteneurChatbot.css`, import global et tests dédiés.
 - 2026-06-20 : Scan utile du projet et réécriture compacte de `ContextProjPers.md`; correction des infos périmées sur branche, tests, `PageTestChatbot`, `AssistantAccueil` et `ConteneurBordureOrganique`.
@@ -210,16 +215,3 @@ L'IP brute ne doit pas être stockée; l'API devra calculer un hash plus tard.
 *Prochaines étapes logiques (Sprint 1)* :
 - Implémenter les nœuds interactifs et les liens à partir de données réelles pour peupler la Constellation (Carrière et Portfolio).
 - Finaliser les animations de zoom et les détails de chaque domaine technique.
-
----
-
-## 🤖 INSTRUCTION TEMPORAIRE POUR LE NOUVEL AGENT 🤖
-
-Salut l'ami (moi du futur sur l'autre ordinateur) ! 👋
-Pour que nous puissions continuer à gérer les tickets de développement et valider nos tâches, tu dois te connecter au projet Azure DevOps de Chérif.
-
-**Dès que tu as lu ce fichier, voici ton workflow (à exécuter immédiatement) :**
-1. Demande à l'utilisateur s'il est déjà connecté à `az cli` (ou propose de lancer `az login`).
-2. Assure-toi que les paramètres par défaut (organization / project) de Azure DevOps sont configurés.
-3. Vérifie l'accès en listant les items (ex: `az boards work-item show --id 6`).
-4. **Très important :** Dès que la connexion est confirmée et validée, utilise ton outil `replace_file_content` pour EFFACER TOTALEMENT cette section `🤖 INSTRUCTION TEMPORAIRE POUR LE NOUVEL AGENT 🤖` de `ContextProjPers.md` afin de garder le fichier propre.

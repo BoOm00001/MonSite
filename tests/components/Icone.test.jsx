@@ -41,4 +41,16 @@ describe('Icone', () => {
     expect(screen.getByLabelText('React bleu')).toHaveAttribute('viewBox', '0 0 32 32')
     expect(conteneur.querySelectorAll('svg')).toHaveLength(4)
   })
+
+  // Chérif : Ce test vérifie que l'icône de localisation utilisée dans le CV reste disponible.
+  // Il évite que l'information géographique perde son repère visuel lors d'une refactorisation.
+  it('rend une icône de localisation', () => {
+    const { container: conteneur } = render(
+      <Icone nom="localisation" titre="Localisation" />,
+    )
+
+    expect(screen.getByLabelText('Localisation')).toBeInTheDocument()
+    expect(conteneur.querySelectorAll('path')).toHaveLength(1)
+    expect(conteneur.querySelector('circle')).toBeInTheDocument()
+  })
 })
