@@ -1,0 +1,182 @@
+{
+  "meta": {
+    "version": "1.0",
+    "dateMAJ": "2026-06"
+  },
+  "identite": {
+    "nomComplet": "Chérif Ouattara",
+    "ville": "Québec",
+    "province": "Québec",
+    "pays": "Canada",
+    "codePostal": "G1L 3Y7",
+    "titreProfessionnel": "Développeur-analyste junior en formation"
+  },
+  "coordonnees": {
+    "email": "cherifouattara7@gmail.com",
+    "telephone": "581-996-1382",
+    "github": "https://github.com/BoOm00001",
+    "linkedin": "https://www.linkedin.com/in/cherif-ouattara-27a972394/"
+  },
+  "entete": {
+    "surtitre": "Curriculum Vitae",
+    "description": "Développeur-analyste junior en formation, motivé par l'innovation, la qualité du code et l'amélioration continue.",
+    "informationsRapides": [
+      {
+        "id": "localisation",
+        "libelle": "Québec, Canada"
+      },
+      {
+        "id": "disponibilite",
+        "libelle": "Disponible pour un stage ou une opportunité junior"
+      },
+      {
+        "id": "profil",
+        "libelle": "Développeur-analyste junior"
+      }
+    ]
+  },
+  "resume": {
+    "titre": "Résumé",
+    "texte": "Développeur-analyste junior en formation, je souhaite contribuer à une équipe en apportant ma rigueur, ma curiosité et mon désir constant d'amélioration. Je m'inscris dans une approche moderne du développement, en restant attentif aux nouvelles pratiques et aux tendances en intelligence artificielle afin de proposer des solutions rapides, efficaces et adaptées aux besoins de l'entreprise. Motivé par l'innovation et la performance collective, je cherche à faire évoluer les projets, à améliorer la productivité et à maintenir un haut niveau de qualité."
+  },
+  "competencesPersonnelles": [
+    "Résolution de problèmes",
+    "Intérêt pour les défis complexes",
+    "Rapidité et efficacité",
+    "Curiosité et apprentissage continu",
+    "Capacité d'adaptation",
+    "Bonne condition physique et endurance",
+    "Esprit d'équipe",
+    "Persévérance",
+    "Proactivité",
+    "Écoute active",
+    "Communication efficace"
+  ],
+  "competencesTechniques": [
+    {
+      "categorie": "Développement back-end et programmation",
+      "elements": ["C#", ".NET", "Laravel", "C++", "API REST"]
+    },
+    {
+      "categorie": "Développement front-end",
+      "elements": ["HTML", "CSS", "JavaScript", "React"]
+    },
+    {
+      "categorie": "Bases de données et analyse",
+      "elements": ["SQL Server", "MySQL", "Bases de données", "Analyse des besoins"]
+    },
+    {
+      "categorie": "Qualité logicielle et support au développement",
+      "elements": ["Débogage", "Tests", "Documentation technique", "Tests unitaires"]
+    },
+    {
+      "categorie": "Outils de développement et collaboration",
+      "elements": ["Git", "GitHub", "Azure DevOps"]
+    },
+    {
+      "categorie": "Outils bureautiques",
+      "elements": ["Microsoft Word", "Microsoft Excel"]
+    },
+    {
+      "categorie": "Outils IA",
+      "elements": ["Codex", "ChatGPT", "Claude Code", "Orchestration IA"]
+    },
+    {
+      "categorie": "Infrastructure et déploiement",
+      "elements": ["Microsoft Azure", "Docker", "Kubernetes", "Linux Ubuntu", "Windows"]
+    }
+  ],
+  "experiences": [
+    {
+      "id": "vision-sanitaire-2020",
+      "poste": "Entretien ménager lourd",
+      "employeur": "Vision Sanitaire",
+      "lieu": "Québec",
+      "periode": "Mai 2020",
+      "description": [
+        "Réalisation de travaux d'entretien ménager lourd dans des édifices commerciaux après les heures de travail, avec un bon niveau d'autonomie dans l'exécution des contrats.",
+        "Responsabilité d'assurer la propreté complète des bureaux et des aires communes, avec peu de supervision directe et la garde des clés de l'édifice.",
+        "Utilisation de machines d'entretien lourdes nécessitant une surveillance constante, un suivi de maintenance régulier et une manipulation sécuritaire.",
+        "Respect strict des règles de sécurité, des protocoles de travail et des normes de qualité attendues par l'employeur."
+      ]
+    },
+    {
+      "id": "rotisserie-fusee-2019-2020",
+      "poste": "Cuisinier / Caissier",
+      "employeur": "Rôtisserie Fusée",
+      "lieu": "Québec",
+      "periode": "Oct. 2019 - Févr. 2020",
+      "description": [
+        "Préparation des commandes, service à la clientèle et gestion de la caisse dans un environnement rapide et sous pression.",
+        "Vérification des dates de préparation et des dates limites de fraîcheur des aliments afin d'assurer une bonne rotation des produits.",
+        "Travail en équipe sous la supervision des responsables, en respectant les procédures d'hygiène, de salubrité et d'efficacité du service."
+      ]
+    },
+    {
+      "id": "boston-pizza-2019",
+      "poste": "Cuisinier",
+      "employeur": "Boston Pizza",
+      "lieu": "Québec",
+      "periode": "Févr. 2019 - Oct. 2019",
+      "description": [
+        "Préparation et assemblage des plats selon les recettes et les standards de qualité de l'établissement dans un contexte de travail soutenu.",
+        "Suivi des dates de préparation, des dates de fraîcheur et des règles de conservation des aliments.",
+        "Collaboration étroite avec l'équipe de cuisine et respect des directives des supérieurs afin d'assurer un service rapide, constant et conforme aux attentes."
+      ]
+    },
+    {
+      "id": "rotisserie-fusee-2018-2019",
+      "poste": "Cuisinier / Caissier",
+      "employeur": "Rôtisserie Fusée",
+      "lieu": "Québec",
+      "periode": "Déc. 2018 - Févr. 2019",
+      "description": [
+        "Préparation des aliments, prise de commandes et encaissement des clients dans un environnement exigeant et rapide.",
+        "Contrôle des dates de préparation et des dates limites de fraîcheur afin de maintenir la qualité et la sécurité alimentaire."
+      ]
+    },
+    {
+      "id": "hotel-sepia-2018",
+      "poste": "Préposé aux chambres",
+      "employeur": "Hôtel Sépia",
+      "lieu": "Québec",
+      "periode": "Mai 2018 - Août 2018",
+      "description": [
+        "Nettoyage, préparation et remise en ordre des chambres selon les standards de l'hôtel.",
+        "Réapprovisionnement du matériel et vérification de l'état des chambres avant l'arrivée des clients.",
+        "Développement du souci du détail, de la discrétion et de la constance dans la qualité du travail."
+      ]
+    },
+    {
+      "id": "dicom-2018",
+      "poste": "Tri de colis",
+      "employeur": "DICOM",
+      "lieu": "",
+      "periode": "Janv. 2018 - Févr. 2018",
+      "description": [
+        "Tri, manutention et classement des colis pour assurer leur traitement rapide et précis.",
+        "Respect des consignes de sécurité et des procédures de traitement des envois.",
+        "Développement de la rapidité, de la précision et de l'efficacité en environnement dynamique."
+      ]
+    }
+  ],
+  "formation": [
+    {
+      "id": "aec-cegep-sainte-foy-2024-2026",
+      "diplome": "Attestation d'études collégiales",
+      "etablissement": "Cégep de Sainte-Foy",
+      "lieu": "Québec",
+      "periode": "2024 - 2026",
+      "description": "Formation axée sur le développement logiciel et l'infrastructure informatique, incluant la programmation en C# et .NET, la conception et gestion de bases de données avec SQL Server et MySQL, le déploiement d'applications sur Microsoft Azure, la conteneurisation avec Docker et l'orchestration avec Kubernetes. La formation comprend également l'administration Linux, le développement d'API REST ainsi que des projets en IoT avec microcontrôleurs ESP32 en C++, permettant d'approfondir les concepts d'algorithmique et de programmation orientée objet."
+    }
+  ],
+  "langues": [
+    { "langue": "Français", "niveau": "Avancé" },
+    { "langue": "Anglais", "niveau": "Intermédiaire" }
+  ],
+  "loisirsEtInterets": [
+    "Gym",
+    "Jeux vidéo",
+    "Recherches personnelles"
+  ]
+}

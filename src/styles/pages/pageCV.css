@@ -1,0 +1,105 @@
+/* ============================================================
+   PAGE CV — Styles
+   La page CV est autonome : elle utilise <main> directement
+   sans PageDefaut, pour un contrôle total du layout.
+   ============================================================ */
+
+.page-cv {
+  position: relative;
+  min-height: 100vh;
+  padding: clamp(3rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
+  color: var(--couleur-texte, #fff8ef);
+}
+
+/* ─── En-tête ─────────────────────────────────────────────── */
+
+.entete-cv {
+  max-width: 780px;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.entete-cv-surtitre {
+  margin: 0 0 0.75rem;
+  color: var(--couleur-rouge-vif, #ff5a5f);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.entete-cv-titre {
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--couleur-texte, #fff8ef);
+}
+
+.entete-cv-sous-titre {
+  margin: 0.75rem 0 0;
+  color: rgba(255, 248, 239, 0.5);
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.entete-cv-description {
+  max-width: 600px;
+  margin: 1.5rem 0 2rem;
+  color: rgba(255, 248, 239, 0.68);
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  line-height: 1.75;
+}
+
+/* ─── Infos rapides (pills) ───────────────────────────────── */
+
+.entete-cv-infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.entete-cv-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  color: rgba(255, 248, 239, 0.65);
+  font-size: 0.9rem;
+}
+
+.entete-cv-info:first-child {
+  padding-left: 0;
+}
+
+.entete-cv-info + .entete-cv-info {
+  border-left: 1px solid rgba(255, 248, 239, 0.15);
+}
+
+.entete-cv-info-puce {
+  font-size: 0.45rem;
+  color: var(--couleur-rouge-vif, #ff5a5f);
+  vertical-align: middle;
+}
+
+/* ─── Responsive ──────────────────────────────────────────── */
+
+@media (max-width: 700px) {
+  .page-cv {
+    padding: 2.25rem 1.25rem;
+  }
+
+  .entete-cv-infos {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .entete-cv-info {
+    padding: 0;
+    border-left: none !important;
+  }
+}
