@@ -108,7 +108,6 @@ describe('Application', () => {
 
     await utilisateur.click(screen.getAllByRole('link', { name: /CV/i })[0])
 
-    expect(screen.getByRole('heading', { name: 'Curriculum Vitae' })).toBeInTheDocument()
-    expect(screen.getByText(/Coquille vide/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Chérif Ouattara' })).toBeInTheDocument()
   })
 })
