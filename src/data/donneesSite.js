@@ -10,7 +10,7 @@ export const profil = {
 export const liensNavigation = [
   { libelle: 'GitHub', lien: '#accueil', icone: 'github' },
   { libelle: 'LinkedIn', lien: '#accueil', icone: 'linkedin' },
-  { libelle: 'CV', lien: '#accueil', icone: 'fichier' },
+  { libelle: 'CV', lien: '#cv', icone: 'fichier' },
 ]
 
 export const liensNavigationLaterale = [

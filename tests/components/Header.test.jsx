@@ -3,12 +3,17 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import Header from '../../src/components/Header.jsx'
+import { NavigationProvider } from '../../src/contextes/NavigationContext.jsx'
 
 describe('Header', () => {
   // Chérif : Ce test vérifie que le header présente l'identité et les actions principales.
   // Il évite de perdre les liens visibles que le visiteur utilise pour comprendre le portfolio.
   it('affiche le nom, les liens professionnels et le bouton de contact', () => {
-    render(<Header auChangementTheme={vi.fn()} theme="sombre" />)
+    render(
+      <NavigationProvider>
+        <Header auChangementTheme={vi.fn()} theme="sombre" />
+      </NavigationProvider>
+    )
 
     expect(screen.getByText('Chérif Ouattara')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /GitHub/i })).toBeInTheDocument()
@@ -26,7 +31,11 @@ describe('Header', () => {
     const utilisateur = userEvent.setup()
     const auChangementTheme = vi.fn()
 
-    render(<Header auChangementTheme={auChangementTheme} theme="sombre" />)
+    render(
+      <NavigationProvider>
+        <Header auChangementTheme={auChangementTheme} theme="sombre" />
+      </NavigationProvider>
+    )
 
     const [boutonTheme] = screen.getAllByRole('button', { name: 'Activer le thème clair' })
     await utilisateur.click(boutonTheme)

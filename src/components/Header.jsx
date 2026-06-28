@@ -1,8 +1,11 @@
+import { useContext } from 'react'
+import { NavigationContext } from '../contextes/NavigationContext.jsx'
 import { liensNavigation, profil } from '../data/donneesSite.js'
 import Icone from './Icone.jsx'
 
 function Header({ auChangementTheme, theme }) {
   const themeEstClair = theme === 'clair'
+  const { pageActive, definirPageActive } = useContext(NavigationContext)
 
   return (
     <header className="header-site">
@@ -12,12 +15,23 @@ function Header({ auChangementTheme, theme }) {
           <span className="header-marque-nom">{profil.nom}</span>
         </a>
         <div className="header-liens">
-          {liensNavigation.map((lienNavigation) => (
-            <a key={lienNavigation.libelle} href={lienNavigation.lien}>
-              <Icone nom={lienNavigation.icone} />
-              {lienNavigation.libelle}
-            </a>
-          ))}
+          {liensNavigation.map((lienNavigation) => {
+            const estActif = lienNavigation.lien === `#${pageActive}`
+            return (
+              <a 
+                key={lienNavigation.libelle} 
+                href={lienNavigation.lien}
+                className={estActif ? 'actif' : ''}
+                onClick={(e) => {
+                  e.preventDefault()
+                  definirPageActive(lienNavigation.lien.replace('#', ''))
+                }}
+              >
+                <Icone nom={lienNavigation.icone} />
+                {lienNavigation.libelle}
+              </a>
+            )
+          })}
         </div>
         <div className="header-actions">
           <button

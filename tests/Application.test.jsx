@@ -3,6 +3,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import Application from '../src/Application.jsx'
+import { NavigationProvider } from '../src/contextes/NavigationContext.jsx'
 
 const selecteurActionsThematiques = [
   'button',
@@ -31,7 +32,11 @@ describe('Application', () => {
   // Chérif : Ce test vérifie que la page principale affiche les zones essentielles.
   // Il évite une régression où l'en-tête, la barre latérale ou l'accueil disparaîtrait.
   it('affiche la page index statique avec ses éléments principaux', () => {
-    render(<Application />)
+    render(
+      <NavigationProvider>
+        <Application />
+      </NavigationProvider>
+    )
 
     expect(screen.getByRole('banner')).toBeInTheDocument()
     expect(screen.getByLabelText('Navigation principale du site')).toBeInTheDocument()
@@ -44,7 +49,11 @@ describe('Application', () => {
   it('permet de passer du thème sombre au thème clair', async () => {
     const utilisateur = userEvent.setup()
 
-    render(<Application />)
+    render(
+      <NavigationProvider>
+        <Application />
+      </NavigationProvider>
+    )
 
     const coquille = document.querySelector('.coquille-application')
     expect(coquille).toHaveAttribute('data-theme', 'sombre')
@@ -61,7 +70,11 @@ describe('Application', () => {
   it('rend les boutons avec une classe compatible avec le thème actif', async () => {
     const utilisateur = userEvent.setup()
 
-    render(<Application />)
+    render(
+      <NavigationProvider>
+        <Application />
+      </NavigationProvider>
+    )
 
     let actionsThematiques = obtenirActionsThematiques()
 
@@ -84,18 +97,18 @@ describe('Application', () => {
 
   // Chérif : Ce test vérifie la première navigation interne sans router.
   // Le bac à sable affiche maintenant la bordure Chatbox à l'intérieur du conteneur organique principal.
-  it("affiche le bac à sable de l'assistant quand le bouton Accueil est cliqué", async () => {
+  it("affiche la page CV quand le bouton CV est cliqué", async () => {
     const utilisateur = userEvent.setup()
 
-    render(<Application />)
+    render(
+      <NavigationProvider>
+        <Application />
+      </NavigationProvider>
+    )
 
-    expect(screen.getByRole('heading', { name: 'Chérif Ouattara' })).toBeInTheDocument()
+    await utilisateur.click(screen.getAllByRole('link', { name: /CV/i })[0])
 
-    await utilisateur.click(screen.getByRole('link', { name: /^Accueil$/i }))
-
-    expect(screen.getByLabelText("Bac à sable de l'assistant d'accueil")).toBeInTheDocument()
-    expect(screen.getByLabelText('Conteneur visuel organique du Chatbox')).toBeInTheDocument()
-    expect(screen.getByLabelText('Bordure visuelle du Chatbox')).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'Chérif Ouattara' })).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Curriculum Vitae' })).toBeInTheDocument()
+    expect(screen.getByText(/Coquille vide/i)).toBeInTheDocument()
   })
 })

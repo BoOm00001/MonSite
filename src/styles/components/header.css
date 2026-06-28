@@ -79,9 +79,18 @@
 }
 
 .header-liens a:hover,
-.header-liens a:focus-visible {
-  color: #ff6b6b;
+.header-liens a:focus-visible,
+.header-liens a.actif {
+  color: var(--couleur-rouge-vif);
   background: rgba(239, 68, 68, 0.08);
+}
+
+.header-liens a.actif {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.header-liens a.actif .icone {
+  color: var(--couleur-rouge-vif);
 }
 
 .header-action {
@@ -237,4 +246,15 @@
     width: 22px;
     height: 22px;
   }
+}
+
+.header-liens a.actif,
+.header-liens a.actif:hover {
+  color: var(--couleur-rouge-vif);
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.header-liens a.actif .icone,
+.header-liens a.actif:hover .icone {
+  color: var(--couleur-rouge-vif);
 }

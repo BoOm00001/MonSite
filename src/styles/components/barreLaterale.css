@@ -76,3 +76,15 @@
 .lien-navigation-laterale:hover .icone {
   transform: scale(1.1);
 }
+
+.lien-navigation-laterale.actif {
+  color: var(--couleur-rouge-vif);
+  border-color: rgba(239, 68, 68, 0.7);
+  background: rgba(239, 68, 68, 0.15);
+  transform: scale(1.06);
+}
+
+.lien-navigation-laterale.actif .icone {
+  color: var(--couleur-rouge-vif);
+  transform: scale(1.1);
+}
