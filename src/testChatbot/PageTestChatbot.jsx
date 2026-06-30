@@ -23,9 +23,27 @@ function PageTestChatbot() {
       <div style={styleGrilleFormes}>
         {formes.map((forme) => (
           <div key={forme.id} style={{ textAlign: 'center', width: '100%' }}>
-            <CadreForme forme={forme.id}>
-              <p style={{ margin: 0, fontWeight: 600 }}>{forme.nom}</p>
-              <p style={{ margin: '8px 0 0', opacity: 0.7, fontSize: '0.85rem' }}>
+            <CadreForme
+              forme={forme.id}
+              couleurFond={forme.id === 'carre' ? '#ffffff' : 'transparent'}
+            >
+              <p
+                style={{
+                  margin: 0,
+                  fontWeight: 600,
+                  color: forme.id === 'carre' ? '#171111' : 'inherit',
+                }}
+              >
+                {forme.nom}
+              </p>
+              <p
+                style={{
+                  margin: '8px 0 0',
+                  opacity: 0.7,
+                  fontSize: '0.85rem',
+                  color: forme.id === 'carre' ? '#171111' : 'inherit',
+                }}
+              >
                 forme="{forme.id}"
               </p>
             </CadreForme>

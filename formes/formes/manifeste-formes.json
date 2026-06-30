@@ -1,0 +1,38 @@
+{
+  "description": "Manifeste des images sources fournies par Chérif. Chaque entrée associe une image de forme à un identifiant. Claude lit ce fichier, vectorise chaque image en path SVG (courbes C uniquement) et l'ajoute au catalogue formesCadres de formesOrganiques.js.",
+  "dossierImages": "src/components/EffetsVisuels/formes-sources/",
+  "formes": [
+    {
+      "id": "carre",
+      "nom": "Carré",
+      "image": "carre.png",
+      "ratio": "1 / 1",
+      "ondule": true,
+      "notes": "Forme carrée légèrement déformée, contour ondulé irrégulier, sans remplissage."
+    },
+    {
+      "id": "rond",
+      "nom": "Rond",
+      "image": "rond.png",
+      "ratio": "1 / 1",
+      "ondule": true,
+      "notes": "Ratio forcé à 1/1 pour ne pas déformer le cercle. Contour noir validé par Chérif."
+    },
+    {
+      "id": "ovale",
+      "nom": "Ovale",
+      "image": "ovale.png",
+      "ratio": "180 / 110",
+      "ondule": true,
+      "notes": "Ovale large avec contour ondulé irrégulier, sans remplissage."
+    },
+    {
+      "id": "triangle",
+      "nom": "Triangle",
+      "image": "triangle.png",
+      "ratio": "1 / 1",
+      "ondule": true,
+      "notes": "Triangle légèrement déformé avec vagues irrégulières prononcées, sans remplissage."
+    }
+  ]
+}

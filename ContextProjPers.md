@@ -10,7 +10,7 @@ Objectif technique à moyen terme : frontend portfolio + API C# + future base Or
 ## Current stack
 
 - Frontend : React 19, Vite 7, JavaScript, CSS classique découpé.
-- Animation/UI : `motion`, `PixelCard`, `LueurBordure`, `TexteDecrypte`, `CadreOrganique`, `ConteneurBordureOrganique`, `BordureChatbox`, `ConteneurChatbot`.
+- Animation/UI : `motion`, `PixelCard`, `LueurBordure`, `TexteDecrypte`, `CadreOrganique`, `CadreForme`, `ConteneurBordureOrganique`, `ConteneurChatbot`.
 - Tests frontend : Vitest, jsdom, React Testing Library, `@testing-library/jest-dom`, `user-event`.
 - Backend : ASP.NET Core Web API C# dans `backend/MonSite.Api`.
 - Base prévue : Oracle, scripts SQL dans `BD/`.
@@ -58,15 +58,15 @@ Exclure des scans ordinaires : `.git/`, `node_modules/`, `dist/`, `bin/`, `obj/`
 - `src/pages/PageAccueil.jsx` : page index statique actuelle avec `TexteDecrypte`, CTA et `PanneauProfil`.
 - `src/pages/PageCV.jsx` : page CV; lit `src/data/cv.json`; affiche l'en-tête avec trois informations rapides et leurs icônes SVG.
 - `src/pages/PageDefaut.jsx` : gabarit réutilisable de page standard avec `children` et `etiquette`.
-- `src/testChatbot/PageTestChatbot.jsx` : bac à sable affiché via le bouton latéral `Accueil`; rend `ConteneurBordureOrganique` contenant `BordureChatbox`.
+- `src/testChatbot/PageTestChatbot.jsx` : catalogue visuel des formes; le carré sert actuellement d'essai avec un remplissage blanc animé.
 - `src/testChatbot/AssistantAccueil.jsx` : composant d'assistant local basé sur `parcoursAssistantAccueil.json`; pas relié au backend et pas actuellement rendu par `PageTestChatbot`.
 - `src/components/Header.jsx` : marque `CO`, nom, liens GitHub/LinkedIn/CV, bouton thème, bouton contact.
 - `src/components/BarreLaterale.jsx` : navigation latérale/horizontale responsive; accepte `auChoixNavigation`.
 - `src/components/PageAccueil/PanneauProfil.jsx` : panneau visuel de profil avec photos en rotation via `import.meta.glob`, `CarteCompetence` et `LueurBordure`.
 - `src/components/EffetsVisuels/CadreOrganique.jsx` : moteur SVG réutilisable pour bordures organiques; reçoit chemin, viewBox, largeur, ratio, couleurs, durée et enfants.
-- `src/components/EffetsVisuels/formesOrganiques.js` : chemins SVG `cheminConteneurPrincipal` et `cheminChatbox`.
+- `src/components/EffetsVisuels/formesOrganiques.js` : catalogue SVG des formes organique, rectangle, carré, triangle, rond et ovale.
 - `src/components/EffetsVisuels/ConteneurBordureOrganique.jsx` : composant public conservé; utilise `CadreOrganique` avec la forme principale.
-- `src/components/EffetsVisuels/BordureChatbox.jsx` : bordure interne du futur Chatbox; utilise `CadreOrganique` avec `cheminChatbox`.
+- `src/components/EffetsVisuels/CadreForme.jsx` : wrapper qui sélectionne une forme du catalogue et configure `CadreOrganique`.
 - `src/components/EffetsVisuels/ConteneurChatbot.jsx` : base simple et séparée du futur chatbot; accepte `children`, `classeSupplementaire` et `etiquette`.
 - `src/components/EffetsVisuels/PixelCard.jsx` : canvas interactif global.
 - `src/components/EffetsVisuels/LueurBordure.jsx` : cadre lumineux interactif.
@@ -102,7 +102,7 @@ L'IP brute ne doit pas être stockée; l'API devra calculer un hash plus tard.
 - SPA Vite React sans router externe; `Application` gère une navigation locale minimale avec `pageActive`.
 - Page d'accueil normale : `PageAccueil`.
 - Clic sur le lien latéral `Accueil` : affiche `PageTestChatbot`, bac à sable de bordures organiques.
-- `PageTestChatbot` affiche temporairement `ConteneurBordureOrganique > BordureChatbox`, sans `AssistantAccueil`.
+- `PageTestChatbot` affiche le catalogue `CadreForme`; seul le carré possède temporairement un fond blanc pour valider la synchronisation avec la bordure.
 - Thème par défaut : `sombre`; bouton pour basculer vers `clair`.
 - Couleur principale : rouge.
 - Header : desktop avec liens pro + contact; sous les breakpoints, version compacte sans menu burger.
@@ -112,7 +112,7 @@ L'IP brute ne doit pas être stockée; l'API devra calculer un hash plus tard.
 - Panneau profil : photos de profil en fondu toutes les 5 s depuis `src/data/images/`, fallback `CO` si besoin.
 - `CadreOrganique` fournit le SVG décoratif, le halo, la bordure rouge pulsée et le contenu au-dessus; pas de morphing avancé, pas de points internes, pas de canvas.
 - `ConteneurBordureOrganique` garde son nom/API, mais ne contient plus directement le gros SVG; les chemins vivent dans `formesOrganiques.js`.
-- `BordureChatbox` est une première forme simple et ajustable pour valider la bordure du futur Chatbox.
+- `CadreForme` expose six formes; le moteur actif synchronise le remplissage, la bordure et la poignée pendant l'ondulation.
 - `ConteneurChatbot` reste une base simple séparée, pas encore intégrée à une page.
 
 ## CSS organization
@@ -120,7 +120,7 @@ L'IP brute ne doit pas être stockée; l'API devra calculer un hash plus tard.
 - `src/styles/global.css` importe tout le CSS global.
 - Base/layout/theme/responsive sont séparés.
 - CSS composants : `src/styles/components/*.css`, importés via `global.css`; aucun composant n'importe son CSS directement.
-- CSS organique générique : `cadreOrganique.css`; ajustements spécifiques : `conteneurBordureOrganique.css`, `bordureChatbox.css`, `conteneurChatbot.css`.
+- CSS organique générique : `cadreOrganique.css`; ajustements par forme dans `cadreForme.css`, puis styles des conteneurs spécifiques.
 - CSS pages : `src/styles/pages/pageAccueil.css`, `pageDefaut.css`, `pageCarriere.css` et `pageCV.css`.
 - `pageCV.css` contient les styles de la section en-tête CV (surtitre, titre, sous-titre, description, pills d'info).
 - Les règles responsive globales sont surtout dans `responsive.css`.
@@ -128,11 +128,11 @@ L'IP brute ne doit pas être stockée; l'API devra calculer un hash plus tard.
 ## Tests
 
 - Tests regroupés dans `tests/`; aucun `.test.*` dans `src/`.
-- Suite actuelle : 17 fichiers, 60 tests.
-- Couverture utile : `Application`, `Header`, `BarreLaterale`, `Icone`, `CarteCompetence`, `PanneauProfil`, `CadreOrganique`, `ConteneurBordureOrganique`, `BordureChatbox`, `ConteneurChatbot`, `PageAccueil`, `donneesSite`, `parcoursAssistantAccueil`.
+- Suite actuelle : 17 fichiers, 71 tests.
+- Couverture utile : `Application`, `Header`, `BarreLaterale`, `Icone`, `CarteCompetence`, `PanneauProfil`, `CadreOrganique`, `CadreForme`, `ConteneurBordureOrganique`, `ConteneurChatbot`, `PageAccueil`, `donneesSite`, `parcoursAssistantAccueil`.
 - `npm run test:run` exécute Vitest en jsdom.
 - Warnings jsdom `HTMLCanvasElement.getContext()` liés à `PixelCard` connus et non bloquants.
-- Dernière validation connue : `npm run test:run` et `npm run build` réussis après l'extraction de `CadreOrganique` et l'ajout de `BordureChatbox`.
+- Dernière validation connue : test ciblé `CadreOrganique` (9 tests), suite complète (17 fichiers/71 tests) et build Vite réussis le 2026-06-30.
 
 ## Project rules
 
@@ -158,7 +158,7 @@ L'IP brute ne doit pas être stockée; l'API devra calculer un hash plus tard.
 - Les effets visuels vivent dans `src/components/EffetsVisuels/` avec noms français; leur CSS reste centralisé dans `src/styles/components/`.
 - La page d'accueil vit dans `src/pages/PageAccueil.jsx`.
 - Les cartes de compétence utilisent `CarteCompetence`, pas `MetriqueProfil`.
-- `ConteneurBordureOrganique` reste le conteneur organique existant; `CadreOrganique` est le moteur réutilisable et `BordureChatbox` la nouvelle bordure spécifique.
+- `CadreOrganique` est le moteur actif et `CadreForme` le wrapper multi-formes; une copie autonome existe dans `src/components/CadreForme/` et sera synchronisée après validation de l'essai.
 - `ConteneurChatbot` est une base séparée à intégrer plus tard.
 
 ## Current state
@@ -166,11 +166,13 @@ L'IP brute ne doit pas être stockée; l'API devra calculer un hash plus tard.
 - Branche active : `sauvegarde/refactor-constellation-3d`.
 - Navigation : `NavigationContext` gère `pageActive` globalement; `Header` et `BarreLaterale` consomment le contexte et appliquent la classe `.actif` (rouge) sur le lien de la page courante.
 - Page CV : accessible via le bouton CV (header + barre latérale); affiche la section en-tête lue depuis `src/data/cv.json`.
+- Essai en cours : carré blanc dans `PageTestChatbot`; remplissage, bordure et poignée partagent le même tracé animé.
 - Frontend : tests et build réussis.
 - Placeholders encore présents : `contact@example.com`, vrais liens GitHub/LinkedIn dans `donneesSite.js`.
 
 ## Next tasks
 
+- Valider visuellement le carré blanc, puis synchroniser la copie autonome de `CadreOrganique` si l'essai est concluant.
 - Peupler les prochaines sections de `PageCV` (résumé, compétences, expériences, formation).
 - Remplacer les placeholders `contact@example.com` et liens pro dans `donneesSite.js`.
 - Intégrer plus tard le vrai contenu du Chatbox.
@@ -179,6 +181,7 @@ L'IP brute ne doit pas être stockée; l'API devra calculer un hash plus tard.
 
 ## Last changes
 
+- 2026-06-30 : Premier essai de remplissage animé sur le carré; `CadreOrganique` synchronise désormais fond, bordure et poignée, avec test dédié. Validation : 17 fichiers/71 tests et build réussis.
 - 2026-06-28 : Remplacement des puces de l'en-tête CV par des icônes SVG sémantiques (localisation, opportunité et code); ajout des tests `PageCV` et `Icone`. Validation : 17 fichiers/60 tests et build Vite réussis.
 - 2026-06-28 : Création de `NavigationContext` (contexte React global); refactor `Header`, `BarreLaterale`, `Application` et `PageAccueil` pour consommer le contexte. Classe `.actif` CSS appliquée dynamiquement sur le lien de la page courante (rouge permanent, même style que hover). Tous les liens de navigation fonctionnent via le hashchange.
 - 2026-06-28 : Création de `PageCV` et de `src/data/cv.json` (données CV abstraites avec `meta`, `identite`, `coordonnees`, `entete`, etc.). Section en-tête affichée. CSS dans `src/styles/pages/pageCV.css`.

@@ -1,6 +1,6 @@
 // Chérif : Ce fichier teste le moteur réutilisable CadreOrganique.
 // Il protège la base commune qui servira à créer plusieurs bordures SVG organiques dans le portfolio.
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import CadreOrganique, {
   estCheminOndulationCompatible,
 } from '../../../src/components/EffetsVisuels/CadreOrganique.jsx'
@@ -8,6 +8,10 @@ import CadreOrganique, {
 const cheminTest = 'M0 0 C12 0 24 12 24 24 C12 24 0 12 0 0 Z'
 
 describe('CadreOrganique', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
   // Chérif : Ce test vérifie que le moteur accepte du contenu React enfant.
   // C'est essentiel pour placer plus tard les messages ou cartes au-dessus de la bordure.
   it('affiche le contenu enfant dans un cadre accessible', () => {
@@ -52,6 +56,51 @@ describe('CadreOrganique', () => {
     const svg = container.querySelector('svg.cadre-organique-svg')
     expect(svg).toBeInTheDocument()
     expect(svg).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  // Chérif : Ce test vérifie que le fond, la bordure et la poignée partagent
+  // exactement le même tracé pendant l'ondulation et après son arrêt.
+  it('synchronise le remplissage avec la bordure animée', () => {
+    let executerFrame
+    vi.stubGlobal('requestAnimationFrame', vi.fn((rappel) => {
+      executerFrame = rappel
+      return 1
+    }))
+    vi.stubGlobal('cancelAnimationFrame', vi.fn())
+
+    const { container, rerender } = render(
+      <CadreOrganique
+        chemin={cheminTest}
+        couleurFond="#ffffff"
+        ondule
+        redimensionnable
+      />
+    )
+
+    const remplissage = container.querySelector('.cadre-organique-remplissage')
+    const bordure = container.querySelector('.cadre-organique-bordure')
+    const poignee = container.querySelector('.cadre-organique-poignee')
+
+    expect(executerFrame).toBeTypeOf('function')
+
+    act(() => executerFrame(performance.now() + 1000))
+
+    expect(remplissage).toHaveAttribute('d', bordure.getAttribute('d'))
+    expect(poignee).toHaveAttribute('d', bordure.getAttribute('d'))
+    expect(bordure).not.toHaveAttribute('d', cheminTest)
+
+    rerender(
+      <CadreOrganique
+        chemin={cheminTest}
+        couleurFond="#ffffff"
+        ondule={false}
+        redimensionnable
+      />
+    )
+
+    expect(remplissage).toHaveAttribute('d', cheminTest)
+    expect(bordure).toHaveAttribute('d', cheminTest)
+    expect(poignee).toHaveAttribute('d', cheminTest)
   })
 
   // Chérif : Ce garde-fou protège l'animation contre les tracés importés.

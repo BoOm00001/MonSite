@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(file \"D:/Perso/Portfolio/MonSite/formes\"/*)",
+      "Bash(command -v potrace)",
+      "Bash(command -v inkscape)",
+      "Bash(command -v python)",
+      "Bash(command -v python3)",
+      "Bash(command -v node)",
+      "Bash(/c/Python314/python -c \"import PIL, numpy; print\\('PIL', PIL.__version__\\); print\\('numpy', numpy.__version__\\)\")",
+      "Bash(/c/Python314/python -m pip install --quiet Pillow numpy)",
+      "Bash(rm -f src/components/EffetsVisuels/formes-sources/formes.manifest.json)",
+      "Bash(rmdir src/components/EffetsVisuels/formes-sources)",
+      "Bash(ls src/components/EffetsVisuels/formes-sources)",
+      "Bash(git restore *)"
+    ]
+  }
+}

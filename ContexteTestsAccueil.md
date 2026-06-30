@@ -598,6 +598,30 @@ Ces tests protègent contre les vrais risques de régression :
 
 ---
 
+## Composants visuels SVG (CadreOrganique / CadreForme)
+
+### `src/components/EffetsVisuels/CadreOrganique.jsx`
+
+- **Rôle** : Moteur SVG qui dessine une bordure organique animée (ondulation via rAF). Accepte un tracé `chemin` (path SVG), un `viewBox`, une couleur de bordure, une couleur de fond, et un flag `ondule`.
+- **Export nommé** : `estCheminOndulationCompatible(chemin)` — garde-fou runtime qui vérifie qu'un tracé ne contient que `M`, `C`, `Z` (+ chiffres). Retourne `false` pour tout tracé avec `L`, `Q`, `A`, `H`, `V`.
+- **Précaution test** : `requestAnimationFrame` n'est pas disponible en jsdom — les tests de l'animation ne doivent pas tester le rAF directement. Tester `estCheminOndulationCompatible` en isolation (fonction pure).
+- **Tests existants** : `tests/components/EffetsVisuels/CadreOrganique.test.jsx` — 5 tests sur `estCheminOndulationCompatible`.
+
+### `src/components/EffetsVisuels/CadreForme.jsx`
+
+- **Rôle** : Wrapper générique. Lit le catalogue `formesCadres` depuis `formesOrganiques.js` et délègue à `CadreOrganique`. Prop clé : `forme` (défaut `"organique"`). Forme inconnue → fallback `"organique"`.
+- **Formes disponibles** : `organique`, `rectangle`, `carre`, `triangle`, `rond`, `ovale`.
+- **Prop `ondule`** : override manuel. Si absent, lit `onduleParDefaut` du catalogue.
+- **Tests existants** : `tests/components/EffetsVisuels/CadreForme.test.jsx` — teste les 5 formes nommées, le fallback, le SVG aria-hidden, et l'étiquette custom.
+
+### `src/components/EffetsVisuels/formesOrganiques.js`
+
+- **Exports** : `cheminConteneurPrincipal`, `cheminCarre`, `cheminTriangle`, `cheminRond`, `cheminOvale`, `formesCadres` (catalogue objet).
+- **Catalogue** : Chaque entrée a `id`, `nom`, `chemin`, `viewBox`, `largeur`, `ratio`, `classeForme`, `ondulationCompatible`, `onduleParDefaut`.
+- **Précaution** : `cheminChatbox` et l'entrée `chatbox` ont été **supprimés** — ne pas les réintroduire.
+
+---
+
 ## Résultats de validation
 
 ### `npm run test:run`

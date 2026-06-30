@@ -65,6 +65,7 @@ export default function CadreOrganique({
 }) {
   const idHalo = `cadre-organique-halo-${normaliserIdSvg(useId())}`
   const refSection = useRef(null)
+  const refRemplissage = useRef(null)
   const refBordure = useRef(null)
   const refPoignee = useRef(null)
   const echelleRef = useRef(1)
@@ -83,17 +84,25 @@ export default function CadreOrganique({
   // Ondulation : on recalcule le tracé `d` à chaque frame (onde qui voyage
   // tout autour du contour). Désactivée si `ondule` est faux ou mouvement réduit.
   useEffect(() => {
-    if (!ondule) return undefined
-    const path = refBordure.current
-    if (!path) return undefined
+    const appliquerChemin = (nouveauChemin) => {
+      refRemplissage.current?.setAttribute('d', nouveauChemin)
+      refBordure.current?.setAttribute('d', nouveauChemin)
+      refPoignee.current?.setAttribute('d', nouveauChemin)
+    }
+
+    if (!ondule) {
+      appliquerChemin(chemin)
+      return undefined
+    }
+    if (!refBordure.current) return undefined
     // Garde-fou : un tracé non « M + C… + Z » casserait la reconstruction.
     // On le pose tel quel, sans animer (ex. forme importée avec L/Q/A).
     if (!estCheminOndulationCompatible(chemin)) {
-      path.setAttribute('d', chemin)
+      appliquerChemin(chemin)
       return undefined
     }
     if (animationsReduites) {
-      path.setAttribute('d', chemin)
+      appliquerChemin(chemin)
       return undefined
     }
 
@@ -118,8 +127,7 @@ export default function CadreOrganique({
         return { x: p.x + dx * k, y: p.y + dy * k }
       })
       const d = construireChemin(pts)
-      path.setAttribute('d', d)
-      if (refPoignee.current) refPoignee.current.setAttribute('d', d)
+      appliquerChemin(d)
       raf = requestAnimationFrame(animer)
     }
     raf = requestAnimationFrame(animer)
@@ -215,6 +223,7 @@ export default function CadreOrganique({
         </defs>
 
         <path
+          ref={refRemplissage}
           className="cadre-organique-remplissage"
           d={chemin}
         />
