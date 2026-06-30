@@ -34,14 +34,20 @@ CadreForme/
 ```jsx
 import CadreForme from '.../components/CadreForme'
 
-<CadreForme forme="carre">Mon contenu</CadreForme>
-<CadreForme forme="triangle" etiquette="Bloc projet">…</CadreForme>
-<CadreForme forme="rond" ondule>…</CadreForme>   // force l'ondulation animée
+<CadreForme forme="carre" couleurFond="#ffffff">Mon contenu</CadreForme>
+<CadreForme forme="triangle" etiquette="Bloc projet" couleurFond="#ffffff">…</CadreForme>
+<CadreForme forme="rond" couleurFond="#ffffff">…</CadreForme>
 ```
 
 Props : `forme` (défaut `"organique"`), `etiquette`, `classeSupplementaire`,
 `couleurBordure`, `couleurFond`, `dureeAnimation`, `ondule`, `redimensionnable`.
 Une `forme` inconnue retombe automatiquement sur `"organique"`.
+
+**Formes disponibles** : `organique`, `rectangle`, `carre`, `triangle`, `rond`, `ovale`.
+
+> `couleurFond` est `"transparent"` par défaut. Passe `"#ffffff"` (ou toute couleur)
+> pour remplir l'intérieur — le fond suit les vagues animées grâce au `refRemplissage`
+> dans `CadreOrganique`.
 
 ---
 
@@ -51,11 +57,12 @@ Le moteur anime une vague le long du contour. Pour cela il **suppose un tracé
 `M + C… + Z`** (une accroche puis des courbes cubiques). Si un tracé contient
 autre chose (`L`, `Q`, `A`, `H`, `V`…), le garde-fou
 `estCheminOndulationCompatible` **désactive l'animation** : la forme s'affiche
-quand même, mais figée. Deux conséquences :
+quand même, mais figée.
 
-- une forme codée proprement en `C` peut être animée (`onduleParDefaut: true`) ;
-- une forme **déjà ondulée** dans son image (vagues dessinées) doit rester figée
-  (`onduleParDefaut: false`) pour éviter une **double-ondulation**.
+Le remplissage (`cadre-organique-remplissage`) reçoit le même tracé recalculé à
+chaque frame que la bordure — le fond suit donc les vagues en temps réel.
+
+Toutes les formes du catalogue ont `onduleParDefaut: true`.
 
 ---
 
@@ -89,7 +96,7 @@ quand même, mais figée. Deux conséquences :
      largeur: 'min(420px, 90vw)',
      classeForme: 'cadre-forme-maForme',
      ondulationCompatible: true,
-     onduleParDefaut: false,   // image déjà ondulée → on n'anime pas
+     onduleParDefaut: true,
    },
    ```
 

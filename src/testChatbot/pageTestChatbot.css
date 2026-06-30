@@ -1,0 +1,31 @@
+.lab-titre {
+  text-align: center;
+  margin: 24px 0 0;
+}
+
+.lab-grille-formes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 56px;
+  align-items: center;
+  justify-items: center;
+  padding: 48px;
+}
+
+.lab-cellule-forme {
+  text-align: center;
+  width: 100%;
+}
+
+.lab-forme-nom {
+  margin: 0;
+  font-weight: 600;
+  color: #171111;
+}
+
+.lab-forme-id {
+  margin: 8px 0 0;
+  opacity: 0.7;
+  font-size: 0.85rem;
+  color: #171111;
+}
