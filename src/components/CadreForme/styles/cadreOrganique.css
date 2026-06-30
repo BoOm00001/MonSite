@@ -1,0 +1,82 @@
+/* ===== Cadre Organique =====
+   Moteur visuel reutilisable pour dessiner des bordures organiques SVG.
+   Les composants specifiques fournissent seulement la forme et les dimensions.
+   ======================================== */
+
+.cadre-organique {
+  position: relative;
+  isolation: isolate;
+  width: var(--cadre-largeur, min(430px, 90vw));
+  aspect-ratio: var(--cadre-ratio, 561 / 701);
+  overflow: visible;
+  color: #fff8ef;
+  background: transparent;
+  transform-origin: center;
+}
+
+/* Mode redimensionnable : la ligne capte le pointeur (le SVG passe au-dessus
+   du contenu, mais reste pointer-events:none sauf sur le trait). */
+.cadre-redimensionnable .cadre-organique-svg {
+  z-index: 3;
+}
+
+/* Poignée invisible épaisse : zone de saisie large pour attraper la ligne
+   (la bordure visible reste fine grâce à non-scaling-stroke). */
+.cadre-organique-poignee {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 20;
+  cursor: default;
+  pointer-events: stroke;
+  touch-action: none;
+}
+
+.cadre-organique-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: center;
+}
+
+.cadre-organique-remplissage {
+  fill: var(--cadre-couleur-fond, transparent);
+}
+
+.cadre-organique-bordure {
+  fill: none;
+  stroke: var(--cadre-couleur-bordure, #ff3b3b);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: pulsation-cadre-organique var(--cadre-duree-animation, 8s) ease-in-out infinite;
+}
+
+.cadre-organique-contenu {
+  position: relative;
+  z-index: 2;
+  min-height: 100%;
+  padding: clamp(32px, 5vw, 52px);
+  color: inherit;
+  background: transparent;
+}
+
+@keyframes pulsation-cadre-organique {
+  0%,
+  100% {
+    stroke-opacity: 0.82;
+  }
+
+  50% {
+    stroke-opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cadre-organique-bordure {
+    animation: none;
+  }
+}

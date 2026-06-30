@@ -12,9 +12,9 @@
 @import './components/lueurBordure.css';
 @import './components/pixelCard.css';
 @import './components/cadreOrganique.css';
+@import './components/cadreForme.css';
 @import './components/conteneurBordureOrganique.css';
 @import './components/conteneurChatbot.css';
-@import './components/bordureChatbox.css';
 @import './components/liensRapides.css';
 @import './components/sectionProjets.css';
 @import './components/apercuContact.css';

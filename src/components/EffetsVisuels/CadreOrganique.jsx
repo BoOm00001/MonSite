@@ -13,6 +13,17 @@ function normaliserIdSvg(idReact) {
   return idReact.replace(/[^a-zA-Z0-9_-]/g, '')
 }
 
+// L'ondulation reconstruit le tracé en supposant une structure « M + C… + Z ».
+// Toute autre commande (L, Q, A, H, V, S…) décalerait la lecture des points et
+// casserait l'animation. On n'autorise donc QUE M/C/Z (+ chiffres et séparateurs)
+// et un Z final. Sert de garde-fou runtime, notamment pour des tracés importés.
+export function estCheminOndulationCompatible(chemin) {
+  if (typeof chemin !== 'string') return false
+  const trace = chemin.trim()
+  if (!/z\s*$/i.test(trace)) return false
+  return !/[^mcz0-9.,\-+eE\s]/i.test(trace)
+}
+
 // Extrait les points (x,y) d'un tracé "M ... C ... Z".
 function analyserPoints(chemin) {
   const nombres = chemin.match(/-?\d+\.?\d*/g)
@@ -75,6 +86,12 @@ export default function CadreOrganique({
     if (!ondule) return undefined
     const path = refBordure.current
     if (!path) return undefined
+    // Garde-fou : un tracé non « M + C… + Z » casserait la reconstruction.
+    // On le pose tel quel, sans animer (ex. forme importée avec L/Q/A).
+    if (!estCheminOndulationCompatible(chemin)) {
+      path.setAttribute('d', chemin)
+      return undefined
+    }
     if (animationsReduites) {
       path.setAttribute('d', chemin)
       return undefined

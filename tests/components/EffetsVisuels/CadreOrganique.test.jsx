@@ -1,7 +1,9 @@
 // Chérif : Ce fichier teste le moteur réutilisable CadreOrganique.
 // Il protège la base commune qui servira à créer plusieurs bordures SVG organiques dans le portfolio.
 import { render, screen } from '@testing-library/react'
-import CadreOrganique from '../../../src/components/EffetsVisuels/CadreOrganique.jsx'
+import CadreOrganique, {
+  estCheminOndulationCompatible,
+} from '../../../src/components/EffetsVisuels/CadreOrganique.jsx'
 
 const cheminTest = 'M0 0 C12 0 24 12 24 24 C12 24 0 12 0 0 Z'
 
@@ -50,5 +52,31 @@ describe('CadreOrganique', () => {
     const svg = container.querySelector('svg.cadre-organique-svg')
     expect(svg).toBeInTheDocument()
     expect(svg).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  // Chérif : Ce garde-fou protège l'animation contre les tracés importés.
+  // L'ondulation suppose une structure « M + C… + Z » ; tout autre commande
+  // (L, Q, A, H, V…) doit être détectée comme incompatible pour ne pas casser.
+  describe('estCheminOndulationCompatible', () => {
+    it('accepte un tracé M + C… + Z', () => {
+      expect(estCheminOndulationCompatible(cheminTest)).toBe(true)
+    })
+
+    it('refuse un tracé contenant des lignes droites (L)', () => {
+      expect(estCheminOndulationCompatible('M0 0 L100 0 L100 100 Z')).toBe(false)
+    })
+
+    it('refuse un tracé avec des arcs (A) ou des quadratiques (Q)', () => {
+      expect(estCheminOndulationCompatible('M0 0 A10 10 0 0 1 20 20 Z')).toBe(false)
+      expect(estCheminOndulationCompatible('M0 0 Q10 10 20 0 Z')).toBe(false)
+    })
+
+    it('refuse un tracé non fermé par Z', () => {
+      expect(estCheminOndulationCompatible('M0 0 C1 1 2 2 3 3')).toBe(false)
+    })
+
+    it('refuse une valeur non textuelle', () => {
+      expect(estCheminOndulationCompatible(undefined)).toBe(false)
+    })
   })
 })
