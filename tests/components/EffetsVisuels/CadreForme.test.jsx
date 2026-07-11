@@ -27,12 +27,12 @@ describe('CadreForme', () => {
     expect(screen.getByText(`Contenu ${nom}`)).toBeInTheDocument()
   })
 
-  // Une forme inconnue ne doit pas casser : elle retombe sur « organique ».
-  it('retombe sur la forme organique si la forme est inconnue', () => {
+  // Une forme inconnue ne doit pas casser : elle retombe sur « rectangle ».
+  it('retombe sur la forme rectangle si la forme est inconnue', () => {
     render(<CadreForme forme="inexistante">Repli</CadreForme>)
 
-    const cadre = screen.getByLabelText('Organique')
-    expect(cadre).toHaveClass('cadre-forme-organique')
+    const cadre = screen.getByLabelText('Rectangle')
+    expect(cadre).toHaveClass('cadre-forme-rectangle')
     expect(screen.getByText('Repli')).toBeInTheDocument()
   })
 

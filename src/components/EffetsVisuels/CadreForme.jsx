@@ -10,12 +10,12 @@ export default function CadreForme({
   classeSupplementaire = '',
   etiquette,
   couleurBordure = '#ff3b3b',
-  couleurFond = 'transparent',
+  couleurFond = '#ffffff',
   dureeAnimation = 8,
   ondule,
   redimensionnable = false,
 }) {
-  const configuration = formesCadres[forme] ?? formesCadres.organique
+  const configuration = formesCadres[forme] ?? formesCadres.rectangle
 
   // `ondule` non précisé → on suit l'intention du catalogue (onduleParDefaut).
   // Dans tous les cas, on n'anime jamais une forme marquée incompatible.

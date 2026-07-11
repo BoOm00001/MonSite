@@ -56,18 +56,6 @@ export const cheminOvale = `M4.00 29.67 C3.78 28.46 4.21 27.28 4.75 26.22 C5.30 
    CadreOrganique vérifie en plus le tracé au runtime (défense en profondeur).
    ========================================================================= */
 export const formesCadres = {
-  organique: {
-    id: 'organique',
-    nom: 'Organique',
-    chemin: cheminConteneurPrincipal,
-    viewBox: '-6 -6 132 172',
-    largeur: 'min(94vw, 66dvh)',
-    ratio: '561 / 701',
-    classeForme: 'cadre-forme-organique',
-    ondulationCompatible: true,
-    onduleParDefaut: true,
-  },
-
   rectangle: {
     id: 'rectangle',
     nom: 'Rectangle',
